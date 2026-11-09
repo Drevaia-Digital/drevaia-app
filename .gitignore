@@ -8,3 +8,13 @@ supabase/functions/.env
 supabase/functions/.env.*
 
 supabase/.temp/
+
+# Artefactos locales y copias manuales
+.wrangler/
+supabase/.branches/
+prod.js
+drevaia-tree.txt
+*.backup
+*.backup-*
+*.bak
+*.blog-backup
