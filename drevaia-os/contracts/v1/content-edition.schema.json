@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drevaia.ai/contracts/v1/content-edition.schema.json",
+  "title": "DREVAIA Content Edition",
+  "description": "Canonical Content Model for DREVAIA OS",
+  "type": "object",
+  "additionalProperties": false,
+
+  "properties": {
+    "identity": {},
+    "strategy": {},
+    "audience": {},
+    "narrative": {},
+    "brand": {},
+    "visual": {},
+    "seo": {},
+    "platforms": {},
+    "localization": {},
+    "assets": {},
+    "metadata": {},
+    "quality": {}
+  },
+
+  "required": [
+    "identity",
+    "strategy",
+    "audience",
+    "narrative",
+    "brand",
+    "visual",
+    "metadata"
+  ]
+}

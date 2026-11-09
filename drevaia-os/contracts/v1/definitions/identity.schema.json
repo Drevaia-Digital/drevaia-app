@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drevaia.ai/contracts/v1/definitions/identity.schema.json",
+  "title": "Content Edition Identity",
+  "description": "Identity contract for every Content Edition in DREVAIA OS.",
+  "type": "object",
+  "additionalProperties": false,
+
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique immutable identifier."
+    },
+
+    "version": {
+      "type": "string",
+      "description": "Schema version."
+    },
+
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "published",
+        "archived"
+      ]
+    },
+
+    "source_language": {
+      "type": "string",
+      "description": "ISO 639-1 language code."
+    },
+
+    "owner": {
+      "type": "string",
+      "description": "Creator agent or system."
+    },
+
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+
+  "required": [
+    "id",
+    "version",
+    "status",
+    "source_language",
+    "created_at"
+  ]
+}
