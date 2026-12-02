@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DREVAIA Runtime Cost Calculator
  *
  * Calculates estimated provider API cost from

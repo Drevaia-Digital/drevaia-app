@@ -7,6 +7,10 @@ import type {
 } from "../providers/AIProvider.ts";
 
 import type {
+  AICallMetrics,
+} from "../runtime/AICallMetrics.ts";
+
+import type {
   AICallMetricsSink,
 } from "../runtime/AICallMetricsSink.ts";
 

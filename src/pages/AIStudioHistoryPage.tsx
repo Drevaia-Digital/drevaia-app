@@ -11,6 +11,7 @@ import { Navigation } from "@/sections/Navigation";
 import { Footer } from "@/sections/Footer";
 import { SEO } from "@/partials/SEO";
 import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/i18n";
 
 import {
   useProjects,
@@ -19,6 +20,7 @@ import {
 export default function AIStudioHistoryPage() {
   const navigate = useNavigate();
   const { language } = useLanguage();
+  const t = translations[language];
 
   const {
     projects,
@@ -36,8 +38,8 @@ export default function AIStudioHistoryPage() {
   return (
     <div className="min-h-screen bg-[#090611] text-white">
       <SEO
-        title="Historial | DREVAIA AI Studio"
-        description="Historial de proyectos editoriales creados con DREVAIA AI Studio."
+        title={t.aiStudio.historyPage.seoTitle}
+        description={t.aiStudio.historyPage.seoDescription}
         language={language}
       />
 
@@ -67,19 +69,19 @@ export default function AIStudioHistoryPage() {
             "
           >
             <ArrowLeft size={16} />
-            Volver a AI Studio
+            {t.aiStudio.historyPage.backToStudio}
           </button>
 
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-400">
-            Workspace
+            {t.aiStudio.historyPage.workspace}
           </p>
 
           <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-            Historial
+            {t.aiStudio.historyPage.title}
           </h1>
 
           <p className="mt-4 max-w-2xl text-lg leading-8 text-zinc-400">
-            Revisa y vuelve a abrir tus proyectos editoriales anteriores.
+            {t.aiStudio.historyPage.description}
           </p>
         </div>
 
@@ -91,7 +93,7 @@ export default function AIStudioHistoryPage() {
                   size={20}
                   className="animate-spin"
                 />
-                <span>Cargando historial...</span>
+                <span>{t.aiStudio.historyPage.loadingHistory}</span>
               </div>
             </div>
           ) : error ? (

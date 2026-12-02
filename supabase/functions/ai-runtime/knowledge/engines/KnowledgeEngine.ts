@@ -39,27 +39,31 @@ export class KnowledgeEngine
 
   async generate(
 
-  reflection: string,
+    reflection: string,
 
-  language: string,
+    language: string,
 
-  editorial: EditorialEngineResult,
+    editorial: EditorialEngineResult,
 
-  metricsSink?: AICallMetricsSink,
+    projectId?: string,
 
-): Promise<KnowledgeEntry> {
+    metricsSink?: AICallMetricsSink,
+
+  ): Promise<KnowledgeEntry> {
 
     return knowledgePipeline.process(
 
-  reflection,
+      reflection,
 
-  editorial.editorial,
+      editorial.editorial,
 
-  language,
+      language,
 
-  metricsSink,
+      projectId,
 
-);
+      metricsSink,
+
+    );
 
   }
 

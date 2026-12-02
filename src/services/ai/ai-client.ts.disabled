@@ -1,0 +1,40 @@
+/**
+ * DREVAIA AI Client
+ *
+ * Public API consumed by the Application Layer.
+ */
+
+import { runtime } from "../../../ai-runtime/src";
+
+import {
+  CreateEditorialEditionRequest,
+  CreateEditorialEditionResponse,
+} from "../../application/dto/create-editorial-edition.dto";
+
+import { Workflow } from "../../../ai-runtime/src/types/workflow";
+
+export class AIClient {
+  public async createEditorialEdition(
+    request: CreateEditorialEditionRequest
+  ): Promise<CreateEditorialEditionResponse> {
+
+    const response =
+      await runtime.execute<
+        CreateEditorialEditionRequest,
+        CreateEditorialEditionResponse
+      >({
+        workflow: Workflow.CREATE_EDITORIAL_EDITION,
+        input: request,
+      });
+
+    if (!response.success || !response.data) {
+      throw new Error(
+        response.error ?? "Unknown AI Runtime error."
+      );
+    }
+
+    return response.data;
+  }
+}
+
+export const aiClient = new AIClient();

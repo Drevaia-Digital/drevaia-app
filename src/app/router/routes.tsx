@@ -19,20 +19,34 @@ const AIStudioHistoryPage = lazy(
   () => import("@/pages/AIStudioHistoryPage"),
 );
 
+const AIStudioFavoritesPage = lazy(
+  () => import("@/pages/AIStudioFavoritesPage"),
+);
+
+const AIStudioTemplatesPage = lazy(
+  () => import("@/pages/AIStudioTemplatesPage"),
+);
+
 import { useLanguage } from "@/context/LanguageContext";
 import { PageLoader } from '@/components/motion/PageLoader';
 import AuthCallbackPage from '@/pages/AuthCallbackPage';
+import { CheckoutSuccessPage } from '@/pages/CheckoutSuccessPage';
 
 const LibraryPage = lazy(() => import('@/pages/LibraryPage'));
 
 export function AppRoutes() {
-  const { language } = useLanguage();
+  const { language, t, setLanguage } = useLanguage();
 
   return (
     <Routes>
 
       {/* 🏠 HOME */}
-      
+
+      <Route
+        path="/checkout/success"
+        element={<CheckoutSuccessPage t={t} language={language} changeLanguage={setLanguage} />}
+      />
+
   <Route
   path="/auth/callback"
   element={<AuthCallbackPage />}
@@ -81,7 +95,7 @@ export function AppRoutes() {
           </Suspense>
         }
       />
-      
+
 <Route
   path="/:lang/library"
   element={
@@ -161,7 +175,44 @@ export function AppRoutes() {
     </Suspense>
   }
 />
-      {/* 🔐 AUTH */}
+
+<Route
+  path="/studio/favorites"
+  element={
+    <Suspense fallback={<PageLoader />}>
+      <AIStudioFavoritesPage />
+    </Suspense>
+  }
+/>
+
+<Route
+  path="/:lang/studio/favorites"
+  element={
+    <Suspense fallback={<PageLoader />}>
+      <AIStudioFavoritesPage />
+    </Suspense>
+  }
+/>
+
+<Route
+  path="/studio/templates"
+  element={
+    <Suspense fallback={<PageLoader />}>
+      <AIStudioTemplatesPage />
+    </Suspense>
+  }
+/>
+
+<Route
+  path="/:lang/studio/templates"
+  element={
+    <Suspense fallback={<PageLoader />}>
+      <AIStudioTemplatesPage />
+    </Suspense>
+  }
+/>
+
+   {/* 🔐 AUTH */}
       <Route path="/auth/login" element={<AuthPage mode="login" />} />
       <Route path="/auth/register" element={<AuthPage mode="register" />} />
       <Route path="/auth/forgot-password" element={<AuthPage mode="forgot-password" />} />

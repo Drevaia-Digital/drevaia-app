@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 
 export default function LeadMagnetPage() {
@@ -27,7 +27,7 @@ export default function LeadMagnetPage() {
       placeholder: "Tu email aquí...",
       button: "Quiero empezar",
       loading: "Enviando...",
-      success: "Revisa tu correo ✨",
+      success: "¡Ya estás dentro! ✨",
       error: "No se pudo enviar. Intenta de nuevo.",
       footer:
         "No puedes sanar lo que no escuchas. Tu cuerpo es el diario en el que tu alma escribe.",
@@ -44,7 +44,7 @@ export default function LeadMagnetPage() {
       placeholder: "Your email here...",
       button: "I want to begin",
       loading: "Sending...",
-      success: "Check your email ✨",
+      success: "You are in! ✨",
       error: "Something went wrong. Try again.",
       footer:
         "You cannot heal what you do not listen to. Your body is the diary where your soul writes.",
@@ -61,7 +61,7 @@ export default function LeadMagnetPage() {
       placeholder: "Seu email aqui...",
       button: "Quero começar",
       loading: "Enviando...",
-      success: "Verifique seu email ✨",
+      success: "Você já está dentro! ✨",
       error: "Algo deu errado.",
       footer:
         "Você não pode curar o que não escuta. Seu corpo é o diário onde sua alma escreve.",
@@ -78,7 +78,7 @@ export default function LeadMagnetPage() {
       placeholder: "Ton email ici...",
       button: "Je commence",
       loading: "Envoi...",
-      success: "Vérifie ton email ✨",
+      success: "Vous êtes inscrit(e) ! ✨",
       error: "Une erreur est survenue.",
       footer:
         "Tu ne peux pas guérir ce que tu n’écoutes pas. Ton corps est le journal où ton âme écrit.",
@@ -89,6 +89,48 @@ export default function LeadMagnetPage() {
   };
 
   const t = texts[language as keyof typeof texts];
+
+
+  const downloadLabels = {
+    es: {
+      download: "Descargar ebook gratis",
+      existing: "Ya lo he descargado",
+      continue: "Continuar a la descarga",
+      success: "¡Ya estás dentro! ✨",
+      note: "Elige tu idioma en Payhip y descarga el regalo gratuito.",
+    },
+    en: {
+      download: "Download the free ebook",
+      existing: "I've already downloaded it",
+      continue: "Continue to download",
+      success: "You're in! ✨",
+      note: "Choose your language on Payhip and download your free gift.",
+    },
+    fr: {
+      download: "Télécharger l'ebook gratuit",
+      existing: "Je l'ai déjà téléchargé",
+      continue: "Continuer vers le téléchargement",
+      success: "C'est fait ! ✨",
+      note: "Choisis ta langue sur Payhip et télécharge ton cadeau gratuit.",
+    },
+    pt: {
+      download: "Baixar ebook grátis",
+      existing: "Já fiz o download",
+      continue: "Continuar para o download",
+      success: "Tudo pronto! ✨",
+      note: "Escolha seu idioma no Payhip e baixe seu presente gratuito.",
+    },
+  }[language as keyof typeof texts];
+
+  const payhipUrl = "https://payhip.com/b/Bzn24";
+  const markFreebieClaimed = () => {
+    try {
+      sessionStorage.setItem("drevaia_freebie_claimed", "1");
+    } catch {
+      // Ignorar restricciones de almacenamiento en sesión
+    }
+  };
+
 
   // 🔌 Envío
   const handleSubmit = async (e: React.FormEvent) => {
@@ -155,32 +197,80 @@ export default function LeadMagnetPage() {
             {t.subtitle}
           </p>
 
-          {!sent ? (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          
+          <div className="flex flex-col gap-4">
+            {!sent ? (
+              <>
+                <a
+                  href={payhipUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                    onClick={markFreebieClaimed}
+                  className="block p-4 rounded-2xl bg-white text-black font-semibold hover:bg-gray-200 transition"
+                >
+                  {downloadLabels.download}
+                </a>
 
-              <input
-                type="email"
-                required
-                placeholder={t.placeholder}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="p-4 rounded-2xl bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-white"
-              />
+                <a href={`/${language}#ebooks`}
+                    onClick={markFreebieClaimed}
+                  className="block p-4 rounded-2xl border border-white/25 bg-white/10 text-white font-medium hover:bg-white/15 transition"
+                >
+                  {downloadLabels.existing}
+                </a>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="p-4 rounded-2xl bg-white text-black font-semibold hover:bg-gray-200 transition disabled:opacity-50"
-              >
-                {loading ? t.loading : t.button}
-              </button>
+                <p className="text-gray-400 text-sm">
+                  {downloadLabels.note}
+                </p>
 
-            </form>
-          ) : (
-            <p className="text-green-400 text-lg mt-6">
-              {t.success}
-            </p>
-          )}
+                <div className="border-t border-white/15 pt-5 mt-2">
+  <p className="text-gray-300 text-sm mb-4">
+    {language === "es"
+      ? "¿Quieres recibir reflexiones de Drevaia por correo?"
+      : language === "en"
+      ? "Would you like to receive Drevaia reflections by email?"
+      : language === "fr"
+      ? "Souhaites-tu recevoir les réflexions de Drevaia par e-mail ?"
+      : "Quer receber reflexões da Drevaia por e-mail?"}
+  </p>
+
+                  <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                    <input
+                      type="email"
+                      required
+                      placeholder={t.placeholder}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="p-4 rounded-2xl bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-white"
+                    />
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="p-4 rounded-2xl bg-white text-black font-semibold hover:bg-gray-200 transition disabled:opacity-50"
+                    >
+                      {loading ? t.loading : t.button}
+                    </button>
+                  </form>
+                </div>
+              </>
+            ) : (
+              <div className="flex flex-col gap-4">
+                <p className="text-green-400 text-lg">
+                  {downloadLabels.success}
+                </p>
+
+                <a
+                  href={payhipUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                    onClick={markFreebieClaimed}
+                  className="block p-4 rounded-2xl bg-white text-black font-semibold hover:bg-gray-200 transition"
+                >
+                  {downloadLabels.continue}
+                </a>
+              </div>
+            )}
+          </div>
 
           <p className="text-xs text-gray-500 mt-10 leading-relaxed">
             {t.footer}

@@ -14,7 +14,7 @@ import { MutationEngine } from "./mutation-engine.ts";
 
 import type {
   MutationProposal,
-} from "../mutation-contract.ts";
+} from "./mutation-contract.ts";
 
 function assert(
   condition: boolean,

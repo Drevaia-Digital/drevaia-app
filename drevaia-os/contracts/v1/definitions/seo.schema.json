@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drevaia.ai/contracts/v1/definitions/seo.schema.json",
+  "title": "DREVAIA SEO Metadata",
+  "description": "Structured SEO metadata generated for a DREVAIA editorial edition.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "slug": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "keywords",
+    "slug"
+  ]
+}

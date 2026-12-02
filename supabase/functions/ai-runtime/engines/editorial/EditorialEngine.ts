@@ -28,18 +28,19 @@ export class EditorialEngine {
   reflection: string,
   language: string,
   metricsSink?: AICallMetricsSink,
+  knowledgeContext?: string,
 ): Promise<EditorialEngineResult> {
 
     const analysis =
       analyzeReflection(reflection);
 
     const prompt =
-      buildEditorialPrompt(
-        reflection,
-        analysis,
-        undefined,
-        language,
-      );
+  buildEditorialPrompt(
+    reflection,
+    analysis,
+    knowledgeContext,
+    language,
+  );
 
     const editorial =
   await aiClient.generate({

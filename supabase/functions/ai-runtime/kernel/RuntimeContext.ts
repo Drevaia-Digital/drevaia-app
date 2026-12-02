@@ -1,4 +1,5 @@
 import type { KnowledgeEntry } from "../knowledge/domain/KnowledgeEntry.ts";
+
 /**
  * Runtime Metrics
  */
@@ -41,6 +42,11 @@ export interface RuntimeContext {
    * Original user reflection.
    */
   reflection: string;
+
+  /**
+   * Project associated with this execution.
+   */
+  projectId?: string;
 
   /**
    * Editorial output.

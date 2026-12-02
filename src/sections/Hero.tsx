@@ -535,9 +535,9 @@ export function Hero({ language }: Props) {
 
           )}
 
-          <Link
-            to="/library"
-          >
+          <a
+  href={`/${language}/empieza`}
+  >
 
             <Button
               variant="outline"
@@ -574,9 +574,9 @@ export function Hero({ language }: Props) {
                 "
               />
 
-            </Button>
+             </Button>
 
-          </Link>
+          </a>
 
         </div>
 

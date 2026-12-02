@@ -19,7 +19,7 @@ import type {
 function assert(
   condition: boolean,
   message: string,
-): void {
+): asserts condition {
   if (!condition) {
     throw new Error(`ASSERTION FAILED: ${message}`);
   }

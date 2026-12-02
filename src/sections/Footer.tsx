@@ -373,10 +373,8 @@ export function Footer({ t: _t }: FooterProps) {
             </p>
 
             <a
-              href="https://payhip.com/b/Bzn24"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
+  href={`/${language}/empieza`}
+  className="
                 inline-flex
                 items-center
                 gap-2

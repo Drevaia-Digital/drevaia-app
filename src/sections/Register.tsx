@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+﻿import { useState, useRef } from 'react';
 import { Send, Check, Heart, Sparkles, User, Mail, BookOpen, Loader2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -350,7 +350,7 @@ export function Register({ t, language }: RegisterProps) {
               {isLoading ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin" />
-                  <span>Enviando...</span>
+                  <span>{t.sending}</span>
                 </>
               ) : (
                 <>
@@ -365,3 +365,4 @@ export function Register({ t, language }: RegisterProps) {
     </section>
   );
 }
+

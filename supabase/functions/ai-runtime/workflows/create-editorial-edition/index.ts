@@ -1,11 +1,18 @@
-import { Workflow } from "../../kernel/WorkflowRegistry.ts";
+import {
+  Workflow,
+} from "../../kernel/WorkflowRegistry.ts";
+
+import type {
+  RuntimeExecutionContext,
+} from "../../kernel/RuntimeExecutionContext.ts";
 
 import type {
   EditorialGenerationRequest,
 } from "../../domain/EditorialGenerationRequest.ts";
 
-import { createEditorialEditionWorkflow }
-  from "../create-editorial-edition.ts";
+import {
+  createEditorialEditionWorkflow,
+} from "../create-editorial-edition.ts";
 
 /**
  * Workflow oficial para Editorial Edition.
@@ -15,6 +22,7 @@ export class CreateEditorialEditionWorkflow
 
   async execute(
     input: EditorialGenerationRequest,
+    context?: RuntimeExecutionContext,
   ) {
 
     const reflection =
@@ -22,6 +30,9 @@ export class CreateEditorialEditionWorkflow
 
     return createEditorialEditionWorkflow(
       reflection,
+      input.language ?? "es",
+      input.projectId,
+      context,
     );
 
   }

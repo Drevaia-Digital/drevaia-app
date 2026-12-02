@@ -20,24 +20,28 @@ export class KnowledgePipeline {
 
   async process(
 
-  reflection: string,
+    reflection: string,
 
-  editorial: string,
+    editorial: string,
 
-  language: string,
+    language: string,
 
-  metricsSink?: AICallMetricsSink,
+    projectId?: string,
 
-): Promise<KnowledgeEntry> {
+    metricsSink?: AICallMetricsSink,
+
+  ): Promise<KnowledgeEntry> {
 
     const analysis =
-  await semanticEngine.analyze(
-    editorial,
-    language,
-    metricsSink,
-  );
+      await semanticEngine.analyze(
+        editorial,
+        language,
+        metricsSink,
+      );
 
     return knowledgeBuilder.build({
+
+      projectId,
 
       workflow: "create-editorial-edition",
 

@@ -11,6 +11,7 @@ import type { Language } from "@/i18n";
 export interface CreateEditorialEditionRequest {
   reflection: string;
   language: Language;
+  projectId?: string;
 }
 
 export interface KnowledgeEntry {
@@ -64,6 +65,19 @@ export interface CreateEditorialEditionResponse {
   runtime: {
     model: string;
     version: string;
+  };
+
+  metrics: {
+    durationMs: number;
+    provider: string;
+    model: string;
+    promptTokens?: number;
+    completionTokens?: number;
+    totalTokens?: number;
+    estimatedCost?: number;
+    workflow: string;
+    stages: string[];
+    success: boolean;
   };
 
   execution: RuntimeExecution;

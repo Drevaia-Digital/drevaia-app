@@ -1,249 +1,193 @@
 /**
  * DREVAIA OS
- * Mutation Authorization Contract v0.8
+ * Mutation Authorization Contract v0.8.6
  * Contract Test
  *
- * This test verifies the separation between:
- *
- * Proposal
- * Evaluation
- * Approval
- * Authorization
- * Execution
- *
- * No mutation is executed here.
+ * Verifies authorization issuance, approval provenance, and validation
+ * against the current proposal/evaluation model.
  */
 
+import { MutationAuthorizationEngine } from "../mutation-authorization-engine.ts";
+import { MutationIntegrityEngine } from "../mutation-integrity-engine.ts";
 import type {
+  MutationProposal,
+  MutationEvaluationResult,
+} from "../mutation-contract.ts";
+import type {
+  IssueAuthorizationInput,
   MutationApproval,
   MutationAuthorization,
-  MutationAuthorizationIssueInput,
-  MutationAuthorizationValidationResult,
-} from "../mutation-authorization-contract";
+} from "../mutation-authorization-contract.ts";
 
 function assert(
-  condition: boolean,
+  condition: unknown,
   message: string,
-): void {
+): asserts condition {
   if (!condition) {
     throw new Error(`ASSERTION FAILED: ${message}`);
   }
 }
 
-/**
- * ============================================================
- * 1. Explicit approval
- * ============================================================
- */
+async function assertRejects(
+  operation: () => Promise<unknown>,
+  message: string,
+): Promise<void> {
+  let rejected = false;
+
+  try {
+    await operation();
+  } catch {
+    rejected = true;
+  }
+
+  assert(rejected, message);
+}
+
+const proposal: MutationProposal = {
+  proposalId: "mutation:test:001",
+  actorId: "agent:architect",
+  actorType: "agent",
+  action: "agent.update",
+  targetType: "agent",
+  targetId: "agent:creative-director",
+  resourceType: "agent",
+  reason: "Update the approved agent configuration.",
+  requestedChange: {
+    modelPolicy: {
+      preferredModels: ["model-a"],
+    },
+  },
+  riskLevel: "medium",
+  reversible: true,
+  blastRadius: "limited",
+  status: "proposed",
+  createdAt: "2099-09-15T16:59:00.000Z",
+};
+
+const evaluation: MutationEvaluationResult = {
+  proposalId: proposal.proposalId,
+  decision: "approve",
+  requiresHumanApproval: true,
+  reason: "Explicit approval required for this protected change.",
+  evaluatedAt: "2099-09-15T17:00:00.000Z",
+};
+
 const approval: MutationApproval = {
   approvalId: "approval:test:001",
-
-  approvedBy: "human:noa",
-
+  approvedBy: "human:independent-reviewer",
   approvedActorType: "human",
-
-  approvedAt: "2026-09-15T17:00:00.000Z",
-
-  reason: "Explicitly approved after review.",
+  approvedAt: "2099-09-15T17:01:00.000Z",
+  reason: "Reviewed and approved for the specified target.",
 };
 
-assert(
-  approval.approvedActorType === "human",
-  "Approval must preserve the approving actor type.",
-);
+const integrityEngine = new MutationIntegrityEngine();
+const authorizationEngine = new MutationAuthorizationEngine(integrityEngine);
 
-assert(
-  approval.approvedBy === "human:noa",
-  "Approval must preserve the explicit approver identity.",
-);
-
-/**
- * ============================================================
- * 2. Authorization issue input
- * ============================================================
- */
-const issueInput: MutationAuthorizationIssueInput = {
-  proposalId: "mutation:test:001",
-
-  requesterId: "agent:architect",
-
-  requesterActorType: "agent",
-
-  action: "agent.update",
-
-  targetType: "agent",
-
-  targetId: "agent:creative-director",
-
-  resourceType: "agent",
-
-  approvedBy: "human:noa",
-
-  approvedActorType: "human",
-
-  approvalReason: "Approved after human review.",
-
-  issuedAt: "2026-09-15T17:01:00.000Z",
-
-  expiresAt: "2026-09-15T18:01:00.000Z",
-
-  constraints: [
-    "target-only",
-    "single-execution",
-    "no-policy-change",
-  ],
-};
-
-assert(
-  issueInput.requesterId !== issueInput.approvedBy,
-  "Requester and approver must be represented independently.",
-);
-
-assert(
-  issueInput.approvedActorType === "human",
-  "Test authorization requires an explicit human approver.",
-);
-
-assert(
-  issueInput.targetType === "agent",
-  "Authorization input must preserve target type.",
-);
-
-assert(
-  issueInput.resourceType === "agent",
-  "Authorization input must preserve resource type.",
-);
-
-/**
- * ============================================================
- * 3. Immutable authorization artifact
- * ============================================================
- */
-const authorization: MutationAuthorization = {
-  authorizationId: "authorization:test:001",
-
-  proposalId: issueInput.proposalId,
-
-  decision: "approved",
-
-  requesterId: issueInput.requesterId,
-
-  requesterActorType: issueInput.requesterActorType,
-
-  authorizedBy: issueInput.approvedBy,
-
-  authorizedActorType: issueInput.approvedActorType,
-
+const issueInput: IssueAuthorizationInput = {
+  proposal,
+  evaluation,
+  authorizedBy: "system:authorization-service",
+  authorizedActorType: "system",
   approval,
-
-  action: issueInput.action,
-
-  targetType: issueInput.targetType,
-
-  targetId: issueInput.targetId,
-
-  resourceType: issueInput.resourceType,
-
-  issuedAt: issueInput.issuedAt,
-
-  expiresAt: issueInput.expiresAt,
-
-  constraints: issueInput.constraints,
-
-  status: "issued",
+  integrity: await integrityEngine.createBinding(proposal),
+  constraints: ["target-only", "single-execution"],
+  issuedAt: "2099-09-15T17:02:00.000Z",
+  expiresAt: "2099-09-15T18:02:00.000Z",
 };
 
-assert(
-  authorization.decision === "approved",
-  "Authorization must represent an explicit approved decision.",
-);
+const authorization: MutationAuthorization =
+  await authorizationEngine.issue(issueInput);
 
 assert(
   authorization.status === "issued",
-  "New authorization must begin in issued status.",
+  "A valid approved proposal must produce an issued authorization.",
 );
-
 assert(
-  authorization.proposalId === issueInput.proposalId,
-  "Authorization must reference the originating proposal.",
+  authorization.proposalId === proposal.proposalId,
+  "Authorization must remain bound to the evaluated proposal.",
 );
-
 assert(
-  authorization.requesterId === issueInput.requesterId,
-  "Authorization must preserve requester identity.",
+  authorization.requesterId === proposal.actorId &&
+    authorization.requesterActorType === proposal.actorType,
+  "Authorization must preserve the original requester identity.",
 );
-
 assert(
-  authorization.authorizedBy === issueInput.approvedBy,
-  "Authorization must preserve approver identity.",
+  authorization.authorizedBy === issueInput.authorizedBy &&
+    authorization.authorizedActorType === issueInput.authorizedActorType,
+  "Authorization must preserve its issuer provenance.",
 );
-
 assert(
-  authorization.approval.approvalId === approval.approvalId,
-  "Authorization must preserve approval provenance.",
+  authorization.approval.approvalId === approval.approvalId &&
+    authorization.approval.approvedBy === approval.approvedBy &&
+    authorization.approval.approvedActorType === "human" &&
+    authorization.approval.reason === approval.reason,
+  "Authorization must preserve explicit human approval provenance.",
 );
-
 assert(
-  authorization.constraints.length === 3,
+  authorization.integrity.fingerprint === issueInput.integrity.fingerprint,
+  "Authorization must retain the proposal integrity binding.",
+);
+assert(
+  authorization.constraints.length === 2,
   "Authorization constraints must be preserved.",
 );
+assert(
+  !("decision" in authorization),
+  "Authorization must not duplicate the evaluation decision.",
+);
 
-/**
- * ============================================================
- * 4. Validation result
- * ============================================================
- */
-const validation: MutationAuthorizationValidationResult = {
-  valid: true,
+const validation = await authorizationEngine.validate(authorization, proposal);
+assert(
+  validation.valid,
+  "A correctly issued authorization must validate against its proposal.",
+);
+assert(
+  validation.reason.length > 0,
+  "Validation must explain its result.",
+);
+assert(
+  !("authorizationId" in validation) && !("proposalId" in validation),
+  "Validation result must retain the current valid/reason structure.",
+);
 
-  authorizationId: authorization.authorizationId,
-
-  proposalId: authorization.proposalId,
-
-  reason: "Authorization is structurally valid.",
+const substitutedProposal: MutationProposal = {
+  ...proposal,
+  targetId: "agent:substituted-target",
 };
-
+const substitutedValidation = await authorizationEngine.validate(
+  authorization,
+  substitutedProposal,
+);
 assert(
-  validation.valid === true,
-  "Valid authorization must be representable as valid.",
+  !substitutedValidation.valid,
+  "Authorization must not validate against a substituted proposal target.",
 );
 
-assert(
-  validation.authorizationId === authorization.authorizationId,
-  "Validation must reference the exact authorization.",
+await assertRejects(
+  () => authorizationEngine.issue({
+    ...issueInput,
+    evaluation: { ...evaluation, decision: "review" },
+  }),
+  "REVIEW must not issue an authorization.",
 );
-
-assert(
-  validation.proposalId === authorization.proposalId,
-  "Validation must reference the originating proposal.",
+await assertRejects(
+  () => authorizationEngine.issue({
+    ...issueInput,
+    evaluation: { ...evaluation, decision: "deny" },
+  }),
+  "DENY must not issue an authorization.",
 );
-
-/**
- * ============================================================
- * 5. Security boundary
- * ============================================================
- *
- * The contract must make it impossible to confuse:
- *
- * requester
- *      ≠
- * approver
- *      ≠
- * executor
- *
- * The executor is deliberately NOT represented here.
- */
-assert(
-  "executorId" in authorization === false,
-  "Authorization must not implicitly grant executor identity.",
+await assertRejects(
+  () => authorizationEngine.issue({
+    ...issueInput,
+    approval: {
+      ...approval,
+      approvedBy: proposal.actorId,
+    },
+  }),
+  "A requester must not self-approve a mutation requiring human approval.",
 );
-
-/**
- * ============================================================
- * Final result
- * ============================================================
- */
 
 console.log(
-  "DREVAIA OS Mutation Authorization Contract v0.8: PASS",
+  "DREVAIA OS Mutation Authorization Contract v0.8.6: PASS",
 );

@@ -4,7 +4,7 @@
 
 import type {
   KnowledgeEntry,
-} from "../../domain/KnowledgeEntry.ts";
+} from "../domain/KnowledgeEntry.ts";
 
 export class KnowledgeContextBuilder {
 

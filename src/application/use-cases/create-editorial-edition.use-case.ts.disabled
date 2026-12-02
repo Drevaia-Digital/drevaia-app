@@ -1,0 +1,34 @@
+import { runtime } from "../../../../ai-runtime/src";
+import { Workflow } from "../../../../ai-runtime/src";
+
+import { EditorialBrief } from "@/engines/content-transformer/types/editorial-brief";
+import { ContentEdition } from "@/engines/content-transformer/types/content-edition";
+
+export class CreateEditorialEditionUseCase {
+
+  public async execute(
+    brief: EditorialBrief
+  ): Promise<ContentEdition> {
+
+    const response =
+      await runtime.execute<
+        EditorialBrief,
+        ContentEdition
+      >({
+        workflow: Workflow.CREATE_EDITORIAL_EDITION,
+        input: brief
+      });
+
+    if (!response.success || !response.data) {
+      throw new Error(
+        response.error ?? "Runtime error."
+      );
+    }
+
+    return response.data;
+  }
+
+}
+
+export const createEditorialEdition =
+  new CreateEditorialEditionUseCase();

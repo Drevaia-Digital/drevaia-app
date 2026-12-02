@@ -29,14 +29,6 @@ import type {
   EditorialGenerationContext,
 } from "../../domain/context/EditorialGenerationContext.ts";
 
-export interface EditorialGenerationRequest {
-
-  reflection: string;
-
-  language: string;
-
-}
-
 export interface EditorialGenerationResponse {
 
   editorial: EditorialEngineResult;
@@ -61,15 +53,32 @@ export class EditorialGenerationService {
     metricsSink?: AICallMetricsSink,
   ): Promise<EditorialEngineResult> {
 
+  console.log(
+  "[DREVAIA MEMORY] Editorial Context:",
+  {
+    hasContext:
+      typeof context.metadata?.knowledgeContext === "string" &&
+      context.metadata.knowledgeContext.length > 0,
+    contextLength:
+      typeof context.metadata?.knowledgeContext === "string"
+        ? context.metadata.knowledgeContext.length
+        : 0,
+  },
+);
+
     return await editorialEngine.generate(
 
-      context.reflection,
+  context.reflection,
 
-      context.language,
+  context.language,
 
-      metricsSink,
+  metricsSink,
 
-    );
+  typeof context.metadata?.knowledgeContext === "string"
+    ? context.metadata.knowledgeContext
+    : undefined,
+
+);
 
   }
 
@@ -100,6 +109,8 @@ export class EditorialGenerationService {
       context.language,
 
       editorial,
+
+      context.projectId,
 
       metricsSink,
 

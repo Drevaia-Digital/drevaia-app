@@ -38,6 +38,12 @@ export interface AIProject {
   review: AIWorkspaceReview | null;
 
   runtime: AIWorkspaceRuntime | null;
+
+  /**
+   * Whether this AI Studio project
+   * is marked as a favorite.
+   */
+  isFavorite: boolean;
 }
 
 /**
@@ -61,6 +67,12 @@ export interface AIProjectInsert {
   review: AIWorkspaceReview | null;
 
   runtime: AIWorkspaceRuntime | null;
+
+  /**
+   * Optional on insert because
+   * Supabase defaults this to false.
+   */
+  isFavorite?: boolean;
 }
 
 /**
@@ -86,4 +98,6 @@ export interface AIProjectSummary {
   createdAt?: string;
 
   updatedAt?: string;
+
+  isFavorite: boolean;
 }

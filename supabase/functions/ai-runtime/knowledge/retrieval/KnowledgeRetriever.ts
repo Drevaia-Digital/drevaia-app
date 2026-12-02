@@ -1,73 +1,74 @@
 /**
  * DREVAIA Knowledge Retriever
  *
- * Responsible for retrieving the most relevant
- * knowledge entries for a generation request.
+ * Retrieves and ranks relevant knowledge entries
+ * for a generation request.
  */
 
 import type {
   KnowledgeEntry,
-} from "../../domain/KnowledgeEntry.ts";
+} from "../domain/KnowledgeEntry.ts";
 
 import type {
   KnowledgeRepository,
-} from "../../repositories/KnowledgeRepository.ts";
+} from "../repositories/KnowledgeRepository.ts";
 
+import {
+  knowledgeRanking,
+} from "./KnowledgeRanking.ts";
+
+/**
+ * Parameters used to retrieve contextual knowledge.
+ */
 export interface KnowledgeRetrievalRequest {
-
-  /**
-   * User reflection.
-   */
   reflection: string;
-
-  /**
-   * Detected topic.
-   */
   topic?: string;
-
-  /**
-   * Detected emotion.
-   */
+  projectId?: string;
   emotion?: string;
-
-  /**
-   * Language.
-   */
   language?: string;
-
-  /**
-   * Maximum results.
-   */
   limit?: number;
-
 }
 
 export class KnowledgeRetriever {
-
   constructor(
-
-    private readonly repository:
-      KnowledgeRepository,
-
+    private readonly repository: KnowledgeRepository,
   ) {}
 
   async retrieve(
-
     request: KnowledgeRetrievalRequest,
-
   ): Promise<KnowledgeEntry[]> {
 
-    return await this.repository.search({
+    const query =
+      request.topic?.trim() ||
+      request.reflection.trim();
 
-      query:
-        request.topic ??
-        request.reflection,
+    if (!query) {
+      return [];
+    }
 
-      limit:
-        request.limit ?? 5,
+    const requestedLimit = request.limit ?? 5;
 
+    const limit = Number.isFinite(requestedLimit)
+      ? Math.max(
+          1,
+          Math.min(20, Math.floor(requestedLimit)),
+        )
+      : 5;
+
+    const entries = await this.repository.search({
+      query,
+      projectId: request.projectId,
+      language: request.language,
+      emotion: request.emotion,
+      limit,
     });
 
+    return knowledgeRanking
+      .rank(entries, {
+        query,
+        language: request.language,
+      })
+      .slice(0, limit)
+      .map(({ entry }) => entry);
   }
-
 }

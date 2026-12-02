@@ -69,11 +69,13 @@ function EbookCardComponent({
           </p>
         )}
 
-        {price && (
-          <p className="text-xs text-indigo-400 font-medium mt-1">
-            ${price}
-          </p>
-        )}
+        
+{price !== undefined && price !== null && (
+  <p className="text-xs text-indigo-400 font-medium mt-1">
+    {Number(price) === 0 ? "GRATIS" : `$${price}`}
+  </p>
+)}
+
       </div>
     </motion.article>
   );

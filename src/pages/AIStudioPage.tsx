@@ -1,4 +1,5 @@
 import {
+
   useEffect,
   useState,
 } from "react";
@@ -58,6 +59,10 @@ import {
 } from "@/components/ai-studio";
 
 import {
+  AI_TEMPLATES,
+} from "@/application/ai/templates/AITemplates";
+
+import {
   exportService,
 } from "@/application/export/ExportService";
 
@@ -95,6 +100,17 @@ export default function AIStudioPage() {
 
   const projectId =
     searchParams.get("project");
+
+const templateId =
+  searchParams.get("template");
+
+const selectedTemplate =
+  templateId
+    ? AI_TEMPLATES.find(
+        (template) =>
+          template.id === templateId,
+      )
+    : undefined;
 
   /*
    * Restaura un proyecto persistido
@@ -171,18 +187,47 @@ export default function AIStudioPage() {
           return;
         }
 
-        /*
-         * Convierte el proyecto persistido
-         * en el estado de AI Studio.
+                /*
+         * Restore the persisted project workspace.
          */
         const restoredWorkspace =
           aiWorkspaceMapper.projectToWorkspace(
             project,
           );
 
-        setWorkspace(
-          restoredWorkspace,
-        );
+        /*
+         * Restore the knowledge associated
+         * with the persisted project.
+         */
+        let restoredKnowledge = null;
+        let knowledgeRestoreError = false;
+
+        try {
+          restoredKnowledge =
+            await aiStudioService.getProjectKnowledge(
+              projectId,
+            );
+        } catch (knowledgeError) {
+          knowledgeRestoreError = true;
+
+          console.error(
+            "[DREVAIA KNOWLEDGE] Failed to restore project knowledge:",
+            knowledgeError,
+          );
+        }
+
+        if (!mounted) {
+          return;
+        }
+
+        setWorkspace({
+          ...restoredWorkspace,
+          knowledge: restoredKnowledge,
+          loading: false,
+          error: knowledgeRestoreError
+            ? "El proyecto se abrió, pero no fue posible recuperar su conocimiento guardado."
+            : null,
+        });
 
         console.log(
           "[DREVAIA HISTORY] Project restored:",
@@ -270,154 +315,172 @@ export default function AIStudioPage() {
     });
   };
 
-  const handleGenerate = async () => {
-    if (!workspace.reflection.trim()) {
-      return;
-    }
+  
+const handleGenerate = async () => {
+  if (!workspace.reflection.trim()) {
+    return;
+  }
 
-    if (authLoading) {
-      setWorkspace((previous) => ({
-        ...previous,
-        error:
-          "Verificando la sesión...",
-      }));
+  if (authLoading) {
+    setWorkspace((previous) => ({
+      ...previous,
+      error: "Verificando la sesión...",
+    }));
 
-      return;
-    }
+    return;
+  }
 
-    const frontendStart =
-      performance.now();
+  if (projectLoading) {
+    return;
+  }
 
-    console.log(
-      "[DREVAIA FRONTEND] Generation started",
-    );
+  const frontendStart = performance.now();
 
-    try {
-      setWorkspace((previous) => ({
-        ...previous,
-        loading: true,
-        error: null,
-      }));
+  console.log(
+    "[DREVAIA FRONTEND] Generation started",
+    {
+      projectId: projectId ?? null,
+    },
+  );
 
-      /*
-       * Después de OAuth, el estado React
-       * puede tardar un instante en reflejar
-       * la sesión.
-       *
-       * Primero usamos el usuario del contexto.
-       * Si todavía no existe, consultamos Supabase
-       * directamente.
-       */
-      let currentUser = user;
+  try {
+    setWorkspace((previous) => ({
+      ...previous,
+      loading: true,
+      error: null,
+    }));
 
-      if (!currentUser) {
-        const {
-          data: {
-            user: freshUser,
-          },
-          error: authError,
-        } = await supabase.auth.getUser();
+    /*
+     * Resolve the authenticated user.
+     */
+    let currentUser = user;
 
-        if (authError) {
-          console.error(
-            "[DREVAIA AUTH] Error getting current user:",
-            authError,
-          );
+    if (!currentUser) {
+      const {
+        data: { user: freshUser },
+        error: authError,
+      } = await supabase.auth.getUser();
 
-          throw new Error(
-            "No se pudo verificar la sesión de autenticación.",
-          );
-        }
+      if (authError) {
+        console.error(
+          "[DREVAIA AUTH] Error getting current user:",
+          authError,
+        );
 
-        if (!freshUser) {
-          throw new Error(
-            "No hay una sesión autenticada disponible. Inicia sesión para continuar.",
-          );
-        }
-
-        currentUser = freshUser;
+        throw new Error(
+          "No se pudo verificar la sesión de autenticación.",
+        );
       }
 
-      console.log(
-        "[DREVAIA AUTH] Authenticated user:",
-        currentUser.id,
-      );
+      if (!freshUser) {
+        throw new Error(
+          "No hay una sesión autenticada disponible. Inicia sesión para continuar.",
+        );
+      }
 
-      const edition =
-        await aiStudioService.generateEditorialEdition({
-          reflection:
-            workspace.reflection,
-          language,
-        });
+      currentUser = freshUser;
+    }
 
-      const updatedWorkspace:
-        AIWorkspaceState = {
-        ...workspace,
-        editorial:
-          edition.editorial,
-        seo:
-          edition.seo,
-        review:
-          edition.review,
-        runtime:
-          edition.runtime,
-        loading: false,
-        error: null,
-      };
+    console.log(
+      "[DREVAIA AUTH] Authenticated user:",
+      currentUser.id,
+    );
 
-      setWorkspace(
-        updatedWorkspace,
-      );
+    const effectiveReflection = selectedTemplate
+      ? `${t.aiStudio.templates[selectedTemplate.id as keyof typeof t.aiStudio.templates].prompt}\n\nReflexión del usuario:\n${workspace.reflection}`
+      : workspace.reflection;
 
+    /*
+     * Generate using the existing project context.
+     */
+    const edition =
+      await aiStudioService.generateEditorialEdition({
+        reflection: effectiveReflection,
+        language,
+        projectId: projectId ?? undefined,
+      });
+
+    const updatedWorkspace: AIWorkspaceState = {
+      ...workspace,
+      editorial: edition.editorial,
+      knowledge: edition.knowledge,
+      seo: edition.seo,
+      review: edition.review,
+      runtime: edition.runtime,
+      metrics: edition.metrics,
+      execution: edition.execution,
+      loading: false,
+      error: null,
+    };
+
+    /*
+     * Update the existing project or create a new one.
+     */
+    const savedProjectId =
       await aiStudioService.saveWorkspace(
         updatedWorkspace,
         language,
         currentUser.id,
+        projectId ?? undefined,
       );
 
-      /*
-       * Si estábamos viendo un proyecto
-       * anterior y generamos una nueva edición,
-       * quitamos el identificador del proyecto
-       * para que la nueva edición sea independiente.
-       */
-      if (projectId) {
-        setSearchParams(
-          {},
-          {
-            replace: true,
-          },
-        );
-      }
+    /*
+     * Persist knowledge under the same project ID.
+     */
+    await aiStudioService.saveKnowledge(
+      edition.knowledge,
+      savedProjectId,
+    );
 
-      console.log(
-        "[DREVAIA FRONTEND] Generation completed",
+    /*
+     * Update the URL only when a new project
+     * has been created or the ID has changed.
+     */
+    if (savedProjectId !== projectId) {
+      const nextSearchParams =
+        new URLSearchParams(searchParams);
+
+      nextSearchParams.set(
+        "project",
+        savedProjectId,
+      );
+
+      setSearchParams(
+        nextSearchParams,
         {
-          durationMs:
-            Math.round(
-              performance.now() -
-                frontendStart,
-            ),
-          userId:
-            currentUser.id,
+          replace: true,
         },
       );
-    } catch (error) {
-      console.error(
-        "[DREVAIA FRONTEND] Generation failed",
-        error,
-      );
-
-      setWorkspace((previous) => ({
-        ...previous,
-        loading: false,
-        error:
-          error instanceof Error
-            ? error.message
-            : "Ha ocurrido un error al generar la Editorial Edition.",
-      }));
     }
-  };
+
+    setWorkspace(updatedWorkspace);
+
+    console.log(
+      "[DREVAIA FRONTEND] Generation completed",
+      {
+        durationMs: Math.round(
+          performance.now() - frontendStart,
+        ),
+        userId: currentUser.id,
+        projectId: savedProjectId,
+      },
+    );
+  } catch (error) {
+    console.error(
+      "[DREVAIA FRONTEND] Generation failed",
+      error,
+    );
+
+    setWorkspace((previous) => ({
+      ...previous,
+      loading: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Ha ocurrido un error al generar la Editorial Edition.",
+    }));
+  }
+};
 
   return (
     <div className="min-h-screen bg-[#090611] text-white">
@@ -466,6 +529,31 @@ export default function AIStudioPage() {
               Cargando proyecto...
             </div>
           )}
+
+          {selectedTemplate && (
+  <div
+    className="
+      rounded-2xl
+      border
+      border-violet-500/20
+      bg-violet-500/5
+      px-5
+      py-4
+    "
+  >
+    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-400">
+      Plantilla seleccionada
+    </p>
+
+    <p className="mt-2 text-base font-semibold text-white">
+      {t.aiStudio.templates[selectedTemplate.id as keyof typeof t.aiStudio.templates].title}
+    </p>
+
+    <p className="mt-1 text-sm leading-6 text-zinc-400">
+      {t.aiStudio.templates[selectedTemplate.id as keyof typeof t.aiStudio.templates].description}
+    </p>
+  </div>
+)}
 
           <ReflectionEditor
             value={

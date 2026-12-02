@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DREVAIA AI Pricing Catalog
  *
  * Canonical pricing registry used by Runtime

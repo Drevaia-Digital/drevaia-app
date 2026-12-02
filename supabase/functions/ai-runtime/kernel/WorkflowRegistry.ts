@@ -3,8 +3,21 @@
  *
  * Todo Workflow debe implementar esta interfaz.
  */
-export interface Workflow<TInput = unknown, TResult = unknown> {
-  execute(input: TInput): Promise<TResult>;
+
+import type {
+  RuntimeExecutionContext,
+} from "./RuntimeExecutionContext.ts";
+
+export interface Workflow<
+  TInput = unknown,
+  TResult = unknown,
+> {
+
+  execute(
+    input: TInput,
+    context?: RuntimeExecutionContext,
+  ): Promise<TResult>;
+
 }
 
 /**
@@ -19,21 +32,31 @@ export class WorkflowRegistry {
     name: string,
     workflow: Workflow,
   ) {
-    this.workflows.set(name, workflow);
+
+    this.workflows.set(
+      name,
+      workflow,
+    );
+
   }
 
-  get(name: string): Workflow {
+  get(
+    name: string,
+  ): Workflow {
 
     const workflow =
       this.workflows.get(name);
 
     if (!workflow) {
+
       throw new Error(
         `Workflow "${name}" not found.`,
       );
+
     }
 
     return workflow;
+
   }
 
 }

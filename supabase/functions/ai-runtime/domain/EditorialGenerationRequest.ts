@@ -7,4 +7,12 @@ export interface EditorialGenerationRequest {
 
   language?: string;
 
+  /**
+   * Optional project identifier.
+   *
+   * Present when the generation belongs
+   * to an existing project.
+   */
+  projectId?: string;
+
 }

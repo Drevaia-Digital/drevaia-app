@@ -34,12 +34,15 @@ import type {
 } from "../mutation-executor-contract";
 
 import type {
-  AuthenticatedPrincipal,
   MutationServerBoundaryContract,
   MutationServerBoundaryExecutionResult,
   MutationServerBoundaryRequest,
   MutationServerBoundaryVerificationResult,
 } from "../mutation-server-boundary-contract";
+
+import type {
+  AuthenticatedPrincipal,
+} from "../../../identity/authenticated-principal-contract.ts";
 
 /**
  * ============================================================

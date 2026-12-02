@@ -12,6 +12,7 @@ export class RuntimeContextFactory {
     workflow: string;
     language: string;
     reflection: string;
+    projectId?: string;
   }): RuntimeContext {
 
     return {
@@ -29,6 +30,8 @@ export class RuntimeContextFactory {
       language: params.language,
 
       reflection: params.reflection,
+
+      projectId: params.projectId,
 
       /**
        * Runtime outputs.

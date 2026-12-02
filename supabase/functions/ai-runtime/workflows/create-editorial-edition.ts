@@ -31,12 +31,28 @@ import type {
 } from "../kernel/WorkflowRegistry.ts";
 
 import type {
+  RuntimeExecutionContext,
+} from "../kernel/RuntimeExecutionContext.ts";
+
+import type {
   EditorialGenerationContext,
 } from "../domain/context/EditorialGenerationContext.ts";
 
 import {
   runtimeContextFactory,
 } from "../kernel/RuntimeContextFactory.ts";
+
+import {
+  SupabaseKnowledgeRepository,
+} from "../knowledge/repositories/SupabaseKnowledgeRepository.ts";
+
+import {
+  KnowledgeRetriever,
+} from "../knowledge/retrieval/KnowledgeRetriever.ts";
+
+import {
+  knowledgeContextBuilder,
+} from "../knowledge/retrieval/KnowledgeContextBuilder.ts";
 
 /**
  * Workflow oficial para crear una Editorial Edition.
@@ -45,13 +61,13 @@ import {
  *
  * Editorial
  *    ↓
- * ┌──┴──────────────┐
- * ↓                 ↓
- * Knowledge         SEO
- * ↓                 ↓
- * └───────┬─────────┘
- *         ↓
- *      Response
+ * ┌───┴───────────────┐
+ * ↓                   ↓
+ * Knowledge           SEO
+ * ↓                   ↓
+ * └─────────┬─────────┘
+ *           ↓
+ *        Response
  *
  * Knowledge and SEO both depend on the generated
  * editorial, but neither depends on the other.
@@ -69,8 +85,9 @@ import {
 export async function createEditorialEditionWorkflow(
   reflection: string,
   language: EditorialGenerationContext["language"],
+  projectId?: string,
+  executionContext?: RuntimeExecutionContext,
 ): Promise<CreateEditorialEditionResponse> {
-
   /**
    * Runtime execution context.
    *
@@ -86,6 +103,8 @@ export async function createEditorialEditionWorkflow(
 
       workflow:
         "create-editorial-edition",
+
+      projectId,
 
     });
 
@@ -107,21 +126,85 @@ export async function createEditorialEditionWorkflow(
    * Editorial services receive only the context
    * required for editorial generation.
    */
+  
+    /**
+   * Retrieve previously generated knowledge
+   * for the current generation.
+   *
+   * Retrieval uses the authenticated, request-scoped
+   * Supabase client so Row Level Security remains active.
+   */
+  let knowledgeContext = "";
+
+  if (executionContext?.supabase) {
+
+    const knowledgeRepository =
+      new SupabaseKnowledgeRepository(
+        executionContext.supabase,
+      );
+
+    const knowledgeRetriever =
+      new KnowledgeRetriever(
+        knowledgeRepository,
+      );
+
+        const retrievedKnowledge =
+      await knowledgeRetriever.retrieve({
+        reflection,
+        projectId,
+        language,
+        limit: 5,
+      });
+
+    console.log(
+  "[DREVAIA MEMORY] Knowledge Retrieval:",
+  {
+    count: retrievedKnowledge.length,
+    entries: retrievedKnowledge.map((entry) => ({
+      id: entry.id,
+      topic: entry.topic,
+      language: entry.language,
+      score: entry.score,
+    })),
+  },
+);
+
+    knowledgeContext =
+      knowledgeContextBuilder.build(
+        retrievedKnowledge,
+      );
+ 
+      console.log(
+      "[DREVAIA MEMORY] Knowledge Context:",
+      {
+        entries: retrievedKnowledge.length,
+        contextLength: knowledgeContext.length,
+        hasContext: knowledgeContext.length > 0,
+      },
+    );
+
+  }
+
   const context: EditorialGenerationContext = {
 
-    reflection:
-      runtimeContext.reflection,
+  reflection:
+    runtimeContext.reflection,
 
-    language:
-      runtimeContext.language,
+  language:
+    runtimeContext.language,
 
-    workflow:
-      runtimeContext.workflow,
+  workflow:
+    runtimeContext.workflow,
 
-    metadata:
-      runtimeContext.metadata,
+  projectId:
+    runtimeContext.projectId,
 
-  };
+  metadata: {
+    ...runtimeContext.metadata,
+    knowledgeContext,
+  },
+
+};
 
   try {
 
@@ -270,12 +353,12 @@ export async function createEditorialEditionWorkflow(
         editorial.review,
 
       runtime:
-  editorial.runtime,
+        editorial.runtime,
 
-metrics:
-  runtimeMetrics,
+      metrics:
+        runtimeMetrics,
 
-execution,
+      execution,
 
     };
 
@@ -374,15 +457,18 @@ export const createEditorialEditionWorkflowInstance:
     {
       reflection: string;
       language: EditorialGenerationContext["language"];
+      projectId?: string;
     },
     CreateEditorialEditionResponse
   > = {
 
-  async execute(input) {
+  async execute(input, executionContext) {
 
   return createEditorialEditionWorkflow(
     input.reflection,
     input.language ?? "es",
+    input.projectId,
+    executionContext,
   );
 
 },

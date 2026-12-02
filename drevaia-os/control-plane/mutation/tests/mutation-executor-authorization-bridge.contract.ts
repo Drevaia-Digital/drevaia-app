@@ -1,11 +1,12 @@
-import type { MutationAuthorization } from "./mutation-authorization-contract.ts";
-import type { MutationProposal } from "./mutation-contract.ts";
+import type { MutationAuthorization } from "../mutation-authorization-contract.ts";
+import type { MutationProposal } from "../mutation-contract.ts";
 import { MutationIntegrityEngine } from "../mutation-integrity-engine.ts";
 import type {
+  MutationBridgeDecision,
   MutationExecutorAuthorizationBridgeContract,
   MutationExecutorAuthorizationBridgeRequest,
   MutationExecutorAuthorizationBridgeResult,
-} from "./mutation-executor-authorization-bridge-contract.ts";
+} from "../mutation-executor-authorization-bridge-contract.ts";
 
 type TestCase = {
   readonly name: string;

@@ -7,9 +7,37 @@ import type {
   KnowledgeEntry,
 } from "../domain/KnowledgeEntry.ts";
 
-import type {
-  KnowledgeSearchRequest,
-} from "../KnowledgeRepository.ts";
+/**
+ * Request used for contextual knowledge search.
+ */
+export interface KnowledgeSearchRequest {
+
+  /**
+   * Search query.
+   */
+  query: string;
+
+  /**
+   * Restricts results to a specific project.
+   */
+  projectId?: string;
+
+  /**
+   * Restricts results to a specific language.
+   */
+  language?: string;
+
+  /**
+   * Restricts results to a specific emotion.
+   */
+  emotion?: string;
+
+  /**
+   * Maximum number of results.
+   */
+  limit?: number;
+
+}
 
 export interface KnowledgeRepository {
 
@@ -42,7 +70,7 @@ export interface KnowledgeRepository {
   ): Promise<KnowledgeEntry[]>;
 
   /**
-   * Semantic search.
+   * Searches knowledge using contextual filters.
    */
   search(
     request: KnowledgeSearchRequest,

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DREVAIA AI Metrics Collector
  *
  * Collects AI call metrics for one Runtime execution.

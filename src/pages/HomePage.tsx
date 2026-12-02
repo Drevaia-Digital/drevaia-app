@@ -1,5 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+
 
 import { Navigation } from '@/sections/Navigation';
 import { Hero } from '@/sections/Hero';
@@ -16,6 +18,21 @@ import { prefetchBooks } from '@/lib/prefetchBooks';
 
 export default function HomePage() {
   const { language } = useLanguage();
+
+const location = useLocation();
+
+useEffect(() => {
+  if (location.hash === '#ebooks') {
+    const timer = window.setTimeout(() => {
+      document.getElementById('ebooks')?.scrollIntoView({
+        behavior: 'instant',
+        block: 'start',
+      });
+    }, 100);
+
+    return () => window.clearTimeout(timer);
+  }
+}, [location.hash]);
 
   useEffect(() => {
     const timer = setTimeout(() => {

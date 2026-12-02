@@ -1,5 +1,4 @@
-import { EbookCard } from '@/components/EbookCard';
-import { BookPreviewModal } from '@/components/BookPreviewModal';
+﻿import { EbookCard } from '@/components/EbookCard';
 import { supabase } from '@/lib/supabase';
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -11,10 +10,12 @@ import { addToHistory } from "@/lib/userHistory";
 import { ArrowLeft, ArrowUp } from 'lucide-react';
 import type { Book } from "@/types/book";
 import { getAIRecommendations } from "@/lib/aiBackend";
+import { pickModalByAiContext } from "@/utils/aiGentleModal";
 
 export default function LibraryPage() {
   const [showTop, setShowTop] = useState(false);
   const [showOffer, setShowOffer] = useState(false);
+  const [gentlePick, setGentlePick] = useState<any>(null);
 
   const navigate = useNavigate();
   const { language } = useLanguage();
@@ -23,9 +24,6 @@ export default function LibraryPage() {
   const [books, setBooks] = useState<Book[]>([]);
   const [aiBooks, setAiBooks] = useState<any[]>([]);
   const [aiCache, setAiCache] = useState<Record<string, any[]>>({});
-
-  const [selectedBook, setSelectedBook] = useState<any | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [searchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery, 200);
@@ -126,20 +124,33 @@ export default function LibraryPage() {
       }))
       .sort((a, b) => b.score - a.score);
   };
-
-  // 🔥 POPUP OFERTA
+  // 🌿 MODAL SUAVE POR IA (ENFOCADO EN DESCARGA GRATUITA Y NO INVASIVO)
   useEffect(() => {
-    const seen = sessionStorage.getItem("drevaia_offer_seen");
+    const dismissed = sessionStorage.getItem("drevaia_gentle_modal_dismissed") === "1";
+    const claimed = sessionStorage.getItem("drevaia_freebie_claimed") === "1";
 
-    if (seen) return;
+    if (dismissed || claimed) return;
 
     const timer = setTimeout(() => {
-      setShowOffer(true);
-      sessionStorage.setItem("drevaia_offer_seen", "1");
-    }, 12000);
+      const sourceParam =
+        searchParams.get("utm_source") ||
+        searchParams.get("source") ||
+        "";
+      const pick = pickModalByAiContext({
+        intent: searchParams.get("intent") || language || "",
+        source: sourceParam,
+        dismissedInSession: false,
+        alreadyClaimedFreebie: false,
+      });
+
+      if (pick) {
+        setGentlePick(pick);
+        setShowOffer(true);
+      }
+    }, 25000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [language, searchParams]);
 
   // 🔥 CARGAR LIBROS
   useEffect(() => {
@@ -182,18 +193,7 @@ export default function LibraryPage() {
     );
 
     if (found) {
-      setSelectedBook(found);
-      setIsModalOpen(true);
-
-      addToHistory({
-        id: found.id,
-        title: found.title,
-      });
-
-      trackEvent({
-        type: "open_book_from_portal",
-        meta: { id: found.id },
-      });
+      openBookDirect(found, "open_book_from_portal");
     }
   }, [books, searchParams]);
 
@@ -251,25 +251,40 @@ export default function LibraryPage() {
       .catch(() => setAiBooks([]));
   }, [books]);
 
-  const openPreview = (book: any) => {
-    setSelectedBook(book);
-    setIsModalOpen(true);
+    const resolvePayhipUrl = (book: any) => {
+    const langKey = String(language || "es").toLowerCase();
+    return (
+      book?.[`buy_url_${langKey}`] ||
+      book?.[`payhip_${langKey}`] ||
+      book?.[`payhip_url_${langKey}`] ||
+      book?.[`url_${langKey}`] ||
+      book?.link ||
+      book?.buy_url_es ||
+      book?.buy_url_en ||
+      book?.payhip_url ||
+      ""
+    );
+  };
 
+  const openBookDirect = (book: any, eventType = "open_book") => {
+    if (!book) return;
     addToHistory({
       id: book.id,
       title: book.title,
     });
-
     trackEvent({
-      type: "open_book",
+      type: eventType,
       meta: { id: book.id },
     });
+    const payhipUrl = resolvePayhipUrl(book);
+    if (payhipUrl) {
+      window.open(payhipUrl, "_blank", "noopener,noreferrer");
+    } else if (book.slug) {
+      const langKey = String(language || "es").toLowerCase();
+      navigate(`/${langKey}/books/${book.slug}`);
+    }
   };
-
-  const closePreview = () => {
-    setIsModalOpen(false);
-    setTimeout(() => setSelectedBook(null), 200);
-  };
+  const openPreview = (book: any) => openBookDirect(book, "open_book");
 
   const goTop = () => {
     window.scrollTo({
@@ -402,53 +417,54 @@ export default function LibraryPage() {
           </div>
         </div>
       </div>
-
-      {/* MODAL LIBRO */}
-      <BookPreviewModal
-        isOpen={isModalOpen}
-        onClose={closePreview}
-        book={selectedBook}
-        recommendedBooks={aiBooks}
-        onSelectBook={(book) => {
-          setSelectedBook(book);
-          setIsModalOpen(true);
-        }}
-      />
-
-      {/* POPUP OFERTA */}
-      {showOffer && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center px-4">
-          <div className="bg-[#141424] rounded-3xl p-8 max-w-md w-full border border-white/10 shadow-2xl text-center relative">
-
+      {/* MODAL SUAVE DE DESCARGA GRATUITA */}
+      {showOffer && gentlePick && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center px-4"
+          onClick={() => {
+            sessionStorage.setItem("drevaia_gentle_modal_dismissed", "1");
+            setShowOffer(false);
+          }}
+        >
+          <div
+            className="bg-[#141424] rounded-3xl p-8 max-w-md w-full border border-white/10 shadow-2xl text-center relative"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
-              onClick={() => setShowOffer(false)}
+              onClick={() => {
+                sessionStorage.setItem("drevaia_gentle_modal_dismissed", "1");
+                setShowOffer(false);
+              }}
+              aria-label="Cerrar"
               className="absolute top-4 right-4 text-gray-400 hover:text-white text-xl"
             >
               ✕
             </button>
 
             <img
-              src="/images/books/no-se-que-hacer-con-mi-vida.webp"
-              alt={t.heroTitle}
+              src={gentlePick.image}
+              alt={gentlePick.question}
               className="w-40 mx-auto mb-5 rounded-xl"
             />
 
             <h3 className="text-2xl font-bold mb-3">
-              {t.popupTitle}
+              {gentlePick.question}
             </h3>
 
             <p className="text-gray-300 mb-6">
-              {t.popupDesc}
+              {gentlePick.description}
             </p>
 
-            <a
-              href="https://payhip.com/b/EkKRT"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block bg-purple-600 hover:bg-purple-700 py-3 rounded-xl font-semibold transition"
+            <button
+              type="button"
+              onClick={() => {
+                setShowOffer(false);
+                navigate(`/${language}/lead-magnet`);
+              }}
+              className="w-full block bg-purple-600 hover:bg-purple-700 py-3 rounded-xl font-semibold transition"
             >
-              {t.popupBuy}
-            </a>
+              {gentlePick.ctaLabel}
+            </button>
           </div>
         </div>
       )}
@@ -465,3 +481,4 @@ export default function LibraryPage() {
     </div>
   );
 }
+

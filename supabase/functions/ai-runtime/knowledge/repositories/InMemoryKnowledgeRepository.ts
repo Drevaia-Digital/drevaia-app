@@ -1,13 +1,16 @@
 import type { KnowledgeEntry }
   from "../domain/KnowledgeEntry.ts";
 
-import type { KnowledgeRepository }
-  from "./KnowledgeRepository.ts";
+import type {
+  KnowledgeRepository,
+  KnowledgeSearchRequest,
+} from "./KnowledgeRepository.ts";
 
 /**
- * Implementación temporal en memoria.
+ * Temporary in-memory implementation.
  *
- * Más adelante será reemplazada por Supabase.
+ * Used for local execution and testing.
+ * Supabase remains the persistent repository.
  */
 export class InMemoryKnowledgeRepository
   implements KnowledgeRepository {
@@ -38,8 +41,11 @@ export class InMemoryKnowledgeRepository
     topic: string,
   ): Promise<KnowledgeEntry[]> {
 
+    const normalizedTopic = topic.trim().toLowerCase();
+
     return this.entries.filter(
-      entry => entry.topic === topic,
+      entry =>
+        entry.topic.toLowerCase().includes(normalizedTopic),
     );
 
   }
@@ -48,27 +54,111 @@ export class InMemoryKnowledgeRepository
     emotion: string,
   ): Promise<KnowledgeEntry[]> {
 
+    const normalizedEmotion = emotion.trim().toLowerCase();
+
     return this.entries.filter(
-      entry => entry.emotion === emotion,
+      entry =>
+        entry.emotion.toLowerCase().includes(normalizedEmotion) ||
+        entry.emotions.some(
+          value => value.toLowerCase().includes(normalizedEmotion),
+        ),
     );
 
   }
 
-  async search(): Promise<KnowledgeEntry[]> {
+  async search(
+    request: KnowledgeSearchRequest,
+  ): Promise<KnowledgeEntry[]> {
 
-    return [];
+    const query = request.query.trim().toLowerCase();
+
+    if (!query) {
+      return [];
+    }
+
+    const requestedProject = request.projectId?.trim();
+    const requestedLanguage = request.language?.trim().toLowerCase();
+    const requestedEmotion = request.emotion?.trim().toLowerCase();
+
+    const requestedLimit = request.limit ?? 5;
+
+    const limit = Number.isFinite(requestedLimit)
+      ? Math.max(1, Math.min(20, Math.floor(requestedLimit)))
+      : 5;
+
+    return this.entries
+      .filter(entry => {
+
+        if (
+          requestedProject &&
+          entry.projectId !== requestedProject
+        ) {
+          return false;
+        }
+
+        if (
+          requestedLanguage &&
+          entry.language.trim().toLowerCase() !== requestedLanguage
+        ) {
+          return false;
+        }
+
+        if (requestedEmotion) {
+
+          const matchesEmotion =
+            entry.emotion.toLowerCase().includes(requestedEmotion) ||
+            entry.emotions.some(
+              value => value.toLowerCase().includes(requestedEmotion),
+            );
+
+          if (!matchesEmotion) {
+            return false;
+          }
+
+        }
+
+        return (
+          entry.topic.toLowerCase().includes(query) ||
+          entry.summary.toLowerCase().includes(query) ||
+          entry.editorial.toLowerCase().includes(query)
+        );
+
+      })
+      .slice(0, limit);
 
   }
 
-  async update(): Promise<void> {
+  async update(
+    entry: KnowledgeEntry,
+  ): Promise<void> {
 
-    // Se implementará más adelante.
+    if (!entry.id) {
+      throw new Error(
+        "Cannot update KnowledgeEntry without an id.",
+      );
+    }
+
+    const index = this.entries.findIndex(
+      current => current.id === entry.id,
+    );
+
+    if (index === -1) {
+      throw new Error(
+        `KnowledgeEntry not found: ${entry.id}`,
+      );
+    }
+
+    this.entries[index] = entry;
 
   }
 
-  async delete(): Promise<void> {
+  async delete(
+    id: string,
+  ): Promise<void> {
 
-    // Se implementará más adelante.
+    this.entries = this.entries.filter(
+      entry => entry.id !== id,
+    );
 
   }
 

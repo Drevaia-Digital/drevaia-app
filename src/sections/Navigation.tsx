@@ -74,7 +74,7 @@ export function Navigation() {
 
     if (el) {
       el.scrollIntoView({
-        behavior: "smooth",
+        behavior: "instant",
         block: "start",
       });
     }
@@ -83,11 +83,11 @@ export function Navigation() {
     return;
   }
 
-  // Si estamos en otra sección del sitio,
-  // volver primero al Home en el idioma actual.
-  navigate(`${homePath}#${id}`);
+  // Volver al inicio y posicionarse directamente
+// en la sección solicitada.
+navigate(`${homePath}#${id}`, { replace: false });
 
-  setOpen(false);
+setOpen(false);
 };
 
   const item = `
