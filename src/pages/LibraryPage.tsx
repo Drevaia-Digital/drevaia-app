@@ -12,6 +12,55 @@ import type { Book } from "@/types/book";
 import { getAIRecommendations } from "@/lib/aiBackend";
 import { pickModalByAiContext } from "@/utils/aiGentleModal";
 
+function getLocalizedCoverCandidates(src: string, lang: string): string[] {
+  const clean = (src || "").trim();
+  if (!clean) return [];
+  const normalizedLang = (lang || "es").toLowerCase();
+  if (normalizedLang === "es") return [clean];
+
+  const match = clean.match(/^(.*?)(\.(?:webp|jpg|jpeg|png))(\?.*)?$/i);
+  if (!match) return [clean];
+
+  const [, basePath, ext, query = ""] = match;
+  if (basePath.toLowerCase().endsWith(`-${normalizedLang}`)) {
+    return [clean];
+  }
+  const localizedCandidate = `${basePath}-${normalizedLang}${ext}${query}`;
+  return [localizedCandidate, clean];
+}
+
+function LocalizedBookImg({
+  src,
+  lang,
+  alt,
+  className,
+}: {
+  src: string;
+  lang: string;
+  alt: string;
+  className?: string;
+}) {
+  const candidates = getLocalizedCoverCandidates(src, lang);
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    setIdx(0);
+  }, [src, lang]);
+
+  const activeSrc = candidates[Math.min(idx, Math.max(0, candidates.length - 1))] || "";
+
+  return (
+    <img
+      src={activeSrc}
+      alt={alt}
+      className={className}
+      onError={() => {
+        setIdx((prev) => (prev + 1 < candidates.length ? prev + 1 : prev));
+      }}
+    />
+  );
+}
+
 export default function LibraryPage() {
   const [showTop, setShowTop] = useState(false);
   const [showOffer, setShowOffer] = useState(false);
@@ -356,11 +405,7 @@ export default function LibraryPage() {
 
           {/* MOCKUP */}
           <div className="flex justify-center">
-            <img
-              src="/images/books/no-se-que-hacer-con-mi-vida.webp"
-              alt={t.heroTitle}
-              className="w-full max-w-md rounded-2xl shadow-2xl hover:scale-[1.02] transition duration-500"
-            />
+            <LocalizedBookImg src="/images/books/no-se-que-hacer-con-mi-vida.webp" lang={language} alt={t.heroTitle} className="w-full max-w-md rounded-2xl shadow-2xl hover:scale-[1.02] transition duration-500" />
           </div>
         </div>
       </div>
@@ -388,7 +433,7 @@ export default function LibraryPage() {
                   key={book.id}
                   id={book.id}
                   title={getTitle(book)}
-                  cover={book.coverImage || ""}
+                  cover={getLocalizedCoverCandidates(book.coverImage || "", language)[0] || ""}
                   price={book.price}
                   onClick={() => openPreview(book)}
                 />
@@ -409,7 +454,7 @@ export default function LibraryPage() {
                 key={book.id}
                 id={book.id}
                 title={getTitle(book)}
-                cover={book.coverImage || ""}
+                cover={getLocalizedCoverCandidates(book.coverImage || "", language)[0] || ""}
                 price={book.price}
                 onClick={() => openPreview(book)}
               />
@@ -441,11 +486,7 @@ export default function LibraryPage() {
               ✕
             </button>
 
-            <img
-              src={gentlePick.image}
-              alt={gentlePick.question}
-              className="w-40 mx-auto mb-5 rounded-xl"
-            />
+            <LocalizedBookImg src={gentlePick.image || ""} lang={language} alt={gentlePick.question} className="w-40 mx-auto mb-5 rounded-xl" />
 
             <h3 className="text-2xl font-bold mb-3">
               {gentlePick.question}
@@ -481,4 +522,7 @@ export default function LibraryPage() {
     </div>
   );
 }
+
+
+
 
