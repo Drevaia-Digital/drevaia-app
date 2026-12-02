@@ -1,4 +1,7 @@
 ﻿import { motion, AnimatePresence } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import { GALLERY_UI_COPY } from '@/lib/galleryLocalization';
 
 interface GalleryModalProps {
   open: boolean;
@@ -7,6 +10,7 @@ interface GalleryModalProps {
   image: string;
   caption: string;
   platform: string;
+  payhipUrl?: string;
 }
 
 export function GalleryModal({
@@ -15,7 +19,11 @@ export function GalleryModal({
   image,
   caption,
   platform,
+  payhipUrl,
 }: GalleryModalProps) {
+  const { language } = useLanguage();
+  const copy = GALLERY_UI_COPY[language] || GALLERY_UI_COPY.es;
+
   return (
     <AnimatePresence>
       {open && (
@@ -63,9 +71,23 @@ export function GalleryModal({
 
             {/* Content */}
             <div className="absolute bottom-0 left-0 right-0 space-y-3 p-6 md:p-8">
-              <span className="inline-flex rounded-full border border-[#d6a45c]/25 bg-[#d6a45c]/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-[#e2b872]">
-                {platform}
-              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex rounded-full border border-[#d6a45c]/25 bg-[#d6a45c]/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-[#e2b872]">
+                  {platform || copy.badge}
+                </span>
+
+                {payhipUrl && (
+                  <a
+                    href={payhipUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#d6a45c]/30 bg-[#d6a45c]/15 px-3 py-1 text-xs uppercase tracking-[0.14em] text-[#f3d59b] transition-colors hover:bg-[#d6a45c]/25"
+                  >
+                    <span>{copy.exploreCollection}</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
 
               <p className="max-w-3xl text-sm leading-relaxed text-white/90 md:text-base">
                 {caption}

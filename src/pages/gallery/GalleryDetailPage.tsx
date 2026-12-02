@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 
 import { Helmet } from 'react-helmet-async';
-import { Check, Share2 } from 'lucide-react';
+import { Check, ExternalLink, Share2 } from 'lucide-react';
 import {
   Link,
   useNavigate,
@@ -10,24 +10,25 @@ import {
 
 import { supabase } from '@/lib/supabase';
 import { SmartImage } from '@/components/ui/SmartImage';
-
-interface Post {
-  id: string;
-  image_url: string;
-  caption: string;
-  platform: string;
-  status: string;
-  created_at: string;
-}
+import { useLanguage } from '@/context/LanguageContext';
+import {
+  GALLERY_UI_COPY,
+  resolveGalleryPost,
+  type GalleryPostRecord,
+} from '@/lib/galleryLocalization';
 
 export default function GalleryDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { language } = useLanguage();
+  const copy = GALLERY_UI_COPY[language] || GALLERY_UI_COPY.es;
 
-  const [post, setPost] = useState<Post | null>(null);
+  const [rawPost, setRawPost] = useState<GalleryPostRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [relatedPosts, setRelatedPosts] = useState<Post[]>([]);
+  const [relatedPosts, setRelatedPosts] = useState<GalleryPostRecord[]>([]);
+
+  const post = rawPost ? resolveGalleryPost(rawPost, language) : null;
 
   async function handleShare() {
     const url = window.location.href;
@@ -35,7 +36,7 @@ export default function GalleryDetailPage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Drevaia AI Creation',
+          title: post?.title || copy.heading,
           text: post?.caption,
           url,
         });
@@ -62,16 +63,17 @@ export default function GalleryDetailPage() {
       .single();
 
     if (!error && data) {
-      setPost(data);
+      const typedData = data as GalleryPostRecord;
+      setRawPost(typedData);
 
       const { data: related } = await supabase
         .from('drevaia_posts')
         .select('*')
-        .neq('id', data.id)
+        .neq('id', typedData.id)
         .limit(3);
 
       if (related) {
-        setRelatedPosts(related);
+        setRelatedPosts(related as GalleryPostRecord[]);
       }
     }
 
@@ -87,7 +89,7 @@ export default function GalleryDetailPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#0b0908] text-white">
         <p className="text-sm tracking-[0.16em] text-[#e2b872]/80">
-          Opening reflection...
+          {copy.loadingDetail}
         </p>
       </div>
     );
@@ -97,7 +99,7 @@ export default function GalleryDetailPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#0b0908] text-white">
         <p className="text-white/60">
-          Creation not found.
+          {copy.notFound}
         </p>
       </div>
     );
@@ -107,7 +109,7 @@ export default function GalleryDetailPage() {
     <>
       <Helmet>
         <title>
-          {post.caption.slice(0, 60)} | Drevaia AI Gallery
+          {(post.title || post.caption).slice(0, 60)} | {copy.heading}
         </title>
 
         <meta
@@ -122,7 +124,7 @@ export default function GalleryDetailPage() {
 
         <meta
           name="twitter:title"
-          content="Drevaia AI Creation"
+          content={post.title || copy.heading}
         />
 
         <meta
@@ -132,7 +134,7 @@ export default function GalleryDetailPage() {
 
         <meta
           name="twitter:image"
-          content={post.image_url}
+          content={post.imageUrl}
         />
 
         <meta
@@ -142,7 +144,7 @@ export default function GalleryDetailPage() {
 
         <meta
           property="og:image"
-          content={post.image_url}
+          content={post.imageUrl}
         />
       </Helmet>
 
@@ -155,14 +157,14 @@ export default function GalleryDetailPage() {
             to="/gallery"
             className="mb-10 inline-flex text-xs uppercase tracking-[0.2em] text-[#e2b872]/80 transition-all duration-300 hover:text-[#f0cf96]"
           >
-            ← Back to Gallery
+            {copy.backToGallery}
           </Link>
 
           {/* Image */}
           <div className="overflow-hidden rounded-[2rem] border border-[#d6a45c]/15 bg-[#14100c]/85 shadow-[0_0_100px_rgba(214,164,92,0.08)]">
             <SmartImage
-              src={post.image_url}
-              alt={post.caption}
+              src={post.imageUrl}
+              alt={post.caption || post.title || copy.defaultCardTitle}
               className="max-h-[82vh] w-full object-cover"
             />
           </div>
@@ -171,11 +173,7 @@ export default function GalleryDetailPage() {
           <div className="mt-10 max-w-4xl">
             <div className="mb-6 flex flex-wrap items-center gap-4">
               <span className="rounded-full border border-[#d6a45c]/25 bg-[#d6a45c]/10 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#e2b872]">
-                {post.platform}
-              </span>
-
-              <span className="text-sm text-white/45">
-                {post.status}
+                {post.platform || copy.badge}
               </span>
 
               <button
@@ -186,16 +184,34 @@ export default function GalleryDetailPage() {
                 {copied ? (
                   <>
                     <Check className="h-4 w-4 text-[#e2b872]" />
-                    <span>Link Copied</span>
+                    <span>{copy.linkCopied}</span>
                   </>
                 ) : (
                   <>
                     <Share2 className="h-4 w-4 text-[#e2b872]" />
-                    <span>Share</span>
+                    <span>{copy.share}</span>
                   </>
                 )}
               </button>
+
+              {post.payhipUrl && (
+                <a
+                  href={post.payhipUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#d6a45c]/30 bg-[#d6a45c]/15 px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#f3d59b] transition-all duration-300 hover:border-[#d6a45c]/50 hover:bg-[#d6a45c]/25"
+                >
+                  <span>{copy.exploreCollection}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
             </div>
+
+            {post.title && (
+              <h1 className="mb-4 text-2xl font-semibold text-white/95 sm:text-3xl">
+                {post.title}
+              </h1>
+            )}
 
             <p className="text-lg leading-relaxed text-white/85">
               {post.caption}
@@ -207,36 +223,40 @@ export default function GalleryDetailPage() {
         <section className="relative z-10 mx-auto mt-24 max-w-6xl">
           <div className="mb-10">
             <p className="mb-3 text-xs uppercase tracking-[0.28em] text-[#d6a45c]/80">
-              Continue Exploring
+              {copy.relatedEyebrow}
             </p>
 
             <h2 className="text-3xl font-semibold text-white/95">
-              Related Reflections
+              {copy.relatedHeading}
             </h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {relatedPosts.map((relatedPost) => (
-              <article
-                key={relatedPost.id}
-                onClick={() => navigate(`/gallery/${relatedPost.id}`)}
-                className="group cursor-pointer overflow-hidden rounded-3xl border border-[#d6a45c]/15 bg-[#14100c]/85 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6a45c]/35"
-              >
-                <div className="overflow-hidden">
-                  <img
-                    src={relatedPost.image_url}
-                    alt={relatedPost.caption}
-                    className="h-[280px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
+            {relatedPosts.map((rawRelated) => {
+              const relatedPost = resolveGalleryPost(rawRelated, language);
 
-                <div className="p-5">
-                  <p className="line-clamp-3 text-sm leading-relaxed text-white/75">
-                    {relatedPost.caption}
-                  </p>
-                </div>
-              </article>
-            ))}
+              return (
+                <article
+                  key={relatedPost.id}
+                  onClick={() => navigate(`/gallery/${relatedPost.id}`)}
+                  className="group cursor-pointer overflow-hidden rounded-3xl border border-[#d6a45c]/15 bg-[#14100c]/85 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6a45c]/35"
+                >
+                  <div className="overflow-hidden">
+                    <img
+                      src={relatedPost.imageUrl}
+                      alt={relatedPost.caption || relatedPost.title || copy.defaultCardTitle}
+                      className="h-[280px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <div className="p-5">
+                    <p className="line-clamp-3 text-sm leading-relaxed text-white/75">
+                      {relatedPost.caption}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       </main>
