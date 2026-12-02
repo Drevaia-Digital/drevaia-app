@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { supabase } from '@/lib/supabase';
@@ -57,207 +57,73 @@ export default function GalleryPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-white/70">
-          Loading gallery...
+      <div className="flex min-h-screen items-center justify-center bg-[#0b0908] text-white">
+        <p className="text-sm tracking-[0.16em] text-[#e2b872]/80">
+          Preparing quiet frames...
         </p>
       </div>
     );
   }
 
   return (
-    <main
-      className="
-        min-h-screen
-        px-5
-        pb-20
-        pt-32
+    <main className="relative min-h-screen overflow-hidden bg-[#0b0908] px-5 pb-24 pt-32 text-white">
+      <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[46rem] -translate-x-1/2 rounded-full bg-[#d6a45c]/[0.07] blur-3xl" />
+      <div className="pointer-events-none absolute right-0 top-1/3 h-80 w-80 rounded-full bg-[#b87d3b]/[0.06] blur-3xl" />
 
-        bg-[#050816]
-        text-white
-      "
-    >
       {/* Header */}
-      <div className="mx-auto mb-16 max-w-6xl">
-
-        <p
-          className="
-            mb-3
-            text-sm
-            uppercase
-            tracking-[0.3em]
-
-            text-primary/70
-          "
-        >
-          DREVAIA · VOLUME I
+      <div className="relative z-10 mx-auto mb-16 max-w-6xl">
+        <p className="mb-3 text-xs uppercase tracking-[0.28em] text-[#d6a45c]/80">
+          DREVAIA · QUIET PAUSE
         </p>
 
-        <h1
-          className="
-            max-w-4xl
-
-            text-4xl
-            font-black
-            leading-tight
-
-            text-white/95
-            drop-shadow-[0_0_30px_rgba(255,255,255,0.08)]
-
-            sm:text-5xl
-            md:text-6xl
-          "
-        >
+        <h1 className="max-w-4xl text-4xl font-semibold leading-tight text-white/95 sm:text-5xl md:text-6xl">
           DREVAIA GALLERY
         </h1>
 
-        <p
-          className="
-            mt-6
-            max-w-3xl
-
-            text-lg
-            leading-relaxed
-
-            text-white/70
-          "
-        >
-          Every frame is an emotion. Browse your AI-crafted moments —
-          warm-lit, elegant, and made to feel something.
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+          A still room of warm light and reflective frames. Take your time and stay with whatever resonates.
         </p>
-
       </div>
 
       {/* Masonry Grid */}
-      <div
-        className="
-          mx-auto
-          max-w-7xl
-
-          columns-1
-          gap-6
-
-          sm:columns-2
-          lg:columns-3
-        "
-      >
-
+      <div className="relative z-10 mx-auto max-w-7xl columns-1 gap-6 sm:columns-2 lg:columns-3">
         {posts.map((post) => (
           <article
             key={post.id}
             onClick={() => navigate(`/gallery/${post.id}`)}
-            className="
-              mb-6
-              break-inside-avoid
-
-              group
-              cursor-pointer
-              overflow-hidden
-
-              rounded-3xl
-
-              border
-              border-white/10
-
-              bg-[#0c1023]
-              backdrop-blur-xl
-
-              transition-all
-              duration-500
-
-              hover:-translate-y-1
-              hover:border-primary/20
-              hover:shadow-[0_0_60px_rgba(214,164,92,0.12)]
-            "
+            className="group mb-6 break-inside-avoid cursor-pointer overflow-hidden rounded-3xl border border-[#d6a45c]/15 bg-[#14100c]/85 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-[#d6a45c]/35 hover:shadow-[0_0_60px_rgba(214,164,92,0.12)]"
           >
-
             {/* Image */}
             <div className="relative overflow-hidden">
-
               <SmartImage
                 src={post.image_url}
                 alt={post.caption}
-                className="
-                  h-auto
-                  w-full
-                  object-cover
-
-                  transition-transform
-                  duration-700
-
-                  group-hover:scale-[1.03]
-                "
+                className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
 
-              {/* Overlay */}
-              <div
-                className="
-                  absolute
-                  inset-0
-
-                  bg-gradient-to-t
-                  from-black/40
-                  via-transparent
-                  to-transparent
-                "
-              />
-
+              {/* Warm Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0908]/75 via-[#14100c]/15 to-transparent" />
             </div>
 
             {/* Content */}
-            <div className="space-y-4 p-6">
-
+            <div className="space-y-3 p-6">
               <div className="flex items-center justify-between">
+                <span className="rounded-full border border-[#d6a45c]/25 bg-[#d6a45c]/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-[#e2b872]">
+                  Reflection
+                </span>
+              </div>
 
-                <span
-  className="
-    rounded-full
-    border
-    border-primary/20
-    bg-primary/10
-    px-3
-    py-1
-    text-xs
-    uppercase
-    tracking-[0.18em]
-    text-primary
-  "
->
-  Reflection
-</span>
-          
-</div>
+              <h3 className="text-lg font-medium text-white/95">
+                Inner Reflection
+              </h3>
 
-              <h3
-  className="
-    text-lg
-    font-semibold
-    text-white
-  "
->
-  Inner Reflection
-</h3>
-
-              <p
-                className="
-                  line-clamp-2
-
-                  text-sm
-                  leading-relaxed
-
-                  text-white
-                "
-              >
+              <p className="line-clamp-2 text-sm leading-relaxed text-white/75">
                 {post.caption}
               </p>
-
             </div>
-
           </article>
         ))}
-
       </div>
-
     </main>
   );
 }
