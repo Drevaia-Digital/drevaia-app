@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Shield, Cookie, RefreshCw, FileText } from 'lucide-react';
 import { Navigation } from '@/sections/Navigation';
@@ -110,6 +110,10 @@ export function LegalPage() {
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-300">
+      <div aria-hidden="true" className="drevaia-warm-halo pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b0908]">
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[28rem] w-[42rem] rounded-full bg-[#d6a45c]/10 blur-3xl" />
+        <div className="absolute top-1/3 right-[-10%] h-[24rem] w-[28rem] rounded-full bg-[#9a6328]/10 blur-3xl" />
+      </div>
 
       <SEO 
         title={`${title} | Drevaia Digital`}
@@ -167,7 +171,7 @@ export function LegalPage() {
                   to={`/${language}/legal/${sec}`}
                   className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-all ${
                     currentSection === sec
-                      ? 'bg-purple-500/20 text-purple-300'
+                      ? 'bg-purple-500/20 text-[#edd09d]'
                       : 'text-gray-400 hover:bg-white/5'
                   }`}
                 >

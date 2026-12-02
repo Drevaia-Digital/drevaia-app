@@ -1,4 +1,4 @@
-import {
+﻿import {
 
   useEffect,
   useState,
@@ -484,6 +484,10 @@ const handleGenerate = async () => {
 
   return (
     <div className="min-h-screen bg-[#090611] text-white">
+      <div aria-hidden="true" className="drevaia-warm-halo pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b0908]">
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[28rem] w-[42rem] rounded-full bg-[#d6a45c]/10 blur-3xl" />
+        <div className="absolute top-1/3 right-[-10%] h-[24rem] w-[28rem] rounded-full bg-[#9a6328]/10 blur-3xl" />
+      </div>
       <SEO
         title={t.aiStudio.title}
         description={t.aiStudio.subtitle}
@@ -690,3 +694,4 @@ const handleGenerate = async () => {
     </div>
   );
 }
+

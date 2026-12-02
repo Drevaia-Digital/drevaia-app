@@ -1,4 +1,4 @@
-import { translations } from "@/i18n";
+﻿import { translations } from "@/i18n";
 import { useEffect, useRef } from "react";
 import { ArrowRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";

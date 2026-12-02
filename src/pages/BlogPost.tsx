@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+﻿import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
 import { posts } from "@/data/posts";
@@ -154,7 +154,7 @@ export default function BlogPost() {
 
   if (!post) {
     return (
-      <main className="min-h-screen bg-[#0f0f1a] text-white flex items-center justify-center px-6">
+      <main className="min-h-screen bg-[#0b0908] text-white flex items-center justify-center px-6">
         <div className="text-center">
           <h1 className="text-3xl font-bold mb-6">
             {ui.notFound}
@@ -162,7 +162,7 @@ export default function BlogPost() {
 
           <Link
             to={`/${language}/blog`}
-            className="inline-flex px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 transition"
+            className="inline-flex px-6 py-3 rounded-xl bg-[#c8964e] hover:bg-[#b7853e] text-[#120e0a] transition"
           >
             {language === "es" && "Volver al Blog"}
             {language === "en" && "Back to Blog"}
@@ -355,7 +355,7 @@ export default function BlogPost() {
         </script>
       </Helmet>
 
-      <main className="min-h-screen bg-[#0f0f1a] text-white px-6 py-10 pb-28">
+      <main className="min-h-screen bg-[#0b0908] text-white px-6 py-10 pb-28">
 
         <article className="max-w-3xl mx-auto">
 

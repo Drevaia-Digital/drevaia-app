@@ -1,10 +1,10 @@
-import { translations } from "@/i18n";
+﻿import { translations } from "@/i18n";
 import type { Language } from "@/i18n";
 
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -22,8 +22,7 @@ export function Navigation() {
   const t =
     translations[language];
 
-  const [open, setOpen] =
-    useState(false);
+  const [open, setOpen] = useState(false); const [exploreOpen, setExploreOpen] = useState(false);
 
   const [isMobile, setIsMobile] =
     useState(false);
@@ -91,8 +90,7 @@ setOpen(false);
 };
 
   const item = `
-    text-sm
-    tracking-[0.14em]
+    text-xs xl:text-sm whitespace-nowrap tracking-[0.12em]
     text-white/70
     hover:text-white
     transition-all
@@ -114,7 +112,7 @@ setOpen(false);
     {
       home: string;
       blog: string;
-      daily: string;
+      daily: string; explore: string;
       stats: string;
       testimonials: string;
       portal: string;
@@ -126,7 +124,7 @@ setOpen(false);
     es: {
       home: "Inicio",
       blog: "Blog",
-      daily: "Palabra del día",
+      daily: "Palabra del día", explore: "Explorar",
       stats: "Contador",
       testimonials: "Testimonios",
       portal: "Portal",
@@ -137,7 +135,7 @@ setOpen(false);
     en: {
       home: "Home",
       blog: "Blog",
-      daily: "Word of the day",
+      daily: "Word of the day", explore: "Explore",
       stats: "Counter",
       testimonials: "Testimonials",
       portal: "Portal",
@@ -148,7 +146,7 @@ setOpen(false);
     fr: {
       home: "Accueil",
       blog: "Blog",
-      daily: "Mot du jour",
+      daily: "Mot du jour", explore: "Explorer",
       stats: "Compteur",
       testimonials: "Témoignages",
       portal: "Portail",
@@ -159,7 +157,7 @@ setOpen(false);
     pt: {
       home: "Início",
       blog: "Blog",
-      daily: "Palavra do dia",
+      daily: "Palavra do dia", explore: "Explorar",
       stats: "Contador",
       testimonials: "Depoimentos",
       portal: "Portal",
@@ -303,7 +301,7 @@ setOpen(false);
                   w-10
                   h-10
                   object-contain
-                  drop-shadow-[0_0_10px_rgba(59,130,246,.35)]
+                  drop-shadow-[0_0_10px_rgba(214,164,92,.28)]
                 "
               />
 
@@ -322,113 +320,7 @@ setOpen(false);
 
             {/* DESKTOP MENU */}
 
-            {!isMobile && (
-
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-6
-                  ml-4
-                "
-              >
-
-                <button
-                  onClick={() =>
-                    go(`/${language}`)
-                  }
-                  className={item}
-                >
-                  {nav.home}
-                </button>
-
-                <button
-                  onClick={() =>
-                    go(
-                      `/${language}/library`,
-                    )
-                  }
-                  className={item}
-                >
-                  {t.nav.ebooks}
-                </button>
-
-<button
-  onClick={() =>
-    go(
-      `/${language}/studio`,
-    )
-  }
-  className={item}
->
-  AI Studio
-</button>
-
-                <button
-                  onClick={() =>
-                    go(
-                      `/${language}/blog`,
-                    )
-                  }
-                  className={item}
-                >
-                  {nav.blog}
-                </button>
-
-                <button
-                  onClick={() =>
-                    goToSection("daily")
-                  }
-                  className={item}
-                >
-                  {nav.daily}
-                </button>
-
-                <button
-                  onClick={() =>
-                    goToSection("stats")
-                  }
-                  className={item}
-                >
-                  {nav.stats}
-                </button>
-
-                <button
-                  onClick={() =>
-                    goToSection(
-                      "testimonials",
-                    )
-                  }
-                  className={item}
-                >
-                  {nav.testimonials}
-                </button>
-
-                <button
-                  onClick={() =>
-                    go(
-                      `/${language}/portal`,
-                    )
-                  }
-                  className={item}
-                >
-                  {nav.portal}
-                </button>
-
-                <button
-                  onClick={() =>
-                    go(
-                      `/${language}/legal`,
-                    )
-                  }
-                  className={item}
-                >
-                  {t.nav.legal}
-                </button>
-
-              </div>
-
-            )}
+            {!isMobile && (<div className="flex items-center gap-5 ml-4"><button onClick={() => go(`/${language}`)} className={item}>{nav.home}</button><button onClick={() => go(`/${language}/library`)} className={item}>{t.nav.ebooks}</button><button onClick={() => go(`/${language}/studio`)} className={item}>AI Studio</button><button onClick={() => go(`/${language}/blog`)} className={item}>{nav.blog}</button><div className="relative"><button type="button" onClick={() => setExploreOpen((prev) => !prev)} className={`${item} inline-flex items-center gap-1`}><span>{nav.explore}</span><ChevronDown size={14} className={`transition-transform duration-200 ${exploreOpen ? "rotate-180" : ""}`} /></button>{exploreOpen && (<div onMouseLeave={() => setExploreOpen(false)} className="absolute left-0 mt-3 w-48 rounded-2xl border border-[#d6a45c]/20 bg-[#120e0a]/95 backdrop-blur-2xl py-2 shadow-2xl z-50 flex flex-col"><button type="button" onClick={() => { setExploreOpen(false); goToSection("daily"); }} className="px-4 py-2 text-left text-xs tracking-[0.1em] text-white/80 hover:bg-[#d6a45c]/10 hover:text-[#e2b872] transition">{nav.daily}</button><button type="button" onClick={() => { setExploreOpen(false); goToSection("stats"); }} className="px-4 py-2 text-left text-xs tracking-[0.1em] text-white/80 hover:bg-[#d6a45c]/10 hover:text-[#e2b872] transition">{nav.stats}</button><button type="button" onClick={() => { setExploreOpen(false); goToSection("testimonials"); }} className="px-4 py-2 text-left text-xs tracking-[0.1em] text-white/80 hover:bg-[#d6a45c]/10 hover:text-[#e2b872] transition">{nav.testimonials}</button></div>)}</div><button onClick={() => go(`/${language}/portal`)} className={item}>{nav.portal}</button></div>)}
 
           </div>
 
@@ -697,3 +589,4 @@ setOpen(false);
     </>
   );
 }
+
