@@ -1,5 +1,6 @@
 ﻿import { useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { trackSilentEvent } from "@/lib/mpfTelemetry";
 
 export default function LeadMagnetPage() {
   const [email, setEmail] = useState("");
@@ -126,6 +127,7 @@ export default function LeadMagnetPage() {
   const markFreebieClaimed = () => {
     try {
       sessionStorage.setItem("drevaia_freebie_claimed", "1");
+      trackSilentEvent({ event: "freebie_action_clicked", language, meta: { target: "freebie_or_ebooks" } });
     } catch {
       // Ignorar restricciones de almacenamiento en sesión
     }
@@ -156,6 +158,7 @@ export default function LeadMagnetPage() {
       console.log("Brevo:", data);
 
       if (!res.ok) throw new Error();
+      trackSilentEvent({ event: "lead_magnet_subscribed", language });
 
       setSent(true);
       setEmail("");
@@ -285,4 +288,5 @@ export default function LeadMagnetPage() {
     </>
   );
 }
+
 
