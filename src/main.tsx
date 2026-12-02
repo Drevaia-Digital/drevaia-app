@@ -1,4 +1,4 @@
-import './sentry';
+﻿import './sentry';
 import './posthog';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -6,6 +6,7 @@ import './index.css';
 import App from './App';
 import { LanguageProvider } from './context/LanguageContext';
 import { HelmetProvider } from 'react-helmet-async';
+import { initGlobalPurchaseTelemetry } from './lib/mpfTelemetry';
 
 // 🔥 LIMPIEZA DE SERVICE WORKERS (CRÍTICO)
 if (typeof window !== "undefined" && "serviceWorker" in navigator) {
@@ -51,6 +52,7 @@ function initGA() {
 }
 
 initGA();
+initGlobalPurchaseTelemetry();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

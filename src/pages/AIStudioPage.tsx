@@ -9,6 +9,7 @@ import {
 } from "react-router-dom";
 
 import { useAuth } from "@/hooks/useAuth";
+import { trackSilentEvent } from "@/lib/mpfTelemetry";
 
 import { Navigation } from "@/sections/Navigation";
 import { Footer } from "@/sections/Footer";
@@ -68,6 +69,10 @@ import {
 
 export default function AIStudioPage() {
   const { language } = useLanguage();
+
+  useEffect(() => {
+    trackSilentEvent({ event: "studio_opened", language });
+  }, [language]);
 
   const {
     user,
@@ -694,4 +699,5 @@ const handleGenerate = async () => {
     </div>
   );
 }
+
 
