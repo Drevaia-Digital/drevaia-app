@@ -1,3 +1,4 @@
+import { trackSilentEvent } from "@/lib/mpfTelemetry";
 import { motion } from "framer-motion";
 import { memo } from "react";
 
@@ -18,10 +19,21 @@ function EbookCardComponent({
   price,
   onClick,
 }: Props) {
+  const handleOpenEbook = () => {
+    trackSilentEvent({
+      event: "ebook_opened",
+      meta: {
+        ebookId: String(id),
+        title,
+      },
+    });
+    onClick?.();
+  };
+
   return (
     <motion.article
       layoutId={`ebook-${id}`} // 🔥 ahora sí correcto
-      onClick={onClick}
+      onClick={handleOpenEbook}
       onMouseEnter={() => {
         const img = new Image();
         img.src = cover;
@@ -36,7 +48,7 @@ function EbookCardComponent({
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          onClick?.();
+          handleOpenEbook();
         }
       }}
       style={{
@@ -69,13 +81,11 @@ function EbookCardComponent({
           </p>
         )}
 
-        
-{price !== undefined && price !== null && (
-  <p className="text-xs text-indigo-400 font-medium mt-1">
-    {Number(price) === 0 ? "GRATIS" : `$${price}`}
-  </p>
-)}
-
+        {price !== undefined && price !== null && (
+          <p className="text-xs text-indigo-400 font-medium mt-1">
+            {Number(price) === 0 ? "GRATIS" : `$${price}`}
+          </p>
+        )}
       </div>
     </motion.article>
   );
