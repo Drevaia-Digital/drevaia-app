@@ -341,6 +341,15 @@ const handleGenerate = async () => {
 
   const frontendStart = performance.now();
 
+  trackSilentEvent({
+    event: "studio_generated",
+    language,
+    meta: {
+      hasProjectId: Boolean(projectId),
+      reflectionLength: workspace.reflection.trim().length,
+    },
+  });
+
   console.log(
     "[DREVAIA FRONTEND] Generation started",
     {

@@ -1,4 +1,5 @@
-﻿import { EbookCard } from '@/components/EbookCard';
+﻿import { trackSilentEvent } from "@/lib/mpfTelemetry";
+import { EbookCard } from '@/components/EbookCard';
 import { supabase } from '@/lib/supabase';
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -500,6 +501,12 @@ export default function LibraryPage() {
               type="button"
               onClick={() => {
                 setShowOffer(false);
+                trackSilentEvent({
+                  event: "gentle_offer_accepted",
+                  language,
+                  path: `/${language}/library`,
+                  meta: { target: "lead_magnet_bzn24" },
+                });
                 navigate(`/${language}/lead-magnet`);
               }}
               className="w-full block bg-purple-600 hover:bg-purple-700 py-3 rounded-xl font-semibold transition"
