@@ -1,4 +1,6 @@
-﻿export interface DrevaiaTelemetryPayload {
+﻿import { getConsent, trackAnalyticsEvent } from "@/lib/consent";
+
+export interface DrevaiaTelemetryPayload {
   event: string;
   language?: string;
   path?: string;
@@ -17,14 +19,21 @@ function detectLanguageFromPath(pathname: string): string {
 
 export function trackSilentEvent(payload: DrevaiaTelemetryPayload): void {
   try {
+    // Toda la telemetría (MPF, PostHog, GA) respeta el consentimiento de cookies
+    if (getConsent() !== "granted") return;
+
     const currentPath =
       payload.path || (typeof window !== "undefined" ? window.location.pathname : "/");
+    const language = payload.language || detectLanguageFromPath(currentPath);
     const body = JSON.stringify({
       event: payload.event,
-      language: payload.language || detectLanguageFromPath(currentPath),
+      language,
       path: currentPath,
       meta: payload.meta || {},
     });
+
+    // También a PostHog / GA (solo si hay consentimiento y están cargados)
+    trackAnalyticsEvent(payload.event, { language, path: currentPath, ...(payload.meta || {}) });
 
     void fetch(MPF_TELEMETRY_ENDPOINT, {
       method: "POST",
@@ -58,10 +67,17 @@ export function initGlobalPurchaseTelemetry(): void {
         const isStoreLink = /payhip\.com|hotmart\.com|beacons\.ai/i.test(href);
         if (!isStoreLink) return;
 
-        // El regalo gratuito Bzn24 ya tiene su propio evento dedicado
-        if (/Bzn24/i.test(href)) return;
-
         const cleanUrl = href.split("?")[0];
+        const label = (anchor.innerText || anchor.getAttribute("aria-label") || "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 80);
+
+        // Regalo gratuito (eBook "3 pasos"): evento propio, desde cualquier página
+        if (/Bzn24/i.test(href)) {
+          trackSilentEvent({ event: "freebie_clicked", meta: { targetUrl: cleanUrl, label } });
+          return;
+        }
         trackSilentEvent({
           event: "purchase_clicked",
           meta: {
@@ -71,6 +87,8 @@ export function initGlobalPurchaseTelemetry(): void {
               ? "beacons"
               : "payhip",
             targetUrl: cleanUrl,
+            productId: cleanUrl.split("/b/")[1] || null,
+            label,
           },
         });
       } catch {

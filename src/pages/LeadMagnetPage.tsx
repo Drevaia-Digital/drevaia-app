@@ -124,10 +124,14 @@ export default function LeadMagnetPage() {
   }[language as keyof typeof texts];
 
   const payhipUrl = "https://payhip.com/b/Bzn24";
-  const markFreebieClaimed = () => {
+  // Los clics hacia Payhip (Bzn24) ya los registra el listener global como
+  // "freebie_clicked"; aquí solo se registra "ya lo tengo" para no duplicar.
+  const markFreebieClaimed = (alreadyHave = false) => {
     try {
       sessionStorage.setItem("drevaia_freebie_claimed", "1");
-      trackSilentEvent({ event: "freebie_action_clicked", language, meta: { target: "freebie_or_ebooks" } });
+      if (alreadyHave) {
+        trackSilentEvent({ event: "freebie_already_have_clicked", language });
+      }
     } catch {
       // Ignorar restricciones de almacenamiento en sesión
     }
@@ -212,14 +216,14 @@ export default function LeadMagnetPage() {
                   href={payhipUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                    onClick={markFreebieClaimed}
+                    onClick={() => markFreebieClaimed()}
                   className="block p-4 rounded-2xl bg-white text-black font-semibold hover:bg-gray-200 transition"
                 >
                   {downloadLabels.download}
                 </a>
 
                 <a href={`/${language}#ebooks`}
-                    onClick={markFreebieClaimed}
+                    onClick={() => markFreebieClaimed(true)}
                   className="block p-4 rounded-2xl border border-white/25 bg-white/10 text-white font-medium hover:bg-white/15 transition"
                 >
                   {downloadLabels.existing}
@@ -270,7 +274,7 @@ export default function LeadMagnetPage() {
                   href={payhipUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                    onClick={markFreebieClaimed}
+                    onClick={() => markFreebieClaimed()}
                   className="block p-4 rounded-2xl bg-white text-black font-semibold hover:bg-gray-200 transition"
                 >
                   {downloadLabels.continue}

@@ -97,14 +97,6 @@ export function EbookPage() {
   target="_blank"
   rel="noopener noreferrer"
   className="block w-full bg-white text-black py-3 rounded-xl font-semibold text-lg mb-8 hover:opacity-90 transition"
-  onClick={() => {
-    if ((window as any).gtag) {
-      (window as any).gtag("event", "cta_click", {
-        event_category: "ebook",
-        event_label: "top_button",
-      });
-    }
-  }}
 >
   Quiero salir de este bloqueo
 </a>
@@ -146,14 +138,6 @@ export function EbookPage() {
   target="_blank"
   rel="noopener noreferrer"
   className="block w-full bg-white text-black py-4 rounded-xl font-semibold text-lg hover:opacity-90 transition"
-  onClick={() => {
-    if ((window as any).gtag) {
-      (window as any).gtag("event", "cta_click", {
-        event_category: "ebook",
-        event_label: "bottom_button",
-      });
-    }
-  }}
 >
   Empezar a entenderme
 </a>
