@@ -73,7 +73,7 @@ const TITLES: Record<string, Titles> = {
   // abrazos (colección ABRAZOS / HUGS)
   "cdd33254-67da-4fa4-a5f2-3a1c886906cf": {
     en: "Hugs for Your Path",
-    fr: "Étreintes pour ton chemin",
+    fr: "Des étreintes pour ton chemin",
     pt: "Abraços para o seu caminho",
   },
   // no-se-que-hacer-con-mi-vida
