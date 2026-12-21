@@ -1,6 +1,7 @@
 ﻿import { trackSilentEvent } from "@/lib/mpfTelemetry";
 import { EbookCard } from '@/components/EbookCard';
 import { withLocalizedTitles } from '@/lib/bookTitles';
+import { Helmet } from 'react-helmet-async';
 import { supabase } from '@/lib/supabase';
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -354,8 +355,20 @@ export default function LibraryPage() {
   const getTitle = (book: any) =>
     book[`title_${language}`] || book.title;
 
+  const pageTitle =
+    ({
+      es: "Biblioteca | Drevaia Digital",
+      en: "Library | Drevaia Digital",
+      fr: "Bibliothèque | Drevaia Digital",
+      pt: "Biblioteca | Drevaia Digital",
+    } as Record<string, string>)[language] || "Biblioteca | Drevaia Digital";
+
   return (
     <div className="min-h-screen bg-[#0f0f1a] text-white">
+      <Helmet>
+        <html lang={language} />
+        <title>{pageTitle}</title>
+      </Helmet>
 
       {/* TOP */}
       <div className="max-w-7xl mx-auto px-6 pt-6">
