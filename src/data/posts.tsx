@@ -322,6 +322,21 @@ export const posts: Post[] = [
 
         <p className="mb-4">Hazlo durante siete días. Observa qué cambia, aunque sea poco.</p>
 
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Un día que quizá te suene familiar</h2>
+        <p className="mb-4">Suena la alarma y lo primero que haces es mirar el celular. Desayunas de pie, contestas mensajes de camino al trabajo, trabajas hasta que el día se acaba y por la noche te quedas frente a otra pantalla hasta que el sueño te vence. Nada fue grave. Tampoco hay nada que recuerdes con claridad.</p>
+        <p className="mb-4">Ese es el rasgo central del piloto automático: no hay un gran problema que señalar, sino una vida que pasa sin que estés ahí para notarla. Reconocerlo ya es un primer cambio, porque lo que no se ve no se puede modificar.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Errores frecuentes al intentar salir</h2>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Querer cambiarlo todo de golpe.</strong> Renunciar, mudarte o reinventarte en una semana suele agotar y devolverte al punto de partida. Empieza por lo pequeño.</li>
+          <li><strong>Llenar el vacío con más actividad.</strong> Apuntarte a más cosas puede ser otra forma de no sentir.</li>
+          <li><strong>Exigirte disfrutar.</strong> Si te presionas con “tengo que sentirme feliz”, la desconexión aumenta. El objetivo inicial es notar, no animarte.</li>
+          <li><strong>Abandonar a los tres días.</strong> Las primeras pausas se sienten raras e incluso inútiles. Es normal: la presencia se entrena poco a poco.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo saber si vas avanzando</h2>
+        <p className="mb-4">No esperes una transformación espectacular. Las señales suelen ser discretas: recuerdas lo que comiste, notas el cielo al salir de casa, te das cuenta de que estabas distraído antes de que termine el día, o respondes “estoy cansado” en lugar de “bien”. Si empiezas a notar cosas así, el camino está funcionando.</p>
+
         <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
         <p className="mb-4">Vivir en automático puede ser pasajero, pero también puede acompañar la depresión, la ansiedad o el agotamiento prolongado. Consulta con un profesional si:</p>
@@ -644,6 +659,22 @@ export const posts: Post[] = [
 
         <p className="mb-4">Lee tus respuestas al día siguiente. Las que se repiten suelen señalar el rumbo.</p>
 
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Un ejemplo para reconocerte</h2>
+        <p className="mb-4">Piensa en alguien que estudió lo que su familia consideraba seguro, consiguió un buen empleo y cumple con todo lo que se esperaba de él. Una noche cualquiera se pregunta: “¿esto es lo que quería?”. No tiene respuesta, y la pregunta le asusta más que el propio cansancio.</p>
+        <p className="mb-4">Es una situación habitual, y no implica que se haya equivocado en todo. Implica que durante años eligió guiándose por una brújula externa, y que ahora la interna empieza a hablar, todavía en voz baja.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Brújula externa y brújula interna</h2>
+        <p className="mb-4">Una forma útil de mirarlo: la brújula externa pregunta “qué se espera de mí”, “qué quedaría bien” o “qué haría cualquiera en mi lugar”. La interna pregunta “qué me interesa”, “qué me da energía” o “qué no quiero repetir”.</p>
+        <p className="mb-4">Sentirse perdido suele ocurrir cuando la primera dejó de bastar y la segunda aún no tiene práctica. No se trata de descartar lo externo, porque las responsabilidades, el dinero y la familia importan. Se trata de darle voz también a lo interno.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Pequeños experimentos en lugar de grandes decisiones</h2>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Elige una curiosidad y dedícale dos horas esta semana, sin pedirle que se convierta en tu proyecto de vida.</li>
+          <li>Pregunta a tres personas de confianza qué cosas te ven hacer con facilidad o con entusiasmo.</li>
+          <li>Durante diez días, anota cuándo sentiste energía y cuándo te apagaste. Los patrones aparecen solos.</li>
+          <li>Antes de una decisión grande, prueba una versión pequeña y reversible de ella.</li>
+        </ul>
+
         <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
         <p className="mb-4">Sentirse perdido es humano, pero puede estar acompañado de ansiedad, depresión o crisis vitales que merecen apoyo. Consulta con un profesional si:</p>
@@ -812,6 +843,23 @@ export const posts: Post[] = [
           <li><strong>“Me siento egoísta”.</strong> Cuidarte no te quita capacidad de cuidar a otros; la sostiene.</li>
           <li><strong>“No siento nada”.</strong> Es una información válida. Sigue con las pausas: suele volver la sensibilidad poco a poco.</li>
         </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo suena la desconexión en el día a día</h2>
+        <p className="mb-4">A veces se nota en frases pequeñas: “me da igual, lo que decidas tú”, “no sé, lo que quieran”, “no pasa nada” cuando sí pasa. Cada una por separado parece inocente. Juntas, enseñan a tu entorno, y a ti, que tu opinión no cuenta.</p>
+        <p className="mb-4">Reconectar también es notar esas frases y animarte, de vez en cuando, a completar la oración con algo propio: “prefiero esto”, “hoy no puedo”, “me gustaría que…”.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">El cuerpo como puerta de entrada</h2>
+        <p className="mb-4">Si ponerle nombre a lo que sientes todavía te resulta difícil, empieza por el cuerpo, que suele ser más fácil de escuchar que las emociones. Pregúntate: ¿dónde noto tensión?, ¿tengo el pecho apretado o el estómago cerrado?, ¿respiro corto?, ¿tengo hambre o sueño y llevo horas ignorándolo?</p>
+        <p className="mb-4">Un cuerpo atendido da pistas concretas, y son más fáciles de aceptar que una emoción abstracta.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Una semana de práctica sencilla</h2>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Lunes y martes:</strong> solo la pausa de cinco minutos, sin escribir nada.</li>
+          <li><strong>Miércoles y jueves:</strong> añade nombrar una emoción, en voz baja o por escrito.</li>
+          <li><strong>Viernes:</strong> haz una cosa pequeña solo porque te gusta.</li>
+          <li><strong>Fin de semana:</strong> relee lo que escribiste y subraya lo que se repite.</li>
+        </ul>
+        <p className="mb-4">No es un programa terapéutico ni una prueba que superar. Es una manera ordenada de empezar, y puedes ajustarla a tu ritmo.</p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
@@ -1141,6 +1189,22 @@ export const posts: Post[] = [
           <li><strong>Hacerlo solo cuando el dolor es muy fuerte.</strong> Funciona mejor la constancia tranquila.</li>
         </ul>
 
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo suena la voz interna dura y cómo responderle</h2>
+        <p className="mb-4">La autoestima dañada suele hablar en frases absolutas: “siempre fallo”, “nunca hago nada bien”, “a nadie le importo”. Se sienten como hechos, pero son interpretaciones. Una forma de empezar a separarlas es traducirlas a algo más exacto:</p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>En vez de “siempre fallo”: “esta vez no salió como esperaba, y puedo ver qué aprender”.</li>
+          <li>En vez de “no sirvo para esto”: “todavía no lo domino”.</li>
+          <li>En vez de “soy un desastre”: “hoy cometí un error, y un error no me define”.</li>
+        </ul>
+        <p className="mb-4">No se trata de repetirte frases positivas que no te crees. Se trata de ser más preciso y menos cruel.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Autoestima y límites: dos cosas que se entrenan juntas</h2>
+        <p className="mb-4">Cada vez que dices que sí queriendo decir que no, tu cuerpo registra que tus necesidades valen menos. Cada vez que dices un “no” tranquilo, registra lo contrario. Por eso poner límites es una de las prácticas que más ayudan a reconstruir la autoestima, aunque al principio produzca culpa.</p>
+        <p className="mb-4">Empieza con límites de bajo riesgo: una invitación que no quieres aceptar, una tarea que no te corresponde, una hora de descanso que decides proteger.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Qué esperar del proceso</h2>
+        <p className="mb-4">Habrá días buenos y días en que la voz crítica vuelva con fuerza. Eso no borra lo avanzado: es parte del camino. Con el tiempo suele notarse que esa voz tarda más en aparecer y que te recuperas antes.</p>
+
         <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
         <p className="mb-4">La autoestima dañada puede estar relacionada con experiencias difíciles, ansiedad o depresión, y la terapia es una ayuda muy valiosa. Considera consultar si:</p>
@@ -1301,6 +1365,29 @@ export const posts: Post[] = [
         </ol>
 
         <p className="mb-4">Si es demasiado intenso, deténte y pide acompañamiento.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cuando se activa la herida</h2>
+        <p className="mb-4">Suele activarse con detalles: un mensaje sin respuesta durante horas, un tono distinto, un plan cancelado. De pronto el cuerpo reacciona como si hubiera una amenaza grande: el corazón se acelera, la mente arma escenarios y sientes ganas de escribir veinte mensajes o de desaparecer.</p>
+        <p className="mb-4">Ese momento se puede trabajar. Algunas ideas:</p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Nombra lo que ocurre:</strong> “se me activó el miedo a que me dejen”.</li>
+          <li><strong>Espera antes de actuar:</strong> veinte minutos de espacio, un paseo, respiración lenta.</li>
+          <li><strong>Distingue hechos de interpretaciones:</strong> ¿qué sé con certeza y qué estoy suponiendo?</li>
+          <li><strong>Después, si la relación es segura, expresa lo que necesitas</strong> con una frase simple: “me quedé inquieto cuando no respondiste, ¿podemos hablarlo?”.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Pedir lo que necesitas, con frases sencillas</h2>
+        <p className="mb-4">Quien aprendió que sus necesidades molestan suele pedir con rodeos, con disculpas o directamente no pedir. Practicar frases cortas y claras ayuda a que pedir deje de sentirse como una amenaza:</p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>“Necesito que me escuches unos minutos, no que me des una solución.”</li>
+          <li>“Me ayudaría saber si vas a poder venir, aunque la respuesta sea no.”</li>
+          <li>“Cuando desapareces sin avisar, me inquieto. Preferiría que me dijeras algo.”</li>
+        </ul>
+        <p className="mb-4">No hay garantía de que la otra persona responda como esperas, pero la respuesta que recibas te da información valiosa sobre ese vínculo.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Qué esperar del proceso</h2>
+        <p className="mb-4">Sanar el abandono emocional no es lineal. Habrá semanas en que te sientas sólido y otras en que una situación pequeña te devuelva el miedo de antes. No significa que hayas retrocedido: significa que la herida sigue siendo sensible y que ahora tienes más herramientas para atenderla.</p>
+        <p className="mb-4">Cuando hay historias de infancia de por medio, hacerlo con acompañamiento terapéutico suele ser más seguro y más llevadero.</p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
@@ -1472,6 +1559,21 @@ export const posts: Post[] = [
         </ul>
 
         <p className="mb-4">No hay una respuesta correcta; sirve para mirar con honestidad.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Un ejemplo de cómo se ve el patrón</h2>
+        <p className="mb-4">Imagina que conoces a alguien que al principio escribe mucho y de pronto tarda días en responder. Cuando reaparece, es cálido, y tú sientes un gran alivio. Ese alivio se parece al amor, pero en realidad es el descanso de la ansiedad que esa misma situación produjo. Con el tiempo, la relación se organiza alrededor de esperar, interpretar y volver a esperar.</p>
+        <p className="mb-4">Notar la diferencia entre alivio y bienestar es una de las pistas más útiles: el bienestar es estable, mientras que el alivio llega después de una tensión.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Qué cambia cuando eliges distinto</h2>
+        <p className="mb-4">Al principio, una persona constante puede parecerte “sin chispa”. Ese aburrimiento muchas veces es el sistema nervioso extrañando la alerta. Si te quedas el tiempo suficiente, es posible que la calma deje de resultar aburrida y empiece a sentirse segura. Dale a esa transición unas semanas antes de decidir si hay química o solo costumbre.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Preguntas para hacerte si ya estás en una relación así</h2>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>¿Qué parte de mí se queda esperando y qué parte ya se cansó?</li>
+          <li>¿Qué le diría a un amigo que estuviera en mi lugar?</li>
+          <li>¿Puedo hablar de esto con la otra persona sin que me haga sentir exagerado?</li>
+          <li>¿Qué necesito para decidir con calma, sin urgencia?</li>
+        </ul>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
