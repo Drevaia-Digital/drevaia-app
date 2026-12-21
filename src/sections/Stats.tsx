@@ -234,6 +234,13 @@ const statsTranslations = {
   ],
 };
 
+const backToTop: Record<Lang, string> = {
+  es: "Volver arriba",
+  en: "Back to top",
+  fr: "Retour en haut",
+  pt: "Voltar ao topo",
+};
+
 // 🎬 COMPONENTE FINAL
 export function Stats({ language = "es" }: { language?: Lang }) {
   const ref = useRef(null);
@@ -281,7 +288,7 @@ export function Stats({ language = "es" }: { language?: Lang }) {
     }
     className="text-sm text-gray-400 hover:text-white transition flex items-center gap-2 tracking-wide"
   >
-    ↑ Volver al inicio
+    ↑ {backToTop[lang] || backToTop.es}
   </button>
 </div>
 

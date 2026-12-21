@@ -1,6 +1,9 @@
 import { trackSilentEvent } from "@/lib/mpfTelemetry";
 import { motion } from "framer-motion";
 import { memo } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+
+const FREE_LABEL: Record<string, string> = { es: "GRATIS", en: "FREE", fr: "GRATUIT", pt: "GRÁTIS" };
 
 type Props = {
   id: string | number; // 🔥 IMPORTANTE
@@ -19,6 +22,7 @@ function EbookCardComponent({
   price,
   onClick,
 }: Props) {
+  const { language } = useLanguage();
   const handleOpenEbook = () => {
     trackSilentEvent({
       event: "ebook_opened",
@@ -83,7 +87,7 @@ function EbookCardComponent({
 
         {price !== undefined && price !== null && (
           <p className="text-xs text-indigo-400 font-medium mt-1">
-            {Number(price) === 0 ? "GRATIS" : `$${price}`}
+            {Number(price) === 0 ? FREE_LABEL[language] || FREE_LABEL.es : `$${price}`}
           </p>
         )}
       </div>

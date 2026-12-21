@@ -214,7 +214,7 @@ useEffect(() => {
           id="stats"
           className="scroll-mt-24"
         >
-          <Stats />
+          <Stats language={language as "es" | "en" | "fr" | "pt"} />
         </section>
 
         <section

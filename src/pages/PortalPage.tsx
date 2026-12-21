@@ -1,5 +1,6 @@
 ﻿import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { withLocalizedTitles } from '@/lib/bookTitles';
 import { Navigation } from '@/sections/Navigation';
 import { Footer } from '@/sections/Footer';
 import { SEO } from '@/partials/SEO';
@@ -75,7 +76,7 @@ export function PortalPage() {
   useEffect(() => {
     const loadBooks = async () => {
       const { data } = await supabase.from("books").select("*");
-      setBooks(data || []);
+      setBooks(withLocalizedTitles(data || []));
     };
 
     loadBooks();

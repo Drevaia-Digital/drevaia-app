@@ -48,12 +48,11 @@ export function DailyReading() {
   href="#top"
   className="inline-block mt-10 text-sm text-white/60 hover:text-white transition"
 >
-<span className="text-lg">←</span>
   <span>
-  ← {language === 'es' && 'Volver al inicio'}
+  ↑ {language === 'es' && 'Volver arriba'}
   {language === 'en' && 'Back to top'}
   {language === 'fr' && 'Retour en haut'}
-  {language === 'pt' && 'Voltar ao início'}
+  {language === 'pt' && 'Voltar ao topo'}
 </span>
 </a>
 

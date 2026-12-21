@@ -1,5 +1,6 @@
 ﻿import { trackSilentEvent } from "@/lib/mpfTelemetry";
 import { EbookCard } from '@/components/EbookCard';
+import { withLocalizedTitles } from '@/lib/bookTitles';
 import { supabase } from '@/lib/supabase';
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -216,7 +217,7 @@ export default function LibraryPage() {
         return;
       }
 
-      const mapped = (booksData || []).map((book: Book) => ({
+      const mapped = withLocalizedTitles(booksData || []).map((book: Book) => ({
         ...book,
         coverImage: book.image || "",
         score: 0,
