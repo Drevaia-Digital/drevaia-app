@@ -280,11 +280,8 @@ export default function LibraryPage() {
 
     getAIRecommendations(baseBook)
       .then((data) => {
-        const mapped = (Array.isArray(data)
-          ? data
-          : data?.data || []
-        )
-          .map((b: any) => {
+        const mapped = data
+          .map((b) => {
             const original = books.find(
               (bk) => bk.id === b.id
             );

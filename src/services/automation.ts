@@ -7,11 +7,8 @@
 // CONFIGURACIÓN
 // ============================================
 const CONFIG = {
-  // Brevo (ya configurado)
-  brevo: {
-    apiKey: import.meta.env.VITE_BREVO_API_KEY || '',
-    listId: import.meta.env.VITE_BREVO_LIST_ID || '3',
-  },
+  // Brevo: la alta de contactos se hace en el servidor (functions/api/subscribe.ts).
+  // La clave BREVO_API_KEY nunca debe existir en el navegador (las variables VITE_ se publican).
   
   // Webhook para Zapier/Make (opcional)
   webhook: {
@@ -23,11 +20,6 @@ const CONFIG = {
     url: import.meta.env.VITE_SHEETS_URL || '',
   },
   
-  // Slack/Discord notificaciones (opcional)
-  notifications: {
-    slack: import.meta.env.VITE_SLACK_WEBHOOK || '',
-    discord: import.meta.env.VITE_DISCORD_WEBHOOK || '',
-  },
 };
 
 // ============================================
@@ -131,42 +123,6 @@ export const sendToWebhook = async (data: RegistrationData): Promise<{ success: 
 };
 
 // ============================================
-// SLACK - Notificaciones
-// ============================================
-export const sendSlackNotification = async (data: RegistrationData): Promise<{ success: boolean; error?: string }> => {
-  if (!CONFIG.notifications.slack) {
-    return { success: false, error: 'Slack no configurado' };
-  }
-
-  try {
-    const message = {
-      text: '🎉 ¡Nuevo registro en Drevaia Digital!',
-      blocks: [
-        {
-          type: 'section',
-          text: {
-            type: 'mrkdwn',
-            text: `*${data.name}* se acaba de registrar\n📧 ${data.email}\n🌍 Idioma: ${data.language}\n⭐ Intereses: ${data.interests.join(', ')}`,
-          },
-        },
-      ],
-    };
-
-    await fetch(CONFIG.notifications.slack, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(message),
-    });
-
-    console.log('✅ Notificación enviada a Slack');
-    return { success: true };
-  } catch (error) {
-    console.error('❌ Error Slack:', error);
-    return { success: false, error: String(error) };
-  }
-};
-
-// ============================================
 // FLUJO COMPLETO - Todas las integraciones
 // ============================================
 export const processRegistration = async (data: RegistrationData) => {
@@ -174,27 +130,23 @@ export const processRegistration = async (data: RegistrationData) => {
     brevo: { success: boolean; error?: string };
     sheets: { success: boolean; error?: string };
     webhook: { success: boolean; error?: string };
-    slack: { success: boolean; error?: string };
   } = {
     brevo: { success: false },
     sheets: { success: false },
     webhook: { success: false },
-    slack: { success: false },
   };
 
   // Ejecutar todas las integraciones en paralelo
-  const [brevoResult, sheetsResult, webhookResult, slackResult] = await Promise.allSettled([
+  const [brevoResult, sheetsResult, webhookResult] = await Promise.allSettled([
     saveToBrevo(data),
     saveToSheets(data),
     sendToWebhook(data),
-    sendSlackNotification(data),
   ]);
 
   // Procesar resultados
   if (brevoResult.status === 'fulfilled') results.brevo = brevoResult.value;
   if (sheetsResult.status === 'fulfilled') results.sheets = sheetsResult.value;
   if (webhookResult.status === 'fulfilled') results.webhook = webhookResult.value;
-  if (slackResult.status === 'fulfilled') results.slack = slackResult.value;
 
   console.log('📊 Resultados del registro:', results);
   return results;

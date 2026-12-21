@@ -15,9 +15,10 @@ serve(async (req) => {
   try {
     const { book } = await req.json();
 
-    if (!book) {
+    if (!book || typeof book !== "object") {
       return new Response(JSON.stringify({ error: "No book provided" }), {
         status: 400,
+        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
       });
     }
 
@@ -25,10 +26,12 @@ serve(async (req) => {
       apiKey: Deno.env.get("OPENAI_API_KEY"),
     });
 
+    // Limita el tamano de la entrada para controlar el coste de OpenAI.
+    const clip = (v: unknown, n: number) => String(v ?? "").slice(0, n);
     const content = `
-    ${book.title}
-    ${book.description}
-    ${book.collection}
+    ${clip(book.title, 200)}
+    ${clip(book.description, 1500)}
+    ${clip(book.collection, 100)}
     `;
 
     // 🧠 crear embedding
