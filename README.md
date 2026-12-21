@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# Drevaia.Digital
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Drevaia.Digital is a multilingual editorial and digital publishing platform. The application combines a React storefront and content experience with Supabase-backed services, editorial AI workflows, payment integrations, and email subscription endpoints.
 
-Currently, two official plugins are available:
+## Product principles
+- Editorial quality and a consistent premium brand experience.
+- Spanish, English, French, and Brazilian Portuguese experiences.
+- Server-side handling of privileged credentials and payment calculations.
+- Explicit verification of purchase events; a browser redirect is not proof of payment.
+- Incremental changes with tests and review before production deployment.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Technology
+- Frontend: React 18, TypeScript, Vite, React Router, Tailwind CSS.
+- Backend and data: Supabase Database, Auth, and Edge Functions.
+- AI: provider-backed workflows in the Supabase ai-runtime function.
+- Payments: Stripe PaymentIntents and payment-provider webhook handlers.
+- Email: Brevo through server-side endpoints.
+- Hosting: Vite static output; deployment configuration is managed by the hosting platform.
 
-## React Compiler
+## Local development
+Requirements: Node.js 20 or later and npm.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+cp .env.example .env
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Set the public Supabase project URL and publishable/anon key in the local environment. Never put service-role keys, payment secrets, webhook tokens, or provider API keys in variables prefixed with VITE_.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Quality checks
+```bash
+npm run typecheck
+npm run lint
+npm run build
 ```
+
+The checks should pass before a change is merged. The CI workflow runs these commands on pull requests and pushes to the main branch.
+
+## Secrets and configuration
+- Browser-safe configuration: only public values such as the Supabase URL and publishable/anon key may use the VITE_ prefix.
+- Cloudflare Pages Functions: configure BREVO_API_KEY as a server-side secret in the Pages project settings.
+- Supabase Edge Functions: configure provider credentials and service-role credentials using Supabase function secrets.
+- Do not commit real environment files or credentials.
+
+## Payment integrity
+The client cart is for presentation and convenience only. It is not a trusted source for product prices, currency, ownership, or payment status. A production payment endpoint must resolve products and amounts from trusted server-side records, validate the currency and product availability, and rely on verified provider webhooks for fulfillment. Never grant ebook access solely because a success page was opened.
+
+## Security boundaries
+- Keep user data behind Row Level Security and ownership-aware policies.
+- Keep privileged database and provider credentials on the server.
+- Validate request methods, payload shapes, lengths, and allowed values at API boundaries.
+- Treat webhook requests as untrusted until provider signatures/tokens are verified.
+- Keep unrelated projects and schemas outside the Drevaia application boundary.
+
+## Deployment
+Build output is generated by npm run build. Deployments to production must be performed through the approved hosting pipeline after CI and a release review. This repository change does not itself deploy the website or modify the live Supabase project.
