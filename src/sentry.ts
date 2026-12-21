@@ -1,14 +1,17 @@
-import * as Sentry from "@sentry/react";
+// Sentry se carga solo si existe VITE_SENTRY_DSN. Sin DSN no hace nada,
+// así que no se descarga en el navegador (ahorra ~100 KB en el JS inicial).
+const dsn = import.meta.env.VITE_SENTRY_DSN;
 
-Sentry.init({
-  dsn: import.meta.env.VITE_SENTRY_DSN,
-  integrations: [
-    Sentry.browserTracingIntegration(),
-  ],
-  
-  // Captura el 100% de las transacciones para tracing
-  tracesSampleRate: 1.0,
-  
-  // Environment
-  environment: import.meta.env.MODE || 'development',
-});
+if (dsn) {
+  import("@sentry/react").then((Sentry) => {
+    Sentry.init({
+      dsn,
+      integrations: [Sentry.browserTracingIntegration()],
+
+      // Muestreo moderado de transacciones (antes 100%)
+      tracesSampleRate: 0.1,
+
+      environment: import.meta.env.MODE || "development",
+    });
+  });
+}
