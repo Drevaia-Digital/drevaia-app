@@ -88,7 +88,7 @@ export default function LibraryPage() {
       based: "IA basada en tu comportamiento",
       all: "📚 Todos los ebooks",
 
-      heroBadge: "Nuevo Ebook Bestseller",
+      heroBadge: "Nuevo ebook",
       heroTitle: "No sé qué hacer con mi vida",
       heroDesc:
         "Una guía profunda para salir del bloqueo interno, recuperar claridad emocional y encontrar dirección real.",
@@ -107,7 +107,7 @@ export default function LibraryPage() {
       based: "AI based on your behavior",
       all: "📚 All ebooks",
 
-      heroBadge: "New Bestseller Ebook",
+      heroBadge: "New ebook",
       heroTitle: "I Don't Know What To Do With My Life",
       heroDesc:
         "A deep guide to overcome inner blocks, regain clarity, and find real direction.",
@@ -126,7 +126,7 @@ export default function LibraryPage() {
       based: "IA basée sur ton comportement",
       all: "📚 Tous les ebooks",
 
-      heroBadge: "Nouvel Ebook Bestseller",
+      heroBadge: "Nouvel ebook",
       heroTitle: "Je ne sais pas quoi faire de ma vie",
       heroDesc:
         "Un guide profond pour sortir du blocage intérieur, retrouver de la clarté et une vraie direction.",
@@ -145,7 +145,7 @@ export default function LibraryPage() {
       based: "IA baseada no seu comportamento",
       all: "📚 Todos os ebooks",
 
-      heroBadge: "Novo Ebook Bestseller",
+      heroBadge: "Novo ebook",
       heroTitle: "Não sei o que fazer com a minha vida",
       heroDesc:
         "Um guia profundo para sair do bloqueio interno, recuperar clareza e encontrar direção real.",

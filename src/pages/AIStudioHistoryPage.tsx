@@ -30,6 +30,13 @@ export default function AIStudioHistoryPage() {
   } = useProjects();
 
   const studioPath = `/${language}/studio`;
+  const emptyHistory =
+    ({
+      es: { title: "Todavía no tienes proyectos", body: "Cuando generes una Editorial Edition, aparecerá aquí automáticamente." },
+      en: { title: "You don’t have any projects yet", body: "When you generate an Editorial Edition, it will appear here automatically." },
+      fr: { title: "Vous n’avez encore aucun projet", body: "Lorsque vous générerez une Editorial Edition, elle apparaîtra ici automatiquement." },
+      pt: { title: "Você ainda não tem projetos", body: "Quando você gerar uma Editorial Edition, ela aparecerá aqui automaticamente." },
+    } as Record<string, { title: string; body: string }>)[language] ?? { title: "Todavía no tienes proyectos", body: "Cuando generes una Editorial Edition, aparecerá aquí automáticamente." };
 
   const handleOpenProject = (id: string) => {
     navigate(`${studioPath}?project=${encodeURIComponent(id)}`);
@@ -132,12 +139,11 @@ export default function AIStudioHistoryPage() {
               </div>
 
               <h2 className="mt-5 text-xl font-semibold">
-                Todavía no tienes proyectos
+                {emptyHistory.title}
               </h2>
 
               <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-zinc-500">
-                Cuando generes una Editorial Edition, aparecerá aquí
-                automáticamente.
+                {emptyHistory.body}
               </p>
 
               <button

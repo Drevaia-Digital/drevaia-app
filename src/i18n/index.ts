@@ -12,7 +12,7 @@ export const translations = {
     title: "Tu reflexión",
     placeholder: "Escribe aquí la reflexión que quieres transformar...",
     generate: "Generar Editorial Edition",
-    generating: "Generando Editorial Edition...",
+    generating: "Generando Editorial Edition…",
   },
 
   editorial: {
@@ -20,7 +20,7 @@ export const translations = {
     title: "Editorial Edition",
     description:
       "Versión editorial optimizada por DREVAIA AI. Este contenido está preparado para evolucionar hacia Blog, Newsletter, Redes Sociales y Book Engine.",
-    emptyTitle: "Tu edición editorial aparecerá aquí",
+    emptyTitle: "Tu Editorial Edition aparecerá aquí",
     emptyDescription:
       "Escribe una reflexión y pulsa Generar Editorial Edition. DREVAIA analizará el contexto, construirá una versión editorial profesional y la preparará para los siguientes motores del Workspace.",
     ready: "Ready",
@@ -458,7 +458,7 @@ sidebar: {
         title: "Sua reflexão",
         placeholder: "Escreva aqui a reflexão que deseja transformar...",
         generate: "Gerar Editorial Edition",
-        generating: "Gerando Editorial Edition...",
+        generating: "Gerando Editorial Edition…",
       },
 
       editorial: {
@@ -466,7 +466,7 @@ sidebar: {
         title: "Editorial Edition",
         description:
           "Versão editorial otimizada pela DREVAIA AI. Este conteúdo está preparado para evoluir para Blog, Newsletter, Redes Sociais e Book Engine.",
-        emptyTitle: "Sua edição editorial aparecerá aqui",
+        emptyTitle: "Sua Editorial Edition aparecerá aqui",
         emptyDescription:
           "Escreva uma reflexão e clique em Gerar Editorial Edition. A DREVAIA analisará o contexto, construirá uma versão editorial profissional e a preparará para os próximos motores do Workspace.",
         ready: "Ready",
@@ -918,7 +918,7 @@ sidebar: {
     title: "Votre réflexion",
     placeholder: "Écrivez ici la réflexion que vous souhaitez transformer...",
     generate: "Générer Editorial Edition",
-    generating: "Génération de l'Editorial Edition...",
+    generating: "Génération de l’Editorial Edition…",
   },
 
   editorial: {
@@ -926,7 +926,7 @@ sidebar: {
     title: "Editorial Edition",
     description:
       "Version éditoriale optimisée par DREVAIA AI. Ce contenu est prêt à évoluer vers le Blog, la Newsletter, les Réseaux Sociaux et le Book Engine.",
-    emptyTitle: "Votre édition éditoriale apparaîtra ici",
+    emptyTitle: "Votre Editorial Edition apparaîtra ici",
     emptyDescription:
       "Écrivez une réflexion et cliquez sur Générer Editorial Edition. DREVAIA analysera le contexte, construira une version éditoriale professionnelle et la préparera pour les prochains moteurs du Workspace.",
     ready: "Ready",
@@ -1378,7 +1378,7 @@ sidebar: {
         title: "Your Reflection",
         placeholder: "Write the reflection you want to transform...",
         generate: "Generate Editorial Edition",
-        generating: "Generating Editorial Edition...",
+        generating: "Generating Editorial Edition…",
       },
 
       editorial: {
@@ -1386,7 +1386,7 @@ sidebar: {
         title: "Editorial Edition",
         description:
           "An editorial version optimized by DREVAIA AI. This content is ready to evolve into Blog, Newsletter, Social Media and Book Engine.",
-        emptyTitle: "Your editorial edition will appear here",
+        emptyTitle: "Your Editorial Edition will appear here",
         emptyDescription:
           "Write a reflection and click Generate Editorial Edition. DREVAIA will analyze the context, build a professional editorial version and prepare it for the next Workspace engines.",
         ready: "Ready",

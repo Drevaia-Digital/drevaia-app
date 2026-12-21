@@ -8,10 +8,9 @@ import { Hero } from '@/sections/Hero';
 import { EmotionalPaths } from '@/sections/EmotionalPaths';
 import { Ebooks } from '@/sections/Ebooks';
 import { DailyReading } from '@/sections/DailyReading';
-import { Testimonials } from '@/sections/Testimonials';
 import { Footer } from '@/sections/Footer';
 import { RealityCheck } from '@/sections/RealityCheck';
-import { Stats } from '@/sections/Stats';
+import { EditorialPromise } from '@/sections/EditorialPromise';
 
 import { useLanguage } from '@/context/LanguageContext';
 import { prefetchBooks } from '@/lib/prefetchBooks';
@@ -210,19 +209,7 @@ useEffect(() => {
           <DailyReading />
         </section>
 
-        <section
-          id="stats"
-          className="scroll-mt-24"
-        >
-          <Stats language={language as "es" | "en" | "fr" | "pt"} />
-        </section>
-
-        <section
-          id="testimonials"
-          className="scroll-mt-24"
-        >
-          <Testimonials />
-        </section>
+        <EditorialPromise />
 
         <Footer />
 

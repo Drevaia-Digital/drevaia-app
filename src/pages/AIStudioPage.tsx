@@ -491,7 +491,12 @@ const handleGenerate = async () => {
       error:
         error instanceof Error
           ? error.message
-          : "Ha ocurrido un error al generar la Editorial Edition.",
+          : (({
+              es: "Ha ocurrido un error al generar la Editorial Edition.",
+              en: "Something went wrong while generating the Editorial Edition.",
+              fr: "Une erreur s’est produite lors de la génération de l’Editorial Edition.",
+              pt: "Ocorreu um erro ao gerar a Editorial Edition.",
+            } as Record<string, string>)[language] ?? "Ha ocurrido un error al generar la Editorial Edition."),
     }));
   }
 };
