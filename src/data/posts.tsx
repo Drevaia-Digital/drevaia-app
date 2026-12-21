@@ -29,9 +29,9 @@ export const posts: Post[] = [
 
   description: {
     es: "Sentir vacío emocional no significa que estés roto. Conoce sus causas, señales y 6 pasos para empezar a reconectar contigo.",
-    en: "Understand emotional emptiness and how to reconnect with yourself.",
-    fr: "Comprendre le vide émotionnel et se reconnecter à soi.",
-    pt: "Entenda o vazio emocional e reconecte-se consigo.",
+    en: "Feeling empty doesn't mean you're broken. Understand what emotional emptiness is, why it appears and how to start reconnecting with yourself.",
+    fr: "Se sentir vide ne veut pas dire être brisé. Comprenez ce qu'est le vide émotionnel, pourquoi il apparaît et comment vous reconnecter à vous-même.",
+    pt: "Sentir vazio não significa que você está quebrado. Entenda o que é o vazio emocional, por que ele aparece e como se reconectar consigo.",
   },
 
   seoTitle: {
@@ -245,9 +245,9 @@ export const posts: Post[] = [
 
   description: {
     es: "Vivir en automático es avanzar sin presencia. Descubre sus señales, por qué ocurre y 6 pasos para volver a sentir tu vida.",
-    en: "Learn how to stop living on autopilot.",
-    fr: "Sortir du mode automatique.",
-    pt: "Sair do automático.",
+    en: "Living on autopilot means moving through life without being present. Learn its signs and simple ways to start feeling your days again.",
+    fr: "Vivre en mode automatique, c'est avancer sans être présent. Découvrez ses signes et des moyens simples de recommencer à ressentir vos journées.",
+    pt: "Viver no automático é avançar sem presença. Conheça seus sinais e formas simples de voltar a sentir os seus dias.",
   },
 
   seoTitle: {
@@ -411,9 +411,9 @@ export const posts: Post[] = [
 
   description: {
     es: "Sanar no es olvidar. Guía práctica con 7 pasos, un ejercicio para hoy y señales de cuándo pedir ayuda profesional.",
-    en: "Learn how to heal emotional wounds.",
-    fr: "Guérir les blessures émotionnelles.",
-    pt: "Curar feridas emocionais.",
+    en: "Healing isn't forgetting. A practical introduction to healing emotional wounds, with first steps and when to seek professional support.",
+    fr: "Guérir n'est pas oublier. Une introduction pratique pour guérir les blessures émotionnelles, avec les premiers pas et quand chercher un soutien professionnel.",
+    pt: "Curar não é esquecer. Uma introdução prática para curar feridas emocionais, com primeiros passos e quando buscar ajuda profissional.",
   },
 
   seoTitle: {
@@ -578,9 +578,9 @@ export const posts: Post[] = [
 
   description: {
     es: "Sentirte perdido no significa que hayas fallado. Entiende sus causas y empieza a encontrar tu rumbo con 6 pasos y preguntas guía.",
-    en: "Understand why you feel lost and how to reconnect.",
-    fr: "Comprendre pourquoi tu te sens perdu.",
-    pt: "Entenda por que você se sente perdido.",
+    en: "Feeling lost doesn't mean you've failed. Understand why it happens and how to start finding your direction again.",
+    fr: "Se sentir perdu ne veut pas dire avoir échoué. Comprenez pourquoi cela arrive et comment commencer à retrouver votre direction.",
+    pt: "Sentir-se perdido não significa que você falhou. Entenda por que isso acontece e como começar a encontrar seu rumo.",
   },
 
   seoTitle: {
@@ -769,9 +769,9 @@ export const posts: Post[] = [
 
   description: {
     es: "Reconectar contigo no es volverte otra persona, es regresar. 7 pasos prácticos y una rutina de 10 minutos para empezar hoy.",
-    en: "Reconnect with yourself and regain clarity.",
-    fr: "Se reconnecter à soi.",
-    pt: "Reconecte-se consigo.",
+    en: "Reconnecting with yourself isn't becoming someone else; it's coming back. Simple practices to start listening to yourself again.",
+    fr: "Se reconnecter à soi, ce n'est pas devenir quelqu'un d'autre, c'est revenir. Des pratiques simples pour recommencer à vous écouter.",
+    pt: "Reconectar-se consigo não é virar outra pessoa, é voltar. Práticas simples para voltar a se escutar.",
   },
 
   seoTitle: {
@@ -928,9 +928,9 @@ export const posts: Post[] = [
 
   description: {
     es: "¿Temes que te abandonen y sobrepiensas cada silencio? Descubre las señales del apego ansioso, su origen y cómo empezar a sanarlo.",
-    en: "Learn the signs of anxious attachment.",
-    fr: "Découvrez les signes de l’attachement anxieux.",
-    pt: "Descubra os sinais do apego ansioso.",
+    en: "Afraid of being abandoned and overthinking every silence? Learn the signs of anxious attachment, where it comes from and how to begin healing.",
+    fr: "Peur d'être abandonné et chaque silence vous fait ruminer ? Découvrez les signes de l'attachement anxieux, son origine et comment commencer à le guérir.",
+    pt: "Tem medo de ser abandonado e remói cada silêncio? Conheça os sinais do apego ansioso, sua origem e como começar a curá-lo.",
   },
 
   seoTitle: {
@@ -1113,9 +1113,9 @@ export const posts: Post[] = [
 
   description: {
     es: "La autoestima dañada se puede reconstruir. Señales, 7 pasos y un ejercicio de dos semanas para empezar, con apoyo cuando haga falta.",
-    en: "Learn how to rebuild self-esteem and self-worth.",
-    fr: "Reconstruire l’estime de soi et retrouver sa valeur.",
-    pt: "Reconstruir a autoestima e recuperar seu valor.",
+    en: "Damaged self-esteem can be rebuilt. Learn the signs and the first steps to treat yourself with more respect, and when to seek support.",
+    fr: "L'estime de soi abîmée peut se reconstruire. Découvrez les signes et les premiers pas pour vous traiter avec plus de respect, et quand chercher du soutien.",
+    pt: "A autoestima ferida pode ser reconstruída. Conheça os sinais e os primeiros passos para se tratar com mais respeito, e quando buscar apoio.",
   },
 
   seoTitle: {
@@ -1296,9 +1296,9 @@ export const posts: Post[] = [
 
   description: {
     es: "El abandono emocional deja huella, pero se puede sanar. Señales, 7 pasos y cuándo pedir ayuda profesional para sentirte suficiente.",
-    en: "Learn how to heal emotional abandonment.",
-    fr: "Découvrez comment guérir l’abandon émotionnel.",
-    pt: "Aprenda a curar o abandono emocional.",
+    en: "Emotional abandonment leaves a mark, but it can heal. Recognize the signs and take your first steps toward feeling like enough.",
+    fr: "L'abandon émotionnel laisse des traces, mais on peut en guérir. Reconnaissez les signes et faites vos premiers pas pour vous sentir suffisant.",
+    pt: "O abandono emocional deixa marcas, mas pode ser curado. Reconheça os sinais e dê os primeiros passos para se sentir suficiente.",
   },
 
   seoTitle: {
@@ -1481,9 +1481,9 @@ export const posts: Post[] = [
 
   description: {
     es: "Repetir vínculos fríos tiene explicación y salida. Por qué ocurre, cómo reconocerlo y 7 pasos para elegir relaciones sanas.",
-    en: "Understand why you attract emotionally cold people.",
-    fr: "Comprendre pourquoi vous attirez des personnes froides.",
-    pt: "Entenda por que atrai pessoas frias.",
+    en: "Repeating emotionally distant relationships has an explanation, and a way out. Understand why it happens and how to choose differently.",
+    fr: "Répéter des relations distantes a une explication, et une issue. Comprenez pourquoi cela arrive et comment choisir autrement.",
+    pt: "Repetir relações distantes tem explicação e saída. Entenda por que acontece e como escolher de forma diferente.",
   },
 
   seoTitle: {
