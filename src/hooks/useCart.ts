@@ -83,27 +83,15 @@ export function useCart() {
   const addItem = useCallback((item: CartItem) => {
     if (!isCartItem(item)) return false;
 
-    let added = false;
-    setItems((currentItems) => {
-      if (currentItems.some((current) => current.id === item.id)) {
-        return currentItems;
-      }
+    if (items.some((current) => current.id === item.id)) return false;
 
-      const nextItems = [...currentItems, item];
-      persistCart(nextItems);
-      added = true;
-      return nextItems;
-    });
-    return added;
-  }, []);
+    saveCart([...items, item]);
+    return true;
+  }, [items, saveCart]);
 
   const removeItem = useCallback((id: string) => {
-    setItems((currentItems) => {
-      const nextItems = currentItems.filter((item) => item.id !== id);
-      persistCart(nextItems);
-      return nextItems;
-    });
-  }, []);
+    saveCart(items.filter((item) => item.id !== id));
+  }, [items, saveCart]);
 
   const clearCart = useCallback(() => {
     saveCart([]);
