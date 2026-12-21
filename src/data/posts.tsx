@@ -244,50 +244,133 @@ export const posts: Post[] = [
   },
 
   description: {
-    es: "Descubre cómo dejar de vivir en automático y volver a sentir tu vida.",
+    es: "Vivir en automático es avanzar sin presencia. Descubre sus señales, por qué ocurre y 6 pasos para volver a sentir tu vida.",
     en: "Learn how to stop living on autopilot.",
     fr: "Sortir du mode automatique.",
     pt: "Sair do automático.",
   },
 
+  seoTitle: {
+    es: "Vivir en automático: señales, causas y cómo salir | Drevaia",
+  },
+
   content: {
     es: (
       <>
-        <p className="mb-4">
-          Vivir en automático es avanzar sin presencia.
-        </p>
+        <p className="mb-4">Vivir en automático es avanzar sin presencia.</p>
 
-        <p className="mb-4">
-          Haces lo necesario, cumples, respondes… pero algo dentro se apagó.
-        </p>
+        <p className="mb-4">Haces lo necesario, cumples, respondes… pero algo dentro se apagó. Los días se parecen tanto que ya no sabrías decir qué hiciste el martes pasado.</p>
 
-        <p className="mb-4">
-          No siempre estás triste. A veces solo estás desconectado.
-        </p>
+        <p className="mb-4">No siempre estás triste. A veces solo estás desconectado. Y esa desconexión, aunque silenciosa, tiene explicación y tiene salida.</p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Señales comunes
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">¿Qué significa vivir en automático?</h2>
+
+        <p className="mb-4">Es funcionar en piloto automático: el cuerpo hace lo que toca mientras la atención está en otra parte, o en ninguna. Llegas a un lugar sin recordar el camino. Terminas una conversación sin haber estado del todo ahí. Comes, trabajas, respondes mensajes, y al final del día no sientes que lo hayas vivido.</p>
+
+        <p className="mb-4">Un cierto nivel de automatismo es normal y útil: nadie decide conscientemente cada vez cómo atarse los zapatos. El problema empieza cuando el automático deja de ser una herramienta y se convierte en la forma de vivir.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Señales de que vives en automático</h2>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
-          <li>Los días pasan rápido.</li>
-          <li>Todo parece rutina.</li>
-          <li>Cuesta disfrutar.</li>
-          <li>Te distraes para no sentir.</li>
-          <li>Sientes vacío interno.</li>
+          <li>Los días pasan rápido y no dejan recuerdos claros.</li>
+          <li>Todo parece rutina, incluso lo que antes tenía sentido.</li>
+          <li>Cuesta disfrutar, aunque haya motivos para hacerlo.</li>
+          <li>Te distraes para no sentir: pantallas, tareas, ruido.</li>
+          <li>Respondes “bien” sin pensarlo cuando te preguntan cómo estás.</li>
+          <li>Sientes un vacío interno que no sabes nombrar.</li>
+          <li>Esperas el fin de semana, las vacaciones o “cuando todo se calme” para empezar a vivir.</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cómo empezar a salir
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Por qué ocurre</h2>
 
-        <p className="mb-4">
-          Haz pausas. Respira. Pregúntate cómo estás realmente.
-        </p>
+        <p className="mb-4">Rara vez es una decisión. Suele ser una suma de cosas:</p>
 
-        <p className="mb-4">
-          Volver a sentir comienza con detenerte.
-        </p>
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Sobrecarga.</strong> Cuando hay demasiado que hacer, el cerebro ahorra energía automatizando. Funciona, pero tiene un precio: menos presencia.</li>
+          <li><strong>Rutinas sin sentido propio.</strong> Haces lo que “toca” y hace tiempo que no eliges nada que sea realmente tuyo.</li>
+          <li><strong>Evitar sentir.</strong> Estar ocupado es una forma eficaz de no escuchar lo que duele, el cansancio o lo que falta.</li>
+          <li><strong>Distracción constante.</strong> El teléfono llena cada espacio vacío, incluidos los que antes servían para pensar.</li>
+          <li><strong>Supervivencia emocional.</strong> En épocas difíciles, desconectarse protege. El problema es quedarse ahí cuando el peligro ya pasó.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Vivir en automático no es lo mismo que descansar</h2>
+
+        <p className="mb-4">Descansar te devuelve energía y ganas. Vivir en automático te deja igual de plano, aunque duermas o tengas vacaciones. Si ni el descanso te recarga, probablemente no te falta tiempo libre: te falta presencia.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo empezar a salir</h2>
+
+        <p className="mb-4">Volver a sentir comienza con detenerte. Pero detenerse no tiene que ser dramático: basta con interrumpir el piloto automático en pequeño.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Haz pausas de un minuto.</strong> Tres o cuatro veces al día, detén lo que haces. Respira lento. Pregunta: ¿cómo estoy realmente?</li>
+          <li><strong>Usa tus sentidos como ancla.</strong> Nombra tres cosas que ves, dos que oyes y una que sientes en el cuerpo. Te devuelve al presente en menos de un minuto.</li>
+          <li><strong>Cambia una rutina pequeña.</strong> Otro camino, otro desayuno, otra hora para caminar. Lo nuevo obliga a prestar atención.</li>
+          <li><strong>Haz una cosa a la vez.</strong> Come sin pantalla. Camina sin auriculares. Conversa sin mirar el celular.</li>
+          <li><strong>Elige una decisión consciente al día.</strong> Algo pequeño que sea tuyo: qué escuchar, qué cocinar, con quién hablar.</li>
+          <li><strong>Escribe tres líneas al final del día.</strong> Qué pasó, cómo te sentiste y qué te gustaría repetir. Es la manera más sencilla de que los días dejen huella.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Un ejercicio para esta semana: la regla de los tres minutos</h2>
+
+        <p className="mb-4">Cada mañana, antes de abrir el celular, dedica tres minutos a estar contigo:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Un minuto para respirar y sentir el cuerpo.</li>
+          <li>Un minuto para preguntarte cómo estás, sin corregir la respuesta.</li>
+          <li>Un minuto para elegir una intención pequeña para el día.</li>
+        </ul>
+
+        <p className="mb-4">Hazlo durante siete días. Observa qué cambia, aunque sea poco.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
+
+        <p className="mb-4">Vivir en automático puede ser pasajero, pero también puede acompañar la depresión, la ansiedad o el agotamiento prolongado. Consulta con un profesional si:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Dura semanas o meses y no mejora con pequeños cambios.</li>
+          <li>Perdiste interés en casi todo.</li>
+          <li>Afecta tu trabajo, tu sueño o tus relaciones.</li>
+          <li>Sientes desesperanza.</li>
+        </ul>
+
+        <p className="mb-4">Si has pensado en hacerte daño, busca ayuda ahora: llama a la línea de emergencias de tu país o a una línea de salud mental.</p>
+
+        <p className="mb-4">Este artículo es informativo y no sustituye la atención de un profesional de la salud.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Preguntas frecuentes</h2>
+
+        <p className="mb-4"><strong>¿Es normal vivir en automático a veces?</strong> Sí. Todos lo hacemos en épocas de mucha carga. Lo que importa es si se vuelve la regla y no la excepción.</p>
+
+        <p className="mb-4"><strong>¿Vivir en automático es depresión?</strong> No necesariamente, pero pueden parecerse. Si hay tristeza persistente, pérdida de interés o desesperanza, consulta con un profesional.</p>
+
+        <p className="mb-4"><strong>¿Cuánto tarda en notarse el cambio?</strong> Muchas personas notan más presencia en pocos días si hacen pausas diarias. Recuperar el sentido de la vida es más gradual.</p>
+
+        <p className="mb-4"><strong>¿Tengo que cambiar de vida para salir del automático?</strong> No al principio. Primero cambia cómo habitas lo que ya tienes. Después sabrás con más claridad qué sí hay que cambiar.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cierre Drevaia</h2>
+
+        <p className="mb-4">No es que te falte voluntad.</p>
+
+        <p className="mb-4">Quizá llevas tanto tiempo sobreviviendo que olvidaste cómo se siente estar.</p>
+
+        <p className="mb-4">Volver a sentir comienza con detenerte.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Siguiente paso</h2>
+
+        <p className="mb-4">Si quieres empezar con calma, descarga el ebook gratuito de Drevaia: <a href="/es/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Recibir el libro gratuito</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">También puede resonar contigo</p>
+
+        <ul className="space-y-1">
+          <li><a href="/es/blog/por-que-me-siento-vacio" className="hover:text-[#c8964e]">¿Por qué me siento vacío?</a></li>
+          <li><a href="/es/blog/por-que-me-siento-perdido" className="hover:text-[#c8964e]">¿Por qué me siento perdido?</a></li>
+          <li><a href="/es/blog/como-reconectar-contigo-mismo" className="hover:text-[#c8964e]">Cómo reconectar contigo mismo</a></li>
+          <li><a href="/es/blog/como-sanar-heridas-emocionales" className="hover:text-[#c8964e]">Cómo sanar heridas emocionales</a></li>
+        </ul>
+
+        </div>
       </>
     ),
 
@@ -479,92 +562,136 @@ export const posts: Post[] = [
   },
 
   description: {
-    es: "Descubre por qué te sientes perdido y cómo volver a encontrarte.",
+    es: "Sentirte perdido no significa que hayas fallado. Entiende sus causas y empieza a encontrar tu rumbo con 6 pasos y preguntas guía.",
     en: "Understand why you feel lost and how to reconnect.",
     fr: "Comprendre pourquoi tu te sens perdu.",
     pt: "Entenda por que você se sente perdido.",
   },
 
+  seoTitle: {
+    es: "¿Por qué me siento perdido? Causas y cómo volver | Drevaia",
+  },
+
   content: {
     es: (
       <>
-        <p className="mb-4">
-          Sentirse perdido no siempre significa no saber qué hacer.
-        </p>
+        <p className="mb-4">Sentirse perdido no siempre significa no saber qué hacer.</p>
 
-        <p className="mb-4">
-          A veces significa haber avanzado tanto hacia afuera… que dejaste de escucharte por dentro.
-        </p>
+        <p className="mb-4">A veces significa haber avanzado tanto hacia afuera… que dejaste de escucharte por dentro. Sigues funcionando, cumples con lo que toca, pero ya no sabes hacia dónde vas ni por qué.</p>
 
-        <p className="mb-4">
-          Sigues funcionando, pero ya no sabes hacia dónde vas ni por qué.
-        </p>
+        <p className="mb-4">Si te pasa, no eres el único, y no significa que hayas fallado. Significa que algo en tu rumbo pide ser revisado.</p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Razones comunes por las que te sientes perdido
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">¿Qué significa sentirse perdido?</h2>
 
-        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
-          <li>Viviste mucho tiempo complaciendo a otros.</li>
-          <li>Seguiste caminos que no eran tuyos.</li>
-          <li>Ignoraste lo que sentías.</li>
-          <li>Perdiste conexión contigo.</li>
-          <li>Cambiaste por sobrevivir.</li>
-        </ul>
+        <p className="mb-4">Es la sensación de haber perdido la brújula: no tienes claro qué quieres, qué te importa o qué sigue. Puede aparecer en una época de cambios (una ruptura, un trabajo nuevo, terminar los estudios, cumplir cierta edad) o llegar sin aviso, en medio de una vida que por fuera parece en orden.</p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Señales frecuentes
-        </h2>
+        <p className="mb-4">No es una enfermedad ni un defecto. Es una pausa forzosa para preguntarte si el camino que sigues sigue siendo tuyo.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Razones comunes por las que te sientes perdido</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Viviste mucho tiempo complaciendo a otros.</strong> Elegiste pensando en lo que se esperaba de ti, y ahora no sabes qué elegirías tú.</li>
+          <li><strong>Seguiste caminos que no eran tuyos.</strong> Una carrera, una relación o un estilo de vida que encajaban por fuera, pero no por dentro.</li>
+          <li><strong>Ignoraste lo que sentías.</strong> Cuando se silencia lo incómodo, también se apaga la orientación que daban las emociones.</li>
+          <li><strong>Perdiste conexión contigo.</strong> Pasar años en modo supervivencia deja poco espacio para conocerte.</li>
+          <li><strong>Cambiaste por sobrevivir.</strong> Te adaptaste a circunstancias difíciles y quizá ya no eres la persona que esas circunstancias exigían.</li>
+          <li><strong>Una etapa terminó.</strong> Cuando termina algo importante, es normal que el mapa anterior ya no sirva.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Señales frecuentes</h2>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
           <li>No sabes qué quieres realmente.</li>
-          <li>Todo parece confuso.</li>
-          <li>Comparas tu vida con la de otros.</li>
+          <li>Todo parece confuso, incluso decisiones pequeñas.</li>
+          <li>Comparas tu vida con la de otros y sales perdiendo.</li>
           <li>Sientes vacío aunque avances.</li>
-          <li>Te cuesta tomar decisiones.</li>
+          <li>Te cuesta tomar decisiones por miedo a equivocarte.</li>
+          <li>Sientes que tu vida es de otra persona.</li>
+          <li>Cambias de planes con frecuencia sin que ninguno te convenza.</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cómo empezar a encontrarte
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Perdido no es lo mismo que fracasado</h2>
 
-        <p className="mb-4">
-          No necesitas tener toda la respuesta hoy.
-        </p>
+        <p className="mb-4">Sentirse perdido suele ser la fase previa a un cambio. Mientras la vida sigue dentro de lo conocido, no hace falta preguntarse nada. Cuando aparece el “no sé qué hacer”, muchas veces es señal de que ya creciste más allá del camino que tenías.</p>
 
-        <p className="mb-4">
-          Empieza con preguntas pequeñas:
-        </p>
+        <p className="mb-4">Eso no hace la sensación más cómoda, pero sí le da sentido.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo empezar a encontrarte</h2>
+
+        <p className="mb-4">No necesitas tener toda la respuesta hoy. Necesitas el siguiente paso pequeño.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Deja de buscar “el propósito de tu vida”.</strong> Es demasiado grande para empezar. Busca primero lo que hoy te da un poco de energía o curiosidad.</li>
+          <li><strong>Haz un inventario honesto.</strong> Escribe tres columnas: lo que ya no quiero seguir cargando, lo que quiero conservar y lo que me gustaría probar.</li>
+          <li><strong>Prueba cosas pequeñas.</strong> Un curso corto, una conversación con alguien que admiras, un voluntariado. La claridad suele venir de la acción, no de pensar más.</li>
+          <li><strong>Baja el ruido ajeno.</strong> Menos comparación en redes, menos opiniones sobre lo que “deberías” hacer.</li>
+          <li><strong>Habla con personas que te conozcan de verdad.</strong> A veces otros ven fortalezas que tú ya no ves.</li>
+          <li><strong>Permite que sea un proceso.</strong> Encontrarse no es un día de revelación; son decisiones pequeñas que se van sumando.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Preguntas para empezar hoy</h2>
+
+        <p className="mb-4">Responde por escrito, sin buscar la respuesta perfecta:</p>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
           <li>¿Qué ya no quiero seguir cargando?</li>
           <li>¿Qué deseo de verdad?</li>
           <li>¿Dónde me traiciono?</li>
           <li>¿Qué me haría sentir más vivo?</li>
+          <li>¿Qué haría si supiera que no voy a fallar?</li>
+          <li>¿Qué parte de mi vida actual seguiría eligiendo?</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cierre Drevaia
-        </h2>
+        <p className="mb-4">Lee tus respuestas al día siguiente. Las que se repiten suelen señalar el rumbo.</p>
 
-        <p className="mb-4">
-          Tal vez no estás perdido.
-        </p>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
-        <p className="mb-4">
-          Tal vez estás dejando atrás una versión que ya no eres.
-        </p>
+        <p className="mb-4">Sentirse perdido es humano, pero puede estar acompañado de ansiedad, depresión o crisis vitales que merecen apoyo. Consulta con un profesional si:</p>
 
-        <p className="mb-4">
-          Y eso también es avanzar.
-        </p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>La confusión dura meses y te paraliza.</li>
+          <li>Va acompañada de tristeza profunda, angustia o desesperanza.</li>
+          <li>Afecta tu sueño, tu apetito o tu trabajo.</li>
+          <li>Sientes que nada tiene sentido.</li>
+        </ul>
+
+        <p className="mb-4">Si has pensado en hacerte daño, busca ayuda ahora: llama a la línea de emergencias de tu país o a una línea de salud mental.</p>
+
+        <p className="mb-4">Este artículo es informativo y no sustituye la atención de un profesional de la salud.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Preguntas frecuentes</h2>
+
+        <p className="mb-4"><strong>¿Es normal sentirse perdido a cualquier edad?</strong> Sí. Ocurre a los veinte, a los cuarenta y a los sesenta. Cada época de cambio puede reabrir la pregunta.</p>
+
+        <p className="mb-4"><strong>¿Cómo sé qué quiero si no lo siento claro?</strong> Empezando por lo que descartas. A veces es más fácil saber lo que ya no quieres que lo que sí.</p>
+
+        <p className="mb-4"><strong>¿Sentirme perdido es lo mismo que tener depresión?</strong> No necesariamente, pero pueden coincidir. Si hay tristeza persistente o pérdida de interés, consulta con un profesional.</p>
+
+        <p className="mb-4"><strong>¿Cuánto dura esta etapa?</strong> Varía. Con pequeños pasos de exploración, muchas personas sienten más claridad en semanas o meses.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cierre Drevaia</h2>
+
+        <p className="mb-4">Tal vez no estás perdido.</p>
+
+        <p className="mb-4">Tal vez estás dejando atrás una versión que ya no eres.</p>
+
+        <p className="mb-4">Y eso también es avanzar.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Siguiente paso</h2>
+
+        <p className="mb-4">Si quieres empezar con calma, descarga el ebook gratuito de Drevaia: <a href="/es/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Recibir el libro gratuito</a>.</p>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
-          <ul className="space-y-1">
-            <li><a href="/es/blog/por-que-me-siento-vacio">Vacío emocional</a></li>
-            <li><a href="/es/blog/vivir-en-automatico">Vivir en automático</a></li>
-            <li><a href="/es/blog/como-reconectar-contigo-mismo">Reconectar contigo</a></li>
-          </ul>
+
+          <p className="mb-2 text-sm uppercase tracking-wide">También puede resonar contigo</p>
+
+        <ul className="space-y-1">
+          <li><a href="/es/blog/por-que-me-siento-vacio" className="hover:text-[#c8964e]">¿Por qué me siento vacío?</a></li>
+          <li><a href="/es/blog/vivir-en-automatico" className="hover:text-[#c8964e]">Vivir en automático</a></li>
+          <li><a href="/es/blog/como-reconectar-contigo-mismo" className="hover:text-[#c8964e]">Cómo reconectar contigo mismo</a></li>
+          <li><a href="/es/blog/como-reconstruir-autoestima" className="hover:text-[#c8964e]">Cómo reconstruir la autoestima</a></li>
+        </ul>
+
         </div>
       </>
     ),
@@ -610,42 +737,124 @@ export const posts: Post[] = [
   },
 
   description: {
-    es: "Guía para volver a ti, recuperar claridad y reconectar con tu esencia.",
+    es: "Reconectar contigo no es volverte otra persona, es regresar. 7 pasos prácticos y una rutina de 10 minutos para empezar hoy.",
     en: "Reconnect with yourself and regain clarity.",
     fr: "Se reconnecter à soi.",
     pt: "Reconecte-se consigo.",
   },
 
+  seoTitle: {
+    es: "Cómo reconectar contigo mismo: guía práctica | Drevaia",
+  },
+
   content: {
     es: (
       <>
-        <p className="mb-4">
-          A veces no estás roto. Solo estás lejos de ti.
-        </p>
+        <p className="mb-4">A veces no estás roto. Solo estás lejos de ti.</p>
 
-        <p className="mb-4">
-          Entre responsabilidades, ruido y supervivencia, muchas personas se abandonan sin notarlo.
-        </p>
+        <p className="mb-4">Entre responsabilidades, ruido y supervivencia, muchas personas se abandonan sin notarlo. No ocurre de un día para otro: es una suma de “luego lo hago”, de decir que sí cuando querías decir que no, de no escuchar el cansancio.</p>
 
-        <p className="mb-4">
-          Reconectar contigo no es volverte otra persona. Es regresar.
-        </p>
+        <p className="mb-4">Reconectar contigo no es volverte otra persona. Es regresar.</p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cómo empezar
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">¿Qué significa reconectar contigo?</h2>
+
+        <p className="mb-4">Significa recuperar el contacto con lo que sientes, necesitas y valoras. Es poder responder, con cierta honestidad, preguntas simples: ¿cómo estoy?, ¿qué quiero?, ¿qué me hace bien y qué no?</p>
+
+        <p className="mb-4">No requiere retirarte del mundo ni transformar tu vida. Empieza con la atención: volver a notarte.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Señales de que estás desconectado de ti</h2>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
-          <li>Haz pausas diarias.</li>
-          <li>Escucha lo que sientes.</li>
-          <li>Reduce ruido externo.</li>
-          <li>Haz algo que te nutra.</li>
-          <li>Di la verdad interna.</li>
+          <li>No sabes qué sientes, o respondes “bien” sin pensarlo.</li>
+          <li>Decides por lo que otros esperan, no por lo que deseas.</li>
+          <li>Te cuesta estar a solas sin hacer algo.</li>
+          <li>Ignoras señales del cuerpo: cansancio, tensión, hambre, sueño.</li>
+          <li>Sientes que actúas un papel.</li>
+          <li>Hace tiempo que no haces nada solo porque te gusta.</li>
         </ul>
 
-        <p className="mb-4">
-          Volver a ti puede cambiar toda tu vida.
-        </p>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Por qué nos desconectamos</h2>
+
+        <p className="mb-4">La desconexión casi siempre tuvo una función: te ayudó a seguir. Cuando había que cumplir, cuidar o resistir, escucharte se volvió un lujo. Con el tiempo, lo que era una estrategia temporal se volvió costumbre.</p>
+
+        <p className="mb-4">También influye el ruido: notificaciones, comparación constante, exceso de estímulos. Y a veces, haber aprendido de pequeño que lo que sentías no era bienvenido.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo empezar a reconectar</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Haz pausas diarias.</strong> Cinco minutos sin pantalla, sin tareas, sin música. Solo tú y lo que sientes.</li>
+          <li><strong>Escucha lo que sientes.</strong> Pon nombre a la emoción sin juzgarla: “hoy estoy cansado”, “siento nostalgia”, “estoy irritable”. Nombrar es el primer paso para comprender.</li>
+          <li><strong>Reduce el ruido externo.</strong> Silencia notificaciones, limita redes, elige qué información entra en tu día.</li>
+          <li><strong>Haz algo que te nutra.</strong> Caminar, cocinar, dibujar, leer, estar con alguien que te hace bien. Que sea tuyo, sin objetivo ni rendimiento.</li>
+          <li><strong>Di la verdad interna.</strong> Empieza en privado: escríbela. Luego, cuando estés listo, compártela con alguien de confianza.</li>
+          <li><strong>Cuida tu cuerpo.</strong> Dormir, comer con regularidad y moverte te devuelven una base para sentir con más claridad.</li>
+          <li><strong>Ve despacio.</strong> Reconectar es un hábito, no un evento.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Una rutina de diez minutos para volver a ti</h2>
+
+        <p className="mb-4">Puedes hacerla cada mañana o cada noche.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Dos minutos:</strong> siéntate, respira lento y nota cómo está tu cuerpo.</li>
+          <li><strong>Tres minutos:</strong> escribe sin filtro cómo te sientes hoy.</li>
+          <li><strong>Tres minutos:</strong> responde: ¿qué necesito hoy? ¿Qué puedo soltar?</li>
+          <li><strong>Dos minutos:</strong> elige una acción pequeña que sea para ti.</li>
+        </ol>
+
+        <p className="mb-4">Lo importante es repetirla. A las dos semanas empezarás a notar patrones.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Obstáculos frecuentes</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>“No tengo tiempo”.</strong> Empieza con un minuto. Lo importante es la constancia.</li>
+          <li><strong>“Me da miedo lo que pueda encontrar”.</strong> Es comprensible. Ve poco a poco y, si algo es muy intenso, busca acompañamiento.</li>
+          <li><strong>“Me siento egoísta”.</strong> Cuidarte no te quita capacidad de cuidar a otros; la sostiene.</li>
+          <li><strong>“No siento nada”.</strong> Es una información válida. Sigue con las pausas: suele volver la sensibilidad poco a poco.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
+
+        <p className="mb-4">Si al escucharte aparecen recuerdos dolorosos, angustia intensa o una tristeza que no cede, acompañarte con un psicólogo puede hacer el camino más seguro. También si sientes que no puedes con esto solo o si afecta tu trabajo, tu sueño o tus relaciones.</p>
+
+        <p className="mb-4">Si has pensado en hacerte daño, busca ayuda ahora: llama a la línea de emergencias de tu país o a una línea de salud mental.</p>
+
+        <p className="mb-4">Este artículo es informativo y no sustituye la atención de un profesional de la salud.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Preguntas frecuentes</h2>
+
+        <p className="mb-4"><strong>¿Cuánto tarda en reconectarse uno consigo mismo?</strong> No hay un plazo fijo. Muchas personas notan más claridad en unas semanas de práctica diaria, pero es un proceso continuo.</p>
+
+        <p className="mb-4"><strong>¿Necesito meditar?</strong> No es obligatorio. La meditación ayuda a algunas personas; otras prefieren escribir, caminar o hacer arte. Elige lo que puedas sostener.</p>
+
+        <p className="mb-4"><strong>¿Puedo reconectar si llevo años desconectado?</strong> Sí. Es más lento si la desconexión es larga, pero la capacidad de sentir y escucharte sigue ahí.</p>
+
+        <p className="mb-4"><strong>¿Es lo mismo que “amarse a uno mismo”?</strong> Es un paso previo. Antes de amarte, necesitas conocerte y escucharte.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cierre Drevaia</h2>
+
+        <p className="mb-4">No tienes que convertirte en otra persona.</p>
+
+        <p className="mb-4">Solo volver a la que dejaste de escuchar.</p>
+
+        <p className="mb-4">Volver a ti puede cambiar toda tu vida.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Siguiente paso</h2>
+
+        <p className="mb-4">Si quieres empezar con calma, descarga el ebook gratuito de Drevaia: <a href="/es/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Recibir el libro gratuito</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">También puede resonar contigo</p>
+
+        <ul className="space-y-1">
+          <li><a href="/es/blog/por-que-me-siento-vacio" className="hover:text-[#c8964e]">¿Por qué me siento vacío?</a></li>
+          <li><a href="/es/blog/por-que-me-siento-perdido" className="hover:text-[#c8964e]">¿Por qué me siento perdido?</a></li>
+          <li><a href="/es/blog/vivir-en-automatico" className="hover:text-[#c8964e]">Vivir en automático</a></li>
+          <li><a href="/es/blog/como-reconstruir-autoestima" className="hover:text-[#c8964e]">Cómo reconstruir la autoestima</a></li>
+        </ul>
+
+        </div>
       </>
     ),
 
@@ -855,92 +1064,131 @@ export const posts: Post[] = [
   },
 
   description: {
-    es: "Guía profunda para reconstruir la autoestima, sanar la autocrítica y volver a valorarte.",
+    es: "La autoestima dañada se puede reconstruir. Señales, 7 pasos y un ejercicio de dos semanas para empezar, con apoyo cuando haga falta.",
     en: "Learn how to rebuild self-esteem and self-worth.",
     fr: "Reconstruire l’estime de soi et retrouver sa valeur.",
     pt: "Reconstruir a autoestima e recuperar seu valor.",
   },
 
+  seoTitle: {
+    es: "Cómo reconstruir la autoestima paso a paso | Drevaia",
+  },
+
   content: {
     es: (
       <>
-        <p className="mb-4">
-          La autoestima no siempre se rompe en un solo día.
-        </p>
+        <p className="mb-4">La autoestima no siempre se rompe en un solo día.</p>
 
-        <p className="mb-4">
-          A veces se desgasta lentamente entre críticas, rechazo, abandono,
-          comparaciones y años olvidándote de ti.
-        </p>
+        <p className="mb-4">A veces se desgasta lentamente entre críticas, rechazo, abandono, comparaciones y años olvidándote de ti. Un comentario aquí, una ausencia allá, y un día descubres que te hablas con una dureza que a nadie más permitirías.</p>
 
-        <p className="mb-4">
-          Pero lo que fue herido también puede reconstruirse.
-        </p>
+        <p className="mb-4">Pero lo que fue herido también puede reconstruirse. No de golpe ni con frases de espejo, sino con hábitos pequeños y sostenidos.</p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Señales de autoestima dañada
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">¿Qué es la autoestima y por qué se daña?</h2>
+
+        <p className="mb-4">La autoestima es la valoración que haces de ti: cómo te ves, cuánto te respetas y si sientes que mereces cuidado y amor. No es presumir ni creerte mejor que nadie; es poder reconocer tu valor sin tener que demostrarlo constantemente.</p>
+
+        <p className="mb-4">Se forma sobre todo en las primeras etapas de la vida, a partir de cómo fuimos mirados y tratados, y se sigue moldeando después: en la escuela, en las relaciones, en el trabajo. Cuando esas experiencias fueron de crítica, comparación, indiferencia o rechazo, la conclusión que muchas personas sacan es: “el problema soy yo”.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Señales de autoestima dañada</h2>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
           <li>Sientes que nunca eres suficiente.</li>
-          <li>Te comparas constantemente.</li>
+          <li>Te comparas constantemente y casi siempre sales perdiendo.</li>
           <li>Te cuesta poner límites.</li>
-          <li>Buscas validación externa.</li>
-          <li>Te hablas con dureza.</li>
-          <li>Saboteas oportunidades buenas.</li>
+          <li>Buscas validación externa para sentirte bien.</li>
+          <li>Te hablas con dureza: “qué estúpido”, “no sirves para esto”.</li>
+          <li>Saboteas oportunidades buenas o las rechazas antes de que otros lo hagan.</li>
+          <li>Te cuesta aceptar elogios.</li>
+          <li>Pides perdón por existir o por ocupar espacio.</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cómo empezar a reconstruirla
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Algo importante: no nació contigo</h2>
+
+        <p className="mb-4">La baja autoestima muchas veces no nació contigo. Fue aprendida en ambientes donde no supieron reflejar tu valor. Y lo aprendido también puede desaprenderse.</p>
+
+        <p className="mb-4">Eso no significa que la responsabilidad de repararlo sea tuya “por culpa propia”. Significa que tienes capacidad de cambiar la historia que te contaron sobre ti.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo empezar a reconstruirla</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Cuestiona la voz interna que te humilla.</strong> Cuando aparezca una frase cruel, pregunta: ¿a quién pertenece esta voz? ¿Se la diría a alguien que quiero?</li>
+          <li><strong>Habla contigo como hablarías con alguien amado.</strong> No necesitas frases rosas; basta con ser justo y amable.</li>
+          <li><strong>Celebra avances pequeños.</strong> Cumpliste algo, pediste ayuda, dijiste que no. Reconocerlo entrena al cerebro a notar lo que haces bien.</li>
+          <li><strong>Aléjate de vínculos que te destruyen.</strong> No siempre es posible de inmediato; empieza por reducir la exposición y buscar apoyo.</li>
+          <li><strong>Haz promesas pequeñas y cúmple.</strong> Cada promesa cumplida contigo es una prueba de confianza hacia ti.</li>
+          <li><strong>Recuerda que tu valor no depende del rendimiento.</strong> No eres lo que logras ni lo que produces.</li>
+          <li><strong>Rodéate de personas que te traten con respeto.</strong> La autoestima se reconstruye también en relaciones seguras.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Un ejercicio de dos semanas: el registro de lo que sí hice</h2>
+
+        <p className="mb-4">Cada noche escribe tres líneas:</p>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
-          <li>Cuestiona la voz interna que te humilla.</li>
-          <li>Habla contigo como hablarías con alguien amado.</li>
-          <li>Celebra avances pequeños.</li>
-          <li>Aléjate de vínculos que te destruyen.</li>
-          <li>Haz promesas pequeñas y cúmplelas.</li>
-          <li>Recuerda que tu valor no depende del rendimiento.</li>
+          <li>Algo que hice hoy y estuvo bien, por pequeño que sea.</li>
+          <li>Algo en lo que me traté con amabilidad.</li>
+          <li>Un límite que respeté o una necesidad que escuché.</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Algo importante
-        </h2>
+        <p className="mb-4">Al cabo de dos semanas, léelo de nuevo. Ver los hechos por escrito pesa más que cualquier frase de ánimo.</p>
 
-        <p className="mb-4">
-          La baja autoestima muchas veces no nació contigo.
-        </p>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Lo que suele frenar el proceso</h2>
 
-        <p className="mb-4">
-          Fue aprendida en ambientes donde no supieron reflejar tu valor.
-        </p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Esperar sentirte digno para empezar a actuar.</strong> Normalmente es al revés: actúas con respeto hacia ti y la sensación llega después.</li>
+          <li><strong>Perfeccionismo.</strong> Un día malo no borra el avance. Vuelve a empezar sin castigarte.</li>
+          <li><strong>Compararte con la autoestima ajena.</strong> Lo que otros muestran no es lo que sienten.</li>
+          <li><strong>Hacerlo solo cuando el dolor es muy fuerte.</strong> Funciona mejor la constancia tranquila.</li>
+        </ul>
 
-        <p className="mb-4">
-          Y lo aprendido también puede desaprenderse.
-        </p>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cierre Drevaia
-        </h2>
+        <p className="mb-4">La autoestima dañada puede estar relacionada con experiencias difíciles, ansiedad o depresión, y la terapia es una ayuda muy valiosa. Considera consultar si:</p>
 
-        <p className="mb-4">
-          No necesitas convertirte en otra persona para merecer amor.
-        </p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Tus pensamientos sobre ti son constantemente crueles o desesperanzados.</li>
+          <li>Viviste maltrato, humillación o violencia.</li>
+          <li>Te autolesionas o has pensado en hacerlo.</li>
+          <li>La autocrítica afecta tu trabajo, tus relaciones o tu descanso.</li>
+        </ul>
 
-        <p className="mb-4">
-          Quizá solo necesitas dejar de mirarte con ojos que no eran tuyos.
-        </p>
+        <p className="mb-4">Si has pensado en hacerte daño, busca ayuda ahora: llama a la línea de emergencias de tu país o a una línea de salud mental.</p>
 
-        <p className="mb-4">
-          Y empezar a verte con verdad.
-        </p>
+        <p className="mb-4">Este artículo es informativo y no sustituye la atención de un profesional de la salud.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Preguntas frecuentes</h2>
+
+        <p className="mb-4"><strong>¿Se puede reconstruir la autoestima en la adultez?</strong> Sí. Es más lento cuando la herida es antigua, pero el cerebro sigue aprendiendo de nuevas experiencias a cualquier edad.</p>
+
+        <p className="mb-4"><strong>¿Cuánto tarda?</strong> No hay una cifra. Los cambios pequeños suelen notarse en semanas; los más profundos, en meses o años.</p>
+
+        <p className="mb-4"><strong>¿Las afirmaciones positivas funcionan?</strong> Pueden ayudar a algunas personas si son creíbles para ti. Cuando suenan falsas, suele funcionar mejor apoyarse en hechos concretos: lo que sí hiciste.</p>
+
+        <p className="mb-4"><strong>¿Es lo mismo que ego o vanidad?</strong> No. La autoestima sana no necesita superioridad; se basa en respeto hacia uno mismo y hacia los demás.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cierre Drevaia</h2>
+
+        <p className="mb-4">No necesitas convertirte en otra persona para merecer amor.</p>
+
+        <p className="mb-4">Quizá solo necesitas dejar de mirarte con ojos que no eran tuyos.</p>
+
+        <p className="mb-4">Y empezar a verte con verdad.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Siguiente paso</h2>
+
+        <p className="mb-4">Si quieres empezar con calma, descarga el ebook gratuito de Drevaia: <a href="/es/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Recibir el libro gratuito</a>.</p>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
-          <ul className="space-y-1">
-            <li><a href="/es/blog/como-sanar-heridas-emocionales">Sanar heridas emocionales</a></li>
-            <li><a href="/es/blog/apego-ansioso-senales">Apego ansioso</a></li>
-            <li><a href="/es/blog/como-reconectar-contigo-mismo">Reconectar contigo</a></li>
-          </ul>
+
+          <p className="mb-2 text-sm uppercase tracking-wide">También puede resonar contigo</p>
+
+        <ul className="space-y-1">
+          <li><a href="/es/blog/como-sanar-heridas-emocionales" className="hover:text-[#c8964e]">Cómo sanar heridas emocionales</a></li>
+          <li><a href="/es/blog/apego-ansioso-senales" className="hover:text-[#c8964e]">Apego ansioso: señales y cómo empezar a sanarlo</a></li>
+          <li><a href="/es/blog/sanar-abandono-emocional" className="hover:text-[#c8964e]">Sanar el abandono emocional</a></li>
+          <li><a href="/es/blog/como-reconectar-contigo-mismo" className="hover:text-[#c8964e]">Cómo reconectar contigo mismo</a></li>
+        </ul>
+
         </div>
       </>
     ),
@@ -983,87 +1231,126 @@ export const posts: Post[] = [
   },
 
   description: {
-    es: "Descubre cómo sanar el abandono emocional, recuperar seguridad interna y dejar de mendigar amor.",
+    es: "El abandono emocional deja huella, pero se puede sanar. Señales, 7 pasos y cuándo pedir ayuda profesional para sentirte suficiente.",
     en: "Learn how to heal emotional abandonment.",
     fr: "Découvrez comment guérir l’abandon émotionnel.",
     pt: "Aprenda a curar o abandono emocional.",
   },
 
+  seoTitle: {
+    es: "Cómo sanar el abandono emocional: guía | Drevaia",
+  },
+
   content: {
     es: (
       <>
-        <p className="mb-4">
-          El abandono emocional no siempre ocurre cuando alguien se va.
-        </p>
+        <p className="mb-4">El abandono emocional no siempre ocurre cuando alguien se va.</p>
 
-        <p className="mb-4">
-          A veces ocurre cuando alguien se queda… pero nunca está realmente contigo.
-        </p>
+        <p className="mb-4">A veces ocurre cuando alguien se queda… pero nunca está realmente contigo. Y también ocurre cuando aprendiste a abandonarte para que otros no te dejaran.</p>
 
-        <p className="mb-4">
-          También ocurre cuando aprendiste a abandonarte para que otros no te dejaran.
-        </p>
+        <p className="mb-4">Si te reconoces en esto, este artículo no pretende darte una fórmula mágica. Pretende ayudarte a ponerle nombre a lo que viviste y a empezar a dar pasos más seguros.</p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Señales comunes
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">¿Qué es el abandono emocional?</h2>
+
+        <p className="mb-4">Es la experiencia de no recibir presencia afectiva cuando la necesitabas: que nadie te escuchara, te validara o respondiera a lo que sentías. Puede darse en la infancia, con cuidadores que estaban pero no acompañaban, o en relaciones adultas con vínculos fríos, inconsistentes o ausentes.</p>
+
+        <p className="mb-4">No necesita un hecho dramático. Muchas veces es una suma de pequeñas ausencias: la conversación que nunca ocurrió, el “no es para tanto”, el silencio cuando más necesitabas palabras.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Señales comunes</h2>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
           <li>Miedo intenso a que te dejen.</li>
           <li>Necesidad de aprobación constante.</li>
-          <li>Tolerar migajas afectivas.</li>
+          <li>Tolerar migajas afectivas y agradecerlas.</li>
           <li>Ansiedad cuando alguien se distancia.</li>
-          <li>Sentirte insuficiente.</li>
-          <li>Abandonarte para agradar.</li>
+          <li>Sentirte insuficiente o “demasiado” a la vez.</li>
+          <li>Abandonarte para agradar: callar lo que sientes, ceder siempre.</li>
+          <li>Dificultad para pedir ayuda o aceptar cuidado.</li>
+          <li>Elegir vínculos donde tienes que esforzarte para ser visto.</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cómo empezar a sanar
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo se vive por dentro</h2>
+
+        <p className="mb-4">Quien creció con abandono emocional suele aprender dos cosas: que sus necesidades molestan y que el amor hay que ganarlo. De adulto, eso puede mostrarse de dos maneras opuestas: aferrarse a las personas por miedo a perderlas, o evitar la cercanía para no depender de nadie.</p>
+
+        <p className="mb-4">Ambas son formas de protegerse. Ninguna es un defecto de carácter.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo empezar a sanar</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Reconoce que dolió.</strong> Sin minimizarlo ni compararlo con otros dolores. Lo que viviste cuenta.</li>
+          <li><strong>Deja de normalizar vínculos fríos.</strong> Pregunta si lo que recibes es presencia o solo promesa.</li>
+          <li><strong>Aprende a darte lo que pides afuera.</strong> Atención, escucha, tiempo. No sustituye a los demás, pero te evita depender de ellos para sentirte visto.</li>
+          <li><strong>Pon límites al amor inconsistente.</strong> Puedes querer a alguien y, aun así, no aceptar que aparezca y desaparezca.</li>
+          <li><strong>Fortalece tu valor interno.</strong> Cumple lo que te prometes, respeta tus necesidades, celebra lo que haces.</li>
+          <li><strong>Busca relaciones recíprocas.</strong> La reciprocidad se nota en hechos sostenidos, no en discursos.</li>
+          <li><strong>Permite que te cuiden.</strong> Al principio puede resultar extraño. Ve poco a poco.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Algo clave</h2>
+
+        <p className="mb-4">Sanar abandono emocional no es dejar de amar. Es dejar de perseguir amor donde nunca hubo presencia real.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Un ejercicio: la carta a la parte de ti que esperó</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Recuerda una situación en que necesitaste a alguien y no estuvo.</li>
+          <li>Escribe una carta a ti mismo en ese momento: qué sentías, qué necesitabas.</li>
+          <li>Responde como lo haría una persona que te cuida: “Te veo. No estabas exagerando. Merecías presencia”.</li>
+          <li>Guárdala y léela de nuevo cuando vuelva esa sensación.</li>
+        </ol>
+
+        <p className="mb-4">Si es demasiado intenso, deténte y pide acompañamiento.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
+
+        <p className="mb-4">El abandono emocional deja huellas profundas, y la terapia puede ser decisiva. Busca apoyo si:</p>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
-          <li>Reconoce que dolió.</li>
-          <li>Deja de normalizar vínculos fríos.</li>
-          <li>Aprende a darte lo que pides afuera.</li>
-          <li>Pon límites al amor inconsistente.</li>
-          <li>Fortalece tu valor interno.</li>
-          <li>Busca relaciones recíprocas.</li>
+          <li>Los recuerdos o las emociones te desbordan.</li>
+          <li>Repites relaciones que te hacen daño.</li>
+          <li>Sientes miedo intenso o pánico ante la distancia de otros.</li>
+          <li>Hay tristeza persistente, desesperanza o aislamiento.</li>
+          <li>Viviste maltrato, negligencia grave o violencia.</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Algo clave
-        </h2>
+        <p className="mb-4">Si has pensado en hacerte daño, busca ayuda ahora: llama a la línea de emergencias de tu país o a una línea de salud mental.</p>
 
-        <p className="mb-4">
-          Sanar abandono emocional no es dejar de amar.
-        </p>
+        <p className="mb-4">Este artículo es informativo y no sustituye la atención de un profesional de la salud.</p>
 
-        <p className="mb-4">
-          Es dejar de perseguir amor donde nunca hubo presencia real.
-        </p>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Preguntas frecuentes</h2>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cierre Drevaia
-        </h2>
+        <p className="mb-4"><strong>¿El abandono emocional es lo mismo que el apego ansioso?</strong> No. El abandono emocional es una experiencia vivida; el apego ansioso es un patrón de relación que puede surgir de ella, aunque no siempre.</p>
 
-        <p className="mb-4">
-          No eras difícil de amar.
-        </p>
+        <p className="mb-4"><strong>¿Puedo sanarlo si ocurrió en la infancia?</strong> Sí. No cambia lo que pasó, pero puedes cambiar cómo te afecta hoy, sobre todo con apoyo.</p>
 
-        <p className="mb-4">
-          Solo buscaste calor en lugares fríos.
-        </p>
+        <p className="mb-4"><strong>¿Cómo sé si mi pareja me abandona emocionalmente?</strong> Si te sientes solo estando acompañado, tus necesidades se descartan con frecuencia y las conversaciones importantes se evitan, vale la pena hablarlo. Si no hay cambio o hay desprecio o control, busca apoyo.</p>
 
-        <p className="mb-4">
-          Y mereces aprender la diferencia.
-        </p>
+        <p className="mb-4"><strong>¿Sanar implica perdonar?</strong> No necesariamente. Puedes sanar sin reconciliarte ni justificar lo que pasó.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cierre Drevaia</h2>
+
+        <p className="mb-4">No eras difícil de amar.</p>
+
+        <p className="mb-4">Solo buscaste calor en lugares fríos.</p>
+
+        <p className="mb-4">Y mereces aprender la diferencia.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Siguiente paso</h2>
+
+        <p className="mb-4">Si quieres empezar con calma, descarga el ebook gratuito de Drevaia: <a href="/es/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Recibir el libro gratuito</a>.</p>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
-          <ul className="space-y-1">
-            <li><a href="/es/blog/apego-ansioso-senales">Apego ansioso</a></li>
-            <li><a href="/es/blog/como-reconstruir-autoestima">Autoestima</a></li>
-            <li><a href="/es/blog/como-sanar-heridas-emocionales">Heridas emocionales</a></li>
-          </ul>
+
+          <p className="mb-2 text-sm uppercase tracking-wide">También puede resonar contigo</p>
+
+        <ul className="space-y-1">
+          <li><a href="/es/blog/apego-ansioso-senales" className="hover:text-[#c8964e]">Apego ansioso: señales y cómo empezar a sanarlo</a></li>
+          <li><a href="/es/blog/como-reconstruir-autoestima" className="hover:text-[#c8964e]">Cómo reconstruir la autoestima</a></li>
+          <li><a href="/es/blog/como-sanar-heridas-emocionales" className="hover:text-[#c8964e]">Cómo sanar heridas emocionales</a></li>
+          <li><a href="/es/blog/por-que-atraigo-personas-frias" className="hover:text-[#c8964e]">¿Por qué atraigo personas frías?</a></li>
+        </ul>
+
         </div>
       </>
     ),
@@ -1106,87 +1393,127 @@ export const posts: Post[] = [
   },
 
   description: {
-    es: "Descubre por qué repites vínculos fríos y cómo empezar a elegir relaciones sanas.",
+    es: "Repetir vínculos fríos tiene explicación y salida. Por qué ocurre, cómo reconocerlo y 7 pasos para elegir relaciones sanas.",
     en: "Understand why you attract emotionally cold people.",
     fr: "Comprendre pourquoi vous attirez des personnes froides.",
     pt: "Entenda por que atrai pessoas frias.",
   },
 
+  seoTitle: {
+    es: "¿Por qué atraigo personas frías? Rompe el patrón | Drevaia",
+  },
+
   content: {
     es: (
       <>
-        <p className="mb-4">
-          No siempre atraes personas frías.
-        </p>
+        <p className="mb-4">No siempre atraes personas frías.</p>
 
-        <p className="mb-4">
-          A veces reconoces como familiar lo que un día te dolió.
-        </p>
+        <p className="mb-4">A veces reconoces como familiar lo que un día te dolió. Y el sistema nervioso suele confundir intensidad, distancia o incertidumbre con amor.</p>
 
-        <p className="mb-4">
-          Y el sistema nervioso suele confundir intensidad, distancia o incertidumbre con amor.
-        </p>
+        <p className="mb-4">Si te preguntas por qué acabas una y otra vez con personas que dan poco, tardan en responder o desaparecen cuando más las necesitas, esta lectura es para ti. No para culparte: para ayudarte a ver el patrón y a elegir distinto.</p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Razones comunes por las que repites este patrón
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">¿Atraes personas frías o las eliges sin darte cuenta?</h2>
 
-        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
-          <li>Normalizaste el afecto inconsistente.</li>
-          <li>Confundes perseguir con amar.</li>
-          <li>Sientes que debes ganarte el cariño.</li>
-          <li>La disponibilidad emocional te parece aburrida.</li>
-          <li>Tu autoestima tolera menos de lo que mereces.</li>
-          <li>Buscas reparar heridas antiguas en relaciones nuevas.</li>
-        </ul>
+        <p className="mb-4">No es magia ni mala suerte. Tampoco es culpa tuya lo que otros hagan. Pero sí existe algo que se puede observar: solemos sentirnos atraídos por lo que nos resulta conocido, aunque nos haga daño.</p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Señales de una persona emocionalmente fría
-        </h2>
+        <p className="mb-4">Si creciste ganando afecto con esfuerzo, o recibiéndolo a ratos, una relación donde tienes que perseguir al otro puede parecerte “química”. Y una persona disponible y constante puede parecerte aburrida. No porque lo sea, sino porque tu cuerpo no la reconoce todavía como amor.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Razones comunes por las que repites este patrón</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Normalizaste el afecto inconsistente.</strong> Si el cariño llegaba a veces sí y a veces no, aprendiste a esperar y a conformarte.</li>
+          <li><strong>Confundes perseguir con amar.</strong> La ansiedad de esperar una respuesta se siente intensa, y la intensidad se confunde con pasión.</li>
+          <li><strong>Sientes que debes ganarte el cariño.</strong> Entonces te esfuerzas más con quien da menos.</li>
+          <li><strong>La disponibilidad emocional te parece aburrida.</strong> La calma se siente rara cuando estabas acostumbrado a la alerta.</li>
+          <li><strong>Tu autoestima tolera menos de lo que mereces.</strong> Aceptas migajas porque crees que es lo que hay.</li>
+          <li><strong>Buscas reparar heridas antiguas en relaciones nuevas.</strong> Esperas que alguien que no pudo darte lo que necesitas lo haga ahora.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Señales de que una relación es emocionalmente fría</h2>
+
+        <p className="mb-4">No se trata de etiquetar ni diagnosticar a nadie; se trata de mirar conductas:</p>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
-          <li>Inconsistencia constante.</li>
-          <li>Evita conversaciones profundas.</li>
-          <li>Da migajas afectivas.</li>
+          <li>Inconsistencia constante: un día cerca, al siguiente ausente.</li>
+          <li>Evita conversaciones profundas o las cambia de tema.</li>
+          <li>Da migajas afectivas y espera que las agradezcas.</li>
           <li>Solo aparece cuando le conviene.</li>
-          <li>Te hace dudar de lo evidente.</li>
+          <li>Te hace dudar de lo evidente (“estás exagerando”).</li>
+          <li>Tus necesidades siempre son “demasiado”.</li>
+          <li>Después de hablar con ella, te quedas con más dudas que antes.</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cómo romper el patrón
-        </h2>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frío no es lo mismo que dañino</h2>
+
+        <p className="mb-4">Hay personas distantes porque aprendieron a protegerse, y relaciones que se pueden hablar y mejorar. Pero si hay desprecio, humillación, control, mentiras repetidas o castigo con silencio, ya no es solo frialdad: es una dinámica que puede dañarte, y conviene buscar apoyo profesional o de personas de confianza.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cómo romper el patrón</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Trabaja tu valor personal.</strong> Cuanto más claro tengas lo que mereces, menos espacio hay para lo que te reduce.</li>
+          <li><strong>Aprende a tolerar la calma, no solo la intensidad.</strong> Si alguien es constante y te inquieta, prueba a quedarte con la inquietud en vez de huir de ella.</li>
+          <li><strong>Observa hechos, no promesas.</strong> Durante tres meses, fíjate en lo que hace, no en lo que dice que va a hacer.</li>
+          <li><strong>Retírate de lo ambiguo.</strong> Si cada semana te preguntas “¿qué somos?”, ya tienes parte de la respuesta.</li>
+          <li><strong>Elige reciprocidad.</strong> Busca a quien dé tanto como recibe, sin que tengas que pedirlo todo.</li>
+          <li><strong>Sana heridas de abandono previas.</strong> Mientras no lo hagas, tenderás a repetir historias parecidas.</li>
+          <li><strong>Date tiempo entre una relación y otra.</strong> Aprender a estar contigo evita buscar a alguien solo para llenar un hueco.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Un ejercicio antes de iniciar o continuar un vínculo</h2>
+
+        <p className="mb-4">Responde por escrito:</p>
 
         <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
-          <li>Trabaja tu valor personal.</li>
-          <li>Aprende a tolerar la calma, no solo la intensidad.</li>
-          <li>Observa hechos, no promesas.</li>
-          <li>Retírate de lo ambiguo.</li>
-          <li>Elige reciprocidad.</li>
-          <li>Sana heridas de abandono previas.</li>
+          <li>¿Cómo me siento después de estar con esta persona: más tranquilo o más inquieto?</li>
+          <li>¿Sus hechos coinciden con sus palabras?</li>
+          <li>¿Estoy esforzándome yo más de lo que se esfuerza el otro?</li>
+          <li>¿Puedo expresar una necesidad sin miedo?</li>
+          <li>Si un amigo me contara esta relación, ¿qué le diría?</li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-4">
-          Cierre Drevaia
-        </h2>
+        <p className="mb-4">No hay una respuesta correcta; sirve para mirar con honestidad.</p>
 
-        <p className="mb-4">
-          No atraes personas frías porque vales poco.
-        </p>
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cuándo conviene pedir ayuda profesional</h2>
 
-        <p className="mb-4">
-          Quizá solo aprendiste a llamar amor a lo que dolía.
-        </p>
+        <p className="mb-4">Si notas que repites relaciones que te hacen daño, o que la ansiedad en tus vínculos te desborda, la terapia puede ayudarte a entender el patrón y a construir relaciones más seguras. También si vives o viviste humillación, control, violencia o miedo en una relación.</p>
 
-        <p className="mb-4">
-          Y hoy puedes aprender algo nuevo.
-        </p>
+        <p className="mb-4">Si estás en peligro, llama ahora a la línea de emergencias de tu país. Si has pensado en hacerte daño, busca ayuda inmediata en una línea de salud mental.</p>
+
+        <p className="mb-4">Este artículo es informativo y no sustituye la atención de un profesional de la salud.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Preguntas frecuentes</h2>
+
+        <p className="mb-4"><strong>¿Por qué me atraen personas que no se comprometen?</strong> A menudo porque lo incierto reproduce una dinámica conocida y la ansiedad se confunde con atracción.</p>
+
+        <p className="mb-4"><strong>¿Es culpa mía atraer a este tipo de personas?</strong> No. Lo que otros hacen no es tu responsabilidad. Sí puedes revisar qué tipo de vínculos eliges y qué toleras.</p>
+
+        <p className="mb-4"><strong>¿Se puede dejar de repetir el patrón?</strong> Sí, con conciencia, límites y, muchas veces, acompañamiento terapéutico. Suele ser un proceso gradual.</p>
+
+        <p className="mb-4"><strong>¿Cómo reconozco a alguien emocionalmente disponible?</strong> Es consistente, comunica con claridad, respeta tus límites y sus acciones coinciden con sus palabras, incluso cuando es incómodo.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cierre Drevaia</h2>
+
+        <p className="mb-4">No atraes personas frías porque vales poco.</p>
+
+        <p className="mb-4">Quizá solo aprendiste a llamar amor a lo que dolía.</p>
+
+        <p className="mb-4">Y hoy puedes aprender algo nuevo.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Siguiente paso</h2>
+
+        <p className="mb-4">Si quieres empezar con calma, descarga el ebook gratuito de Drevaia: <a href="/es/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Recibir el libro gratuito</a>.</p>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
-          <ul className="space-y-1">
-            <li><a href="/es/blog/apego-ansioso-senales">Apego ansioso</a></li>
-            <li><a href="/es/blog/sanar-abandono-emocional">Abandono emocional</a></li>
-            <li><a href="/es/blog/como-reconstruir-autoestima">Autoestima</a></li>
-          </ul>
+
+          <p className="mb-2 text-sm uppercase tracking-wide">También puede resonar contigo</p>
+
+        <ul className="space-y-1">
+          <li><a href="/es/blog/apego-ansioso-senales" className="hover:text-[#c8964e]">Apego ansioso: señales y cómo empezar a sanarlo</a></li>
+          <li><a href="/es/blog/sanar-abandono-emocional" className="hover:text-[#c8964e]">Sanar el abandono emocional</a></li>
+          <li><a href="/es/blog/como-reconstruir-autoestima" className="hover:text-[#c8964e]">Cómo reconstruir la autoestima</a></li>
+          <li><a href="/es/blog/como-sanar-heridas-emocionales" className="hover:text-[#c8964e]">Cómo sanar heridas emocionales</a></li>
+        </ul>
+
         </div>
       </>
     ),
