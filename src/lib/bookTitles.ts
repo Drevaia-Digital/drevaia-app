@@ -168,3 +168,19 @@ export function withLocalizedTitles<T extends { id?: string | number; title?: st
     return out as T;
   });
 }
+
+// Precios distintos por idioma, según el producto de Payhip de cada idioma.
+// "Never Stop Dreaming" (EN, j28Or) es gratuito; ES/FR/PT cuestan 10,99.
+const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
+  "6d96fbf2-dc0c-4479-9f17-6f397f391e79": { en: 0 },
+};
+
+// Devuelve el precio del libro en el idioma pedido (con respaldo en el de la BD).
+export function getBookPrice(
+  book: { id?: string | number; price?: number | string | null } | null | undefined,
+  language?: string
+): number | string | undefined {
+  if (!book) return undefined;
+  const override = PRICE_OVERRIDES[String(book.id ?? "")]?.[normalizeLang(language)];
+  return override !== undefined ? override : (book.price ?? undefined);
+}

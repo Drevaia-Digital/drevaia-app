@@ -1,6 +1,6 @@
 ﻿import { trackSilentEvent } from "@/lib/mpfTelemetry";
 import { EbookCard } from '@/components/EbookCard';
-import { withLocalizedTitles } from '@/lib/bookTitles';
+import { withLocalizedTitles, getBookPrice } from '@/lib/bookTitles';
 import { Helmet } from 'react-helmet-async';
 import { supabase } from '@/lib/supabase';
 import { useState, useEffect, useMemo } from 'react';
@@ -449,7 +449,7 @@ export default function LibraryPage() {
                   id={book.id}
                   title={getTitle(book)}
                   cover={getLocalizedCoverCandidates(book.coverImage || "", language)[0] || ""}
-                  price={book.price}
+                  price={getBookPrice(book, language)}
                   onClick={() => openPreview(book)}
                 />
               ))}
@@ -470,7 +470,7 @@ export default function LibraryPage() {
                 id={book.id}
                 title={getTitle(book)}
                 cover={getLocalizedCoverCandidates(book.coverImage || "", language)[0] || ""}
-                price={book.price}
+                price={getBookPrice(book, language)}
                 onClick={() => openPreview(book)}
               />
             ))}

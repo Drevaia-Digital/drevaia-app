@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { getBookPrice } from "@/lib/bookTitles";
 import { useNavigate } from "react-router-dom";
 import { X, BookOpen, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -181,7 +182,7 @@ export function BookPreviewModal({
                             id={b.id}
                             title={b[`title_${language}`] || b.title}
                             cover={b.coverImage || ""}
-                            price={b.price}
+                            price={getBookPrice(b, language)}
                             onClick={() => onSelectBook(b)}
                           />
                         ))}
