@@ -15,14 +15,37 @@ serve(async (req) => {
       });
     }
 
+    // Si existe NEWSLETTER_WEBHOOK_SECRET, solo se acepta quien envie esa clave en
+    // la cabecera "x-webhook-secret" (configurala tambien en el webhook de la base
+    // de datos). Sin la variable, el comportamiento anterior se mantiene.
+    const webhookSecret = Deno.env.get("NEWSLETTER_WEBHOOK_SECRET");
+    if (webhookSecret && req.headers.get("x-webhook-secret") !== webhookSecret) {
+      return new Response(
+        JSON.stringify({ success: false, error: "No autorizado" }),
+        {
+          status: 401,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
     // Datos enviados por el webhook
     const { record } = await req.json();
 
-    const email = record?.email;
+    const rawEmail = typeof record?.email === "string" ? record.email.trim().toLowerCase() : "";
+    const emailOk = rawEmail.length > 0 && rawEmail.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail);
 
-    if (!email) {
-      throw new Error("Email no encontrado");
+    if (!emailOk) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Email no valido" }),
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
     }
+
+    const email = rawEmail;
 
     // Secret configurado en Supabase
     const brevoApiKey = Deno.env.get("BREVO_API_KEY");
@@ -49,8 +72,9 @@ serve(async (req) => {
     );
 
     if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(errorText);
+      // El detalle de Brevo solo va al log del servidor, no a quien llama.
+      console.error("Brevo error:", response.status, await response.text());
+      throw new Error("No se pudo anadir el contacto");
     }
 
     return new Response(
@@ -73,10 +97,7 @@ serve(async (req) => {
     return new Response(
       JSON.stringify({
         success: false,
-        error:
-          error instanceof Error
-            ? error.message
-            : "Error desconocido",
+        error: "No se pudo procesar la solicitud",
       }),
       {
         status: 500,

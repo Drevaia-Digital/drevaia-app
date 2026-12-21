@@ -13,9 +13,10 @@ serve(async (req) => {
 
   try {
     const url = new URL(req.url)
-    const page = parseInt(url.searchParams.get('page') || '1')
-    const pageSize = parseInt(url.searchParams.get('pageSize') || '10')
-    const platform = url.searchParams.get('platform')
+    // Paginacion acotada: evita pedir tablas enteras con pageSize enorme o valores no numericos
+    const page = Math.min(Math.max(parseInt(url.searchParams.get('page') || '1') || 1, 1), 10000)
+    const pageSize = Math.min(Math.max(parseInt(url.searchParams.get('pageSize') || '10') || 10, 1), 50)
+    const platform = (url.searchParams.get('platform') || '').slice(0, 40) || null
 
     // Usar SERVICE ROLE KEY (no requiere auth del cliente)
     const supabaseClient = createClient(
@@ -57,8 +58,9 @@ serve(async (req) => {
     return new Response(JSON.stringify(response), { headers })
 
   } catch (error) {
+    console.error('get-posts error:', error)
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: 'No se pudieron obtener los posts' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     )
   }
