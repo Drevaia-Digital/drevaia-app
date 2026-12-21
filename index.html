@@ -7,7 +7,10 @@
 
   <title>Drevaia Digital | Sanación emocional y crecimiento personal</title>
 
+  <!-- data-rh="true": react-helmet-async reemplaza estas etiquetas cuando una pagina define las suyas
+       (asi no quedan dos descripciones / dos robots en el <head>). -->
   <meta
+    data-rh="true"
     name="description"
     content="Ebooks y herramientas para sanar heridas emocionales, crecer y transformar tu vida desde dentro."
   />
@@ -16,7 +19,7 @@
 
 
   <!-- Robots -->
-  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta data-rh="true" name="robots" content="index,follow,max-image-preview:large" />
 
   <!-- Favicons -->
   <link rel="icon" href="/favicon.ico" sizes="any">

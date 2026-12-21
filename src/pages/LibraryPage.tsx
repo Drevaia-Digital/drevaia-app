@@ -64,6 +64,13 @@ function LocalizedBookImg({
   );
 }
 
+const LIBRARY_DESCRIPTIONS = {
+  es: "Biblioteca de ebooks de Drevaia: guías prácticas de sanación emocional, autoestima, relaciones y crecimiento personal.",
+  en: "Drevaia ebook library: practical guides on emotional healing, self-esteem, relationships and personal growth.",
+  fr: "Bibliothèque d'ebooks Drevaia : guides pratiques de guérison émotionnelle, d'estime de soi, de relations et de développement personnel.",
+  pt: "Biblioteca de ebooks da Drevaia: guias práticos de cura emocional, autoestima, relacionamentos e crescimento pessoal.",
+} as const;
+
 export default function LibraryPage() {
   const [showTop, setShowTop] = useState(false);
   const [showOffer, setShowOffer] = useState(false);
@@ -365,6 +372,10 @@ export default function LibraryPage() {
       <Helmet>
         <html lang={language} />
         <title>{pageTitle}</title>
+        <meta
+          name="description"
+          content={LIBRARY_DESCRIPTIONS[language as keyof typeof LIBRARY_DESCRIPTIONS] ?? LIBRARY_DESCRIPTIONS.es}
+        />
       </Helmet>
 
       {/* TOP */}
