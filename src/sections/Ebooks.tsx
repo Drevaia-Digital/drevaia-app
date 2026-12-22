@@ -449,6 +449,8 @@ export function Ebooks({ language }: EbooksProps) {
 
     <img
       src={book.cover}
+                loading="lazy"
+                decoding="async"
       alt={book.title}
 
       className="
@@ -570,7 +572,7 @@ export function Ebooks({ language }: EbooksProps) {
             text-sm
             tracking-[0.08em]
 
-            text-white/35
+            text-white/60
           "
         >
           {t.trust}
