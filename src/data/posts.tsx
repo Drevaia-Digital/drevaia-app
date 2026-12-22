@@ -384,7 +384,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "Vivir en automático: señales, causas y cómo salir | Drevaia",
+    en: "Living on Autopilot: Signs, Causes and How to Get Out | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -521,7 +524,140 @@ export const posts: Post[] = [
       </>
     ),
 
-    en: (<p>Coming soon...</p>),
+    en: (
+      <>
+        <p className="mb-4">Living on autopilot is moving forward without presence.</p>
+
+        <p className="mb-4">You do what is necessary, you deliver, you respond… but something inside switched off. The days look so alike that you could not say what you did last Tuesday.</p>
+
+        <p className="mb-4">You are not always sad. Sometimes you are just disconnected. And that disconnection, though silent, has an explanation and a way out.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What does it mean to live on autopilot?</h2>
+
+        <p className="mb-4">It means functioning on autopilot: the body does what needs doing while your attention is somewhere else, or nowhere. You arrive somewhere without remembering the way. You finish a conversation without having been fully there. You eat, work, answer messages, and at the end of the day you do not feel you lived it.</p>
+
+        <p className="mb-4">A certain level of automatism is normal and useful: nobody consciously decides how to tie their shoes each time. The problem starts when autopilot stops being a tool and becomes the way you live.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Signs that you are living on autopilot</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>The days go by fast and leave no clear memories.</li>
+          <li>Everything feels like routine, even what used to make sense.</li>
+          <li>It is hard to enjoy things, even when there are reasons to.</li>
+          <li>You distract yourself so you do not have to feel: screens, tasks, noise.</li>
+          <li>You answer “fine” without thinking when someone asks how you are.</li>
+          <li>You feel an inner emptiness you cannot name.</li>
+          <li>You wait for the weekend, for vacation or for “when everything calms down” to start living.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Why it happens</h2>
+
+        <p className="mb-4">It is rarely a decision. It is usually a sum of things:</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Overload.</strong> When there is too much to do, the brain saves energy by automating. It works, but it has a price: less presence.</li>
+          <li><strong>Routines with no meaning of your own.</strong> You do what is “expected” and it has been a long time since you chose anything that was truly yours.</li>
+          <li><strong>Avoiding feeling.</strong> Being busy is an effective way of not listening to what hurts, to the tiredness or to what is missing.</li>
+          <li><strong>Constant distraction.</strong> The phone fills every empty space, including the ones that used to be for thinking.</li>
+          <li><strong>Emotional survival.</strong> In difficult times, disconnecting protects you. The problem is staying there once the danger has passed.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Living on autopilot is not the same as resting</h2>
+
+        <p className="mb-4">Rest gives you back energy and desire. Living on autopilot leaves you just as flat, even if you sleep well or take a vacation. If not even rest recharges you, you probably do not lack free time: you lack presence.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to start getting out</h2>
+
+        <p className="mb-4">Feeling again begins with stopping. But stopping does not have to be dramatic: it is enough to interrupt the autopilot in small ways.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Take one-minute pauses.</strong> Three or four times a day, stop what you are doing. Breathe slowly. Ask: how am I, really?</li>
+          <li><strong>Use your senses as an anchor.</strong> Name three things you see, two you hear and one you feel in your body. It brings you back to the present in under a minute.</li>
+          <li><strong>Change one small routine.</strong> A different route, a different breakfast, a different time to walk. Something new forces you to pay attention.</li>
+          <li><strong>Do one thing at a time.</strong> Eat without a screen. Walk without headphones. Talk without looking at your phone.</li>
+          <li><strong>Make one conscious decision a day.</strong> Something small that is yours: what to listen to, what to cook, who to talk to.</li>
+          <li><strong>Write three lines at the end of the day.</strong> What happened, how you felt and what you would like to repeat. It is the simplest way for days to leave a trace.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">An exercise for this week: the three-minute rule</h2>
+
+        <p className="mb-4">Every morning, before opening your phone, give yourself three minutes to be with yourself:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>One minute to breathe and feel your body.</li>
+          <li>One minute to ask yourself how you are, without correcting the answer.</li>
+          <li>One minute to choose one small intention for the day.</li>
+        </ul>
+
+        <p className="mb-4">Do it for seven days. Notice what changes, even if it is little.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">A day that may sound familiar</h2>
+        <p className="mb-4">The alarm goes off and the first thing you do is look at your phone. You eat breakfast standing up, answer messages on your way to work, work until the day runs out and at night you stay in front of another screen until sleep takes over. Nothing was terrible. There is also nothing you remember clearly.</p>
+        <p className="mb-4">That is the central trait of autopilot: there is no big problem to point to, just a life going by without you there to notice it. Recognizing it is already a first change, because what is not seen cannot be modified.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common mistakes when trying to get out</h2>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Trying to change everything at once.</strong> Quitting, moving or reinventing yourself in a week usually exhausts you and sends you back to the starting point. Begin with something small.</li>
+          <li><strong>Filling the emptiness with more activity.</strong> Signing up for more things can be another way of not feeling.</li>
+          <li><strong>Demanding that you enjoy it.</strong> If you pressure yourself with “I have to feel happy”, the disconnection grows. The first goal is to notice, not to cheer yourself up.</li>
+          <li><strong>Quitting after three days.</strong> The first pauses feel strange and even useless. That is normal: presence is trained little by little.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to know you are making progress</h2>
+        <p className="mb-4">Do not expect a spectacular transformation. The signs are usually discreet: you remember what you ate, you notice the sky as you leave the house, you realize you were distracted before the day ends, or you answer “I'm tired” instead of “fine”. If you start noticing things like that, the path is working.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to ask for professional help</h2>
+
+        <p className="mb-4">Living on autopilot can be temporary, but it can also accompany depression, anxiety or prolonged exhaustion. See a professional if:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>It lasts weeks or months and does not improve with small changes.</li>
+          <li>You have lost interest in almost everything.</li>
+          <li>It affects your work, your sleep or your relationships.</li>
+          <li>You feel hopeless.</li>
+        </ul>
+
+        <p className="mb-4">If you have thought about harming yourself, seek help now: call your country's emergency number or a mental health line.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>Is it normal to live on autopilot sometimes?</strong> Yes. We all do it in times of heavy load. What matters is whether it becomes the rule and not the exception.</p>
+
+        <p className="mb-4"><strong>Is living on autopilot depression?</strong> Not necessarily, but they can look alike. If there is persistent sadness, loss of interest or hopelessness, see a professional.</p>
+
+        <p className="mb-4"><strong>How long until the change shows?</strong> Many people notice more presence within a few days if they take daily pauses. Recovering a sense of meaning in life is more gradual.</p>
+
+        <p className="mb-4"><strong>Do I have to change my life to get out of autopilot?</strong> Not at first. First change how you inhabit what you already have. Afterwards you will know more clearly what really needs to change.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">It is not that you lack willpower.</p>
+
+        <p className="mb-4">Maybe you have been surviving for so long that you forgot what it feels like to be present.</p>
+
+        <p className="mb-4">Feeling again begins with stopping.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to begin gently, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/why-do-i-feel-empty" className="hover:text-[#c8964e]">Why do I feel empty?</a></li>
+          <li><a href="/en/blog/why-do-i-feel-lost" className="hover:text-[#c8964e]">Why do I feel lost?</a></li>
+          <li><a href="/en/blog/how-to-reconnect-with-yourself" className="hover:text-[#c8964e]">How to reconnect with yourself</a></li>
+          <li><a href="/en/blog/heal-emotional-wounds" className="hover:text-[#c8964e]">How to heal emotional wounds</a></li>
+        </ul>
+
+        </div>
+      </>
+    ),
+
     fr: (<p>Contenu en construction...</p>),
     pt: (<p>Conteúdo em construção...</p>),
   },
@@ -854,7 +990,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "¿Por qué me siento perdido? Causas y cómo volver | Drevaia",
+    en: "Why Do I Feel Lost? Causes and How to Find Your Way | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -998,9 +1137,140 @@ export const posts: Post[] = [
 
     en: (
       <>
-        <p className="mb-4">Feeling lost often means being disconnected from yourself.</p>
-        <p className="mb-4">You may have followed paths that were never yours.</p>
-        <p className="mb-4">Reconnection starts with honesty.</p>
+        <p className="mb-4">Feeling lost does not always mean not knowing what to do.</p>
+
+        <p className="mb-4">Sometimes it means having moved so far forward on the outside… that you stopped listening to yourself on the inside. You keep functioning, you do what is expected, but you no longer know where you are going or why.</p>
+
+        <p className="mb-4">If this is happening to you, you are not the only one, and it does not mean you have failed. It means something about your direction is asking to be reviewed.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What does it mean to feel lost?</h2>
+
+        <p className="mb-4">It is the feeling of having lost your compass: you are not clear about what you want, what matters to you or what comes next. It can appear in a time of change (a breakup, a new job, finishing your studies, reaching a certain age) or arrive without warning, in the middle of a life that looks in order from the outside.</p>
+
+        <p className="mb-4">It is not an illness or a defect. It is a forced pause to ask yourself whether the path you are following is still yours.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common reasons you feel lost</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>You spent a long time pleasing others.</strong> You chose thinking about what was expected of you, and now you do not know what you would choose.</li>
+          <li><strong>You followed paths that were not yours.</strong> A career, a relationship or a lifestyle that fit on the outside but not on the inside.</li>
+          <li><strong>You ignored what you felt.</strong> When what is uncomfortable is silenced, the guidance that emotions gave also goes quiet.</li>
+          <li><strong>You lost connection with yourself.</strong> Spending years in survival mode leaves little room to get to know yourself.</li>
+          <li><strong>You changed in order to survive.</strong> You adapted to difficult circumstances and perhaps you are no longer the person those circumstances demanded.</li>
+          <li><strong>A stage ended.</strong> When something important ends, it is normal for the old map to stop working.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common signs</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>You do not really know what you want.</li>
+          <li>Everything seems confusing, even small decisions.</li>
+          <li>You compare your life with other people's and come out behind.</li>
+          <li>You feel empty even as you move forward.</li>
+          <li>It is hard to decide for fear of getting it wrong.</li>
+          <li>You feel that your life belongs to someone else.</li>
+          <li>You change plans often without any of them convincing you.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Lost is not the same as failed</h2>
+
+        <p className="mb-4">Feeling lost is often the stage before a change. While life stays within the familiar, there is no need to ask anything. When the “I don't know what to do” appears, it is often a sign that you have already grown beyond the path you had.</p>
+
+        <p className="mb-4">That does not make the feeling more comfortable, but it does give it meaning.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to start finding yourself</h2>
+
+        <p className="mb-4">You do not need to have the whole answer today. You need the next small step.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Stop looking for “the purpose of your life”.</strong> It is too big a place to start. Look first for what gives you a little energy or curiosity today.</li>
+          <li><strong>Take an honest inventory.</strong> Write three columns: what I no longer want to carry, what I want to keep and what I would like to try.</li>
+          <li><strong>Try small things.</strong> A short course, a conversation with someone you admire, some volunteering. Clarity usually comes from action, not from thinking more.</li>
+          <li><strong>Turn down other people's noise.</strong> Less comparison on social media, fewer opinions about what you “should” do.</li>
+          <li><strong>Talk to people who truly know you.</strong> Sometimes others see strengths that you no longer see.</li>
+          <li><strong>Allow it to be a process.</strong> Finding yourself is not one day of revelation; it is small decisions that add up.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Questions to start with today</h2>
+
+        <p className="mb-4">Answer in writing, without looking for the perfect answer:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>What do I no longer want to carry?</li>
+          <li>What do I truly desire?</li>
+          <li>Where do I betray myself?</li>
+          <li>What would make me feel more alive?</li>
+          <li>What would I do if I knew I could not fail?</li>
+          <li>Which part of my current life would I still choose?</li>
+        </ul>
+
+        <p className="mb-4">Read your answers the next day. The ones that repeat usually point to the direction.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">An example you may recognize</h2>
+        <p className="mb-4">Think of someone who studied what their family considered safe, got a good job and does everything that was expected of them. On an ordinary night they ask themselves: “is this what I wanted?”. They have no answer, and the question scares them more than the tiredness itself.</p>
+        <p className="mb-4">It is a common situation, and it does not mean they got everything wrong. It means that for years they chose by an external compass, and that now the internal one is beginning to speak, still in a low voice.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">External compass and internal compass</h2>
+        <p className="mb-4">A useful way to look at it: the external compass asks “what is expected of me”, “what would look good” or “what would anyone do in my place”. The internal one asks “what interests me”, “what gives me energy” or “what do I not want to repeat”.</p>
+        <p className="mb-4">Feeling lost usually happens when the first stopped being enough and the second has not yet had any practice. It is not about discarding the external, because responsibilities, money and family matter. It is about giving a voice to the internal as well.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Small experiments instead of big decisions</h2>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Pick one curiosity and give it two hours this week, without asking it to become your life project.</li>
+          <li>Ask three people you trust what they see you doing with ease or enthusiasm.</li>
+          <li>For ten days, note when you felt energy and when you switched off. The patterns appear on their own.</li>
+          <li>Before a big decision, try a small, reversible version of it.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to ask for professional help</h2>
+
+        <p className="mb-4">Feeling lost is human, but it can come with anxiety, depression or life crises that deserve support. See a professional if:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>The confusion lasts months and paralyzes you.</li>
+          <li>It comes with deep sadness, distress or hopelessness.</li>
+          <li>It affects your sleep, your appetite or your work.</li>
+          <li>You feel that nothing has meaning.</li>
+        </ul>
+
+        <p className="mb-4">If you have thought about harming yourself, seek help now: call your country's emergency number or a mental health line.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>Is it normal to feel lost at any age?</strong> Yes. It happens at twenty, at forty and at sixty. Every time of change can reopen the question.</p>
+
+        <p className="mb-4"><strong>How do I know what I want if I do not feel it clearly?</strong> By starting with what you rule out. Sometimes it is easier to know what you no longer want than what you do.</p>
+
+        <p className="mb-4"><strong>Is feeling lost the same as having depression?</strong> Not necessarily, but they can coincide. If there is persistent sadness or loss of interest, see a professional.</p>
+
+        <p className="mb-4"><strong>How long does this stage last?</strong> It varies. With small steps of exploration, many people feel more clarity within weeks or months.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">Maybe you are not lost.</p>
+
+        <p className="mb-4">Maybe you are leaving behind a version of yourself that you no longer are.</p>
+
+        <p className="mb-4">And that is also moving forward.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to begin gently, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/why-do-i-feel-empty" className="hover:text-[#c8964e]">Why do I feel empty?</a></li>
+          <li><a href="/en/blog/living-on-autopilot" className="hover:text-[#c8964e]">Living on autopilot</a></li>
+          <li><a href="/en/blog/how-to-reconnect-with-yourself" className="hover:text-[#c8964e]">How to reconnect with yourself</a></li>
+          <li><a href="/en/blog/how-to-rebuild-self-esteem" className="hover:text-[#c8964e]">How to rebuild self-esteem after years of pain</a></li>
+        </ul>
+
+        </div>
       </>
     ),
 
@@ -1045,7 +1315,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "Cómo reconectar contigo mismo: guía práctica | Drevaia",
+    en: "How to Reconnect With Yourself: a Practical Guide | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -1175,7 +1448,133 @@ export const posts: Post[] = [
       </>
     ),
 
-    en: (<p>Reconnecting with yourself is coming home.</p>),
+    en: (
+      <>
+        <p className="mb-4">Sometimes you are not broken. You are just far from yourself.</p>
+
+        <p className="mb-4">Between responsibilities, noise and survival, many people abandon themselves without noticing. It does not happen overnight: it is a sum of “I'll do it later”, of saying yes when you wanted to say no, of not listening to your tiredness.</p>
+
+        <p className="mb-4">Reconnecting with yourself does not mean becoming someone else. It means coming back.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What does it mean to reconnect with yourself?</h2>
+
+        <p className="mb-4">It means regaining contact with what you feel, need and value. It is being able to answer, with some honesty, simple questions: how am I? What do I want? What is good for me and what is not?</p>
+
+        <p className="mb-4">It does not require withdrawing from the world or transforming your life. It starts with attention: noticing yourself again.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Signs that you are disconnected from yourself</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>You do not know what you feel, or you answer “fine” without thinking.</li>
+          <li>You decide based on what others expect, not on what you want.</li>
+          <li>It is hard to be alone without doing something.</li>
+          <li>You ignore your body's signals: tiredness, tension, hunger, sleep.</li>
+          <li>You feel you are playing a role.</li>
+          <li>It has been a long time since you did anything just because you like it.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Why we disconnect</h2>
+
+        <p className="mb-4">Disconnection almost always had a function: it helped you keep going. When you had to deliver, care for others or endure, listening to yourself became a luxury. Over time, what was a temporary strategy became a habit.</p>
+
+        <p className="mb-4">Noise also plays a part: notifications, constant comparison, too much stimulation. And sometimes, having learned as a child that what you felt was not welcome.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to start reconnecting</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Take daily pauses.</strong> Five minutes without a screen, without tasks, without music. Just you and what you feel.</li>
+          <li><strong>Listen to what you feel.</strong> Name the emotion without judging it: “today I am tired”, “I feel nostalgic”, “I am irritable”. Naming is the first step to understanding.</li>
+          <li><strong>Reduce the outside noise.</strong> Silence notifications, limit social media, choose what information enters your day.</li>
+          <li><strong>Do something that nourishes you.</strong> Walking, cooking, drawing, reading, being with someone who is good for you. Let it be yours, with no goal and no performance.</li>
+          <li><strong>Tell your inner truth.</strong> Start in private: write it down. Then, when you are ready, share it with someone you trust.</li>
+          <li><strong>Take care of your body.</strong> Sleeping, eating regularly and moving give you a base from which to feel more clearly.</li>
+          <li><strong>Go slowly.</strong> Reconnecting is a habit, not an event.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">A ten-minute routine to come back to yourself</h2>
+
+        <p className="mb-4">You can do it every morning or every night.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Two minutes:</strong> sit down, breathe slowly and notice how your body is.</li>
+          <li><strong>Three minutes:</strong> write, unfiltered, how you feel today.</li>
+          <li><strong>Three minutes:</strong> answer: what do I need today? What can I let go of?</li>
+          <li><strong>Two minutes:</strong> choose one small action that is for you.</li>
+        </ol>
+
+        <p className="mb-4">What matters is repeating it. After two weeks you will start to notice patterns.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common obstacles</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>“I don't have time.”</strong> Start with one minute. Consistency is what matters.</li>
+          <li><strong>“I'm afraid of what I might find.”</strong> That is understandable. Go little by little and, if something is very intense, look for support.</li>
+          <li><strong>“I feel selfish.”</strong> Taking care of yourself does not take away your ability to care for others; it sustains it.</li>
+          <li><strong>“I don't feel anything.”</strong> That is valid information. Keep up the pauses: sensitivity usually comes back little by little.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What disconnection sounds like day to day</h2>
+        <p className="mb-4">Sometimes it shows up in small phrases: “I don't mind, you decide”, “I don't know, whatever you want”, “it's nothing” when it is something. Each one on its own seems innocent. Together, they teach the people around you, and you, that your opinion does not count.</p>
+        <p className="mb-4">Reconnecting also means noticing those phrases and daring, every once in a while, to complete the sentence with something of your own: “I prefer this”, “I can't today”, “I would like…”.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">The body as a way in</h2>
+        <p className="mb-4">If naming what you feel is still hard, start with the body, which is usually easier to listen to than emotions. Ask yourself: where do I feel tension? Is my chest tight or my stomach closed? Is my breathing shallow? Am I hungry or sleepy and have I been ignoring it for hours?</p>
+        <p className="mb-4">A body that is attended to gives concrete clues, and they are easier to accept than an abstract emotion.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">A simple week of practice</h2>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Monday and Tuesday:</strong> only the five-minute pause, without writing anything.</li>
+          <li><strong>Wednesday and Thursday:</strong> add naming one emotion, quietly or in writing.</li>
+          <li><strong>Friday:</strong> do one small thing just because you like it.</li>
+          <li><strong>Weekend:</strong> reread what you wrote and underline what repeats.</li>
+        </ul>
+        <p className="mb-4">It is not a therapeutic program or a test to pass. It is an orderly way to begin, and you can adjust it to your own pace.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to ask for professional help</h2>
+
+        <p className="mb-4">If painful memories, intense distress or a sadness that will not ease appear as you listen to yourself, being accompanied by a psychologist can make the path safer. The same goes if you feel you cannot handle this alone or if it affects your work, your sleep or your relationships.</p>
+
+        <p className="mb-4">If you have thought about harming yourself, seek help now: call your country's emergency number or a mental health line.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>How long does it take to reconnect with yourself?</strong> There is no fixed timeline. Many people notice more clarity after a few weeks of daily practice, but it is an ongoing process.</p>
+
+        <p className="mb-4"><strong>Do I need to meditate?</strong> It is not required. Meditation helps some people; others prefer writing, walking or making art. Choose what you can sustain.</p>
+
+        <p className="mb-4"><strong>Can I reconnect if I have been disconnected for years?</strong> Yes. It is slower if the disconnection has been long, but your capacity to feel and to listen to yourself is still there.</p>
+
+        <p className="mb-4"><strong>Is it the same as “loving yourself”?</strong> It is a step before it. Before you can love yourself, you need to know and listen to yourself.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">You do not have to become someone else.</p>
+
+        <p className="mb-4">Just go back to the one you stopped listening to.</p>
+
+        <p className="mb-4">Coming back to yourself can change your whole life.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to begin gently, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/why-do-i-feel-empty" className="hover:text-[#c8964e]">Why do I feel empty?</a></li>
+          <li><a href="/en/blog/why-do-i-feel-lost" className="hover:text-[#c8964e]">Why do I feel lost?</a></li>
+          <li><a href="/en/blog/living-on-autopilot" className="hover:text-[#c8964e]">Living on autopilot</a></li>
+          <li><a href="/en/blog/how-to-rebuild-self-esteem" className="hover:text-[#c8964e]">How to rebuild self-esteem after years of pain</a></li>
+        </ul>
+
+        </div>
+      </>
+    ),
+
     fr: (<p>Se reconnecter à soi, c’est rentrer chez soi.</p>),
     pt: (<p>Reconectar-se consigo é voltar para casa.</p>),
   },
