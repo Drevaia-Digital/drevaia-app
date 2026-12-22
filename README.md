@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# Drevaia Digital — aplicación web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio y plataforma de Drevaia Digital: biblioteca de ebooks, blog, portal de lectores, AI Studio y automatizaciones de ventas.
 
-Currently, two official plugins are available:
+## Tecnología
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Frontend:** React 18 + TypeScript + Vite + Tailwind + Radix UI. Rutas con `react-router-dom`; idiomas es / en / fr / pt (`src/i18n`).
+- **Backend:** Supabase (base de datos con RLS, autenticación y Edge Functions en `supabase/functions`).
+- **Hosting:** Cloudflare Pages. Las Pages Functions viven en `functions/` (`/api/subscribe`, `/ebook`) y `public/_routes.json` limita qué rutas ejecutan funciones.
+- **Servicios:** Brevo (newsletter), Stripe, Payhip / Hotmart / Mercado Pago (ventas, vía webhooks), PostHog, Sentry, OpenAI.
 
-## React Compiler
+## Estructura
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Carpeta | Contenido |
+| --- | --- |
+| `src/` | Aplicación (páginas, secciones, componentes, servicios, motores, i18n) |
+| `src/data/posts.tsx`, `src/pages/blog/` | Artículos del blog |
+| `ai-runtime/` | Runtime de IA (workflows y proveedores) |
+| `functions/` | Cloudflare Pages Functions |
+| `supabase/` | Migraciones, configuración y Edge Functions |
+| `docs/` | Documentación operativa y evidencias de seguridad |
+| `drevaia-os/` | Proyecto aparte; no forma parte de esta aplicación |
 
-## Expanding the ESLint configuration
+## Comandos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci               # instalar dependencias
+npm run dev          # servidor local
+npm run typecheck    # TypeScript
+npm run lint         # ESLint (hoy hay errores heredados pendientes de depurar)
+npm run build        # typecheck + build de producción
+npm run check        # typecheck + build rápido
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Variables de entorno
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Copie `.env.example` a `.env` solo en local. Las variables con prefijo `VITE_` **se publican en el navegador**: nunca ponga ahí claves privadas.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Secretos (solo en el servidor):
+
+- `BREVO_API_KEY` — Cloudflare Pages (`functions/api/subscribe.ts`)
+- `STRIPE_SECRET_KEY`, `OPENAI_API_KEY` — Supabase → Edge Functions → Secrets
+
+## Seguridad: reglas del proyecto
+
+- Los precios de pago se calculan en el servidor a partir de la tabla `books`; el cliente solo envía identificadores (`create-payment-intent`).
+- Las Edge Functions con `verify_jwt = true` deben llamarse con el cliente de Supabase (`supabase.functions.invoke`), que añade la cabecera de autorización.
+- Los webhooks de pago (`payhip`, `hotmart`, `mercado-pago`) no usan JWT; deben validar la firma o el token del proveedor.

@@ -334,7 +334,7 @@ sidebar: {
     testimonials: {
       badge: 'Testimonios',
       title: 'Lo que dicen nuestros lectores',
-      description: 'Miles de personas en todo el mundo han transformado sus vidas con nuestras colecciones',
+      description: 'Colecciones de lectura para quien quiere entenderse mejor y dar el siguiente paso, a su ritmo',
       stat1: 'Lectores felices',
       stat2: 'eBooks publicados',
       stat3: 'Idiomas disponibles',
@@ -823,7 +823,7 @@ sidebar: {
     testimonials: {
       badge: 'Depoimentos',
       title: 'O que dizem nossos leitores',
-      description: 'Milhares de pessoas ao redor do mundo transformaram suas vidas com nossas coleções',
+      description: 'Coleções de leitura para quem quer se entender melhor e dar o próximo passo, no seu ritmo',
       stat1: 'Leitores felizes',
       stat2: 'eBooks publicados',
       stat3: 'Idiomas disponíveis',
@@ -1283,7 +1283,7 @@ sidebar: {
     testimonials: {
       badge: 'Témoignages',
       title: 'Ce que disent nos lecteurs',
-      description: 'Des milliers de personnes dans le monde entier ont transformé leur vie avec nos collections',
+      description: 'Des collections de lecture pour mieux vous comprendre et faire le prochain pas, à votre rythme',
       stat1: 'Lecteurs heureux',
       stat2: 'eBooks publiés',
       stat3: 'Langues disponibles',
@@ -1743,7 +1743,7 @@ sidebar: {
     testimonials: {
       badge: 'Testimonials',
       title: 'What our readers say',
-      description: 'Thousands of people around the world have transformed their lives with our collections',
+      description: 'Reading collections for anyone who wants to understand themselves better and take the next step, at their own pace',
       stat1: 'Happy readers',
       stat2: 'eBooks published',
       stat3: 'Languages available',

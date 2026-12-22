@@ -34,7 +34,7 @@ const ctaText: Record<
     description:
       "No es solo información. Es una guía diseñada para ayudarte a entender lo que estás viviendo y empezar a transformarlo desde dentro.",
     urgency:
-      "Miles de personas ya han comenzado este proceso.",
+      "Cada proceso empieza con un primer paso.",
     button: "Acceder ahora",
     related: "También puede resonar contigo",
     startToday: "Empieza tu proceso hoy",
@@ -47,7 +47,7 @@ const ctaText: Record<
     description:
       "This is not just information. It's a guide designed to help you understand what you're going through and begin transforming it from within.",
     urgency:
-      "Thousands of people have already started this process.",
+      "Every process begins with a first step.",
     button: "Access now",
     related: "You may also resonate with",
     startToday: "Start your process today",
@@ -60,7 +60,7 @@ const ctaText: Record<
     description:
       "Ce n’est pas seulement de l’information. C’est un guide conçu pour t’aider à comprendre ce que tu vis et à commencer à le transformer de l’intérieur.",
     urgency:
-      "Des milliers de personnes ont déjà commencé ce processus.",
+      "Chaque processus commence par un premier pas.",
     button: "Accéder maintenant",
     related: "Cela pourrait aussi résonner avec toi",
     startToday: "Commence ton processus aujourd’hui",
@@ -73,7 +73,7 @@ const ctaText: Record<
     description:
       "Não é apenas informação. É um guia criado para ajudar você a entender o que está vivendo e começar a transformar isso de dentro para fora.",
     urgency:
-      "Milhares de pessoas já começaram este processo.",
+      "Todo processo começa com um primeiro passo.",
     button: "Acessar agora",
     related: "Isso também pode ressoar com você",
     startToday: "Comece seu processo hoje",
@@ -180,6 +180,10 @@ export default function BlogPost() {
   const content =
     post.content[language];
 
+  const pageTitle =
+    post.seoTitle?.[language] ||
+    `${title} | Drevaia`;
+
   const description =
     post.description?.[language] ||
     `${title} | Drevaia`;
@@ -217,9 +221,7 @@ export default function BlogPost() {
       <Helmet>
         <html lang={language} />
 
-        <title>
-          {title} | Drevaia
-        </title>
+        <title>{pageTitle}</title>
 
         <meta
           name="description"

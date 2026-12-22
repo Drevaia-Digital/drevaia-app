@@ -1,19 +1,19 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 
-import OnboardingPage from '@/pages/OnboardingPage';
-import { PortalPage } from '@/pages/PortalPage';
+const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'));
+const PortalPage = lazy(() => import('@/pages/PortalPage').then((m) => ({ default: m.PortalPage })));
 import HomePage from '@/pages/HomePage';
-import { EbookPage } from '@/pages/EbookPage';
-import { BookDetailPage } from '@/pages/BookDetailPage';
-import { AuthPage } from '@/pages/AuthPage';
-import { LegalPage } from '@/pages/LegalPage';
-import { NotFoundPage } from '@/pages/NotFoundPage';
-import BlogPost from '@/pages/BlogPost';
-import LeadMagnetPage from '@/pages/LeadMagnetPage';
-import BlogIndexPage from '@/pages/BlogIndexPage';
-import GalleryPage from '@/pages/gallery/GalleryPage';
-import GalleryDetailPage from '@/pages/gallery/GalleryDetailPage';
+const EbookPage = lazy(() => import('@/pages/EbookPage').then((m) => ({ default: m.EbookPage })));
+const BookDetailPage = lazy(() => import('@/pages/BookDetailPage').then((m) => ({ default: m.BookDetailPage })));
+const AuthPage = lazy(() => import('@/pages/AuthPage').then((m) => ({ default: m.AuthPage })));
+const LegalPage = lazy(() => import('@/pages/LegalPage').then((m) => ({ default: m.LegalPage })));
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+const BlogPost = lazy(() => import('@/pages/BlogPost'));
+const LeadMagnetPage = lazy(() => import('@/pages/LeadMagnetPage'));
+const BlogIndexPage = lazy(() => import('@/pages/BlogIndexPage'));
+const GalleryPage = lazy(() => import('@/pages/gallery/GalleryPage'));
+const GalleryDetailPage = lazy(() => import('@/pages/gallery/GalleryDetailPage'));
 const AIStudioPage = lazy(() => import("@/pages/AIStudioPage"));
 const AIStudioHistoryPage = lazy(
   () => import("@/pages/AIStudioHistoryPage"),
@@ -29,8 +29,8 @@ const AIStudioTemplatesPage = lazy(
 
 import { useLanguage } from "@/context/LanguageContext";
 import { PageLoader } from '@/components/motion/PageLoader';
-import AuthCallbackPage from '@/pages/AuthCallbackPage';
-import { CheckoutSuccessPage } from '@/pages/CheckoutSuccessPage';
+const AuthCallbackPage = lazy(() => import('@/pages/AuthCallbackPage'));
+const CheckoutSuccessPage = lazy(() => import('@/pages/CheckoutSuccessPage').then((m) => ({ default: m.CheckoutSuccessPage })));
 
 const LibraryPage = lazy(() => import('@/pages/LibraryPage'));
 
@@ -38,6 +38,7 @@ export function AppRoutes() {
   const { language, t, setLanguage } = useLanguage();
 
   return (
+    <Suspense fallback={<PageLoader />}>
     <Routes>
 
       {/* 🏠 HOME */}
@@ -228,5 +229,6 @@ export function AppRoutes() {
       <Route path="*" element={<NotFoundPage />} />
 
     </Routes>
+    </Suspense>
   );
 }
