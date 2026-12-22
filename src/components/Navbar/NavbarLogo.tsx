@@ -7,7 +7,7 @@ export function NavbarLogo() {
       className="flex items-center gap-3 ml-2"
     >
       <img
-        src="/assets/logo/logo-icon-azul.png"
+        src="/assets/logo/logo-icon-azul-192.webp"
         alt="DREVAIA"
         className="h-9 md:h-10 w-auto"
       />

@@ -58,6 +58,16 @@
   }
   </script>
 
+  <!-- Precarga la imagen principal solo en la portada (/es, /en, /fr, /pt): mejora el LCP -->
+  <script>
+    (function () {
+      if (/^\/(es|en|fr|pt)\/?$/.test(location.pathname)) {
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "image"; l.href = "/hero-bg.jpg"; l.fetchPriority = "high";
+        document.head.appendChild(l);
+      }
+    })();
+  </script>
 </head>
 
 <body>

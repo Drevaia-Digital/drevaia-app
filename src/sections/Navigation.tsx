@@ -290,7 +290,7 @@ setOpen(false);
             >
 
               <img
-                src="/assets/logo/logo-icon-azul.png"
+                src="/assets/logo/logo-icon-azul-192.webp"
                 alt="Drevaia Digital"
                 className="
                   w-10

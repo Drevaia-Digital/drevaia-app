@@ -131,6 +131,8 @@ export function EmotionalPaths() {
       <div className="absolute inset-0">
         <img
           src="/images/corazones-bg.jpg"
+                loading="lazy"
+                decoding="async"
           alt="background"
           className="w-full h-full object-cover"
         />

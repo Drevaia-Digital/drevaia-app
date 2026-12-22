@@ -71,7 +71,7 @@ export function EbookPage() {
         <div className="max-w-2xl w-full text-center">
 
           {/* ANCLA EMOCIONAL */}
-          <p className="text-sm text-gray-500 mb-6">
+          <p className="text-sm text-gray-400 mb-6">
             Esto es para ti si sientes que estás perdido.
           </p>
 

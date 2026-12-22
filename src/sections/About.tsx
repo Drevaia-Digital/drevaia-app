@@ -37,6 +37,8 @@ export function About({ t }: AboutProps) {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
               <img
                 src="/about-visual.jpg"
+                loading="lazy"
+                decoding="async"
                 alt="Drevaia Digital"
                 className="w-full h-auto"
               />
