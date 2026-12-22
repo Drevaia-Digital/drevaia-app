@@ -123,6 +123,18 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <priority>0.8</priority>
 
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/living-on-autopilot"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/living-on-autopilot</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/living-on-autopilot"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
 </url>
 
@@ -155,6 +167,18 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <priority>0.8</priority>
 
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-lost"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/why-do-i-feel-lost</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-lost"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
 </url>
 
@@ -165,6 +189,18 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <priority>0.8</priority>
 
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-reconnect-with-yourself"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/how-to-reconnect-with-yourself</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-reconnect-with-yourself"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
 </url>
 
