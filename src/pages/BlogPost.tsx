@@ -199,6 +199,18 @@ export default function BlogPost() {
   const canonical = urls[language];
 
   /**
+   * El español siempre se indexa. Los demás idiomas solo cuando el artículo
+   * está realmente traducido (post.translated); mientras tanto se sirven con
+   * noindex y fuera de hreflang para no exponer páginas casi vacías.
+   */
+  const isTranslated = (code: Lang) =>
+    code === "es" || post.translated?.[code] === true;
+
+  const isIndexable = isTranslated(language);
+
+  const alternateLanguages = SUPPORTED_LANGUAGES.filter(isTranslated);
+
+  /**
    * Canonical Spanish slug identifies the
    * underlying article independently of language.
    */
@@ -231,7 +243,11 @@ export default function BlogPost() {
 
         <meta
           name="robots"
-          content="index,follow,max-image-preview:large"
+          content={
+            isIndexable
+              ? "index,follow,max-image-preview:large"
+              : "noindex,follow"
+          }
         />
 
         <link
@@ -239,35 +255,23 @@ export default function BlogPost() {
           href={canonical}
         />
 
-        <link
-          rel="alternate"
-          hrefLang="es"
-          href={urls.es}
-        />
+        {isIndexable &&
+          alternateLanguages.map((code) => (
+            <link
+              key={code}
+              rel="alternate"
+              hrefLang={code}
+              href={urls[code]}
+            />
+          ))}
 
-        <link
-          rel="alternate"
-          hrefLang="en"
-          href={urls.en}
-        />
-
-        <link
-          rel="alternate"
-          hrefLang="fr"
-          href={urls.fr}
-        />
-
-        <link
-          rel="alternate"
-          hrefLang="pt"
-          href={urls.pt}
-        />
-
-        <link
-          rel="alternate"
-          hrefLang="x-default"
-          href={urls.es}
-        />
+        {isIndexable && (
+          <link
+            rel="alternate"
+            hrefLang="x-default"
+            href={urls.es}
+          />
+        )}
 
         <meta
           property="og:type"

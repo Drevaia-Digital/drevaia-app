@@ -93,17 +93,131 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <priority>0.8</priority>
 </url>
 
-<!-- BLOG POST -->
+<!-- BLOG POSTS -->
+<url>
+<loc>https://drevaia.com/es/blog/por-que-me-siento-vacio</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-empty"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/why-do-i-feel-empty</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-empty"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/es/blog/vivir-en-automatico</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
+</url>
+
 <url>
 <loc>https://drevaia.com/es/blog/como-sanar-heridas-emocionales</loc>
-<lastmod>2026-04-25</lastmod>
+<lastmod>2026-12-21</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-wounds"/>
-<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-blessures-emotionnelles"/>
-<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-feridas-emocionais"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/heal-emotional-wounds</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-wounds"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/es/blog/por-que-me-siento-perdido</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/es/blog/como-reconectar-contigo-mismo</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/es/blog/apego-ansioso-senales</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/anxious-attachment-signs"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/anxious-attachment-signs</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/anxious-attachment-signs"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/es/blog/como-reconstruir-autoestima</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/es/blog/sanar-abandono-emocional</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/es/blog/por-que-atraigo-personas-frias</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
 </url>
 
 <!-- LEGAL PRIVACY -->

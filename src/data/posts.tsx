@@ -7,6 +7,11 @@ type Post = {
   title: Record<Lang, string>;
   description: Record<Lang, string>;
   seoTitle?: Partial<Record<Lang, string>>;
+  /**
+   * Idiomas (distintos del español) con artículo completo. Los que no estén
+   * marcados se sirven con `noindex` y fuera de hreflang hasta que existan.
+   */
+  translated?: Partial<Record<Lang, boolean>>;
   content: Record<Lang, ReactNode>;
 };
 
@@ -36,7 +41,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "¿Por qué me siento vacío? Causas y cómo salir | Drevaia",
+    en: "Why Do I Feel Empty? Causes and How to Move Forward | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -181,17 +189,141 @@ export const posts: Post[] = [
 
     en: (
       <>
-        <p className="mb-4">
-          Sometimes nothing is missing outside… yet you feel empty inside.
-        </p>
+        <p className="mb-4">Sometimes nothing is missing on the outside… and yet you feel a hollow space inside.</p>
 
-        <p className="mb-4">
-          Emotional emptiness often means disconnection from yourself.
-        </p>
+        <p className="mb-4">You have responsibilities, people, routines, even good moments. But when everything goes quiet —at night, on a commute, on a Sunday afternoon— that hard-to-explain feeling shows up: emptiness.</p>
 
-        <p className="mb-4">
-          You learned how to function, but not how to feel.
-        </p>
+        <p className="mb-4">If you came here looking for an explanation, let's start with the essentials: feeling empty does not make you broken or ungrateful. It is a signal. And signals can be understood.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What does it mean to feel emotionally empty?</h2>
+
+        <p className="mb-4">Emotional emptiness is not a diagnosis. It is an experience that many people describe in other words: a hole, feeling switched off, living behind glass, doing everything right and feeling nothing.</p>
+
+        <p className="mb-4">It does not always look like sadness. Often it is more of an absence: neither bad nor good, just flat.</p>
+
+        <p className="mb-4">In most cases it does not mean you are broken. It means you have been disconnected from yourself for too long. You learned to function, to deliver, to keep going… but not necessarily to listen to yourself.</p>
+
+        <p className="mb-4">It is true that this feeling can also accompany conditions such as depression or anxiety. That is why, further down, we explain when it is a good idea to talk to a professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common reasons you feel empty</h2>
+
+        <p className="mb-4">There is no single cause, and it is almost never just one. These are the ones that come up most often:</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>You live for others and not for yourself.</strong> You look after, solve, support. Your needs always wait for “later”, and “later” never comes.</li>
+          <li><strong>You ignore pending emotions.</strong> A grief you never went through, an anger you never voiced, an exhaustion you never allowed yourself. What is not felt does not disappear: it accumulates.</li>
+          <li><strong>You fill your life with distractions so you do not have to feel.</strong> Screens, nonstop work, shopping, constant company. Distraction is human; the problem is when it is the only way to avoid being alone with yourself.</li>
+          <li><strong>You have normalized surviving on autopilot.</strong> Get up, deliver, go to bed, repeat. Over time the routine stops being a support and becomes an anesthetic.</li>
+          <li><strong>You lost touch with what you really want.</strong> When you have spent years choosing what you “should”, it becomes hard to know what you want.</li>
+        </ol>
+
+        <p className="mb-4">Changes of stage also play a part: a breakup, a loss, a move or a job change, or finally achieving something you had been chasing and feeling that it did not fill what you expected. And sometimes there is a physical component —not enough sleep, prolonged exhaustion, certain health conditions— so it is worth not ruling out a medical check-up.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common signs of emotional emptiness</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Nothing truly excites you, not even what used to.</li>
+          <li>You feel a constant inner tiredness, even when you sleep.</li>
+          <li>Everything seems repetitive, as if the days were copies.</li>
+          <li>You look for something to fill the gap without knowing what it is.</li>
+          <li>It is hard to feel fulfilled, even in good moments.</li>
+          <li>You are with people and feel far away.</li>
+          <li>You say “I'm fine” out of habit, not because you feel it.</li>
+        </ul>
+
+        <p className="mb-4">If you recognize yourself in several of these, it is not a sentence. It is information about how you are doing.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Emptiness, sadness and exhaustion: how to tell them apart</h2>
+
+        <p className="mb-4">They look alike, but they ask for different things:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Sadness:</strong> there is pain, and it usually has a recognizable reason. It asks to be expressed and accompanied.</li>
+          <li><strong>Exhaustion:</strong> there is a lack of energy from overload. It asks for real rest and fewer demands.</li>
+          <li><strong>Emptiness:</strong> there is disconnection or a lack of meaning, sometimes without a clear reason. It asks you to listen to yourself again and recover what matters to you.</li>
+        </ul>
+
+        <p className="mb-4">They can blend together. What matters is that you do not need to have it all figured out to begin.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to start moving out of it</h2>
+
+        <p className="mb-4">It is not about filling yourself up more. It is about coming back to yourself. These steps are small on purpose: small things are sustainable.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Name what you feel.</strong> Write one plain sentence about how you are today. Naming reduces confusion.</li>
+          <li><strong>Pause without distractions.</strong> Ten minutes a day without a screen: walk, sit by a window, breathe. It feels uncomfortable at first; that is normal.</li>
+          <li><strong>Recover one small desire.</strong> List ten things you used to enjoy or were curious to try. Pick one and do it this week, even if you do not feel much like it.</li>
+          <li><strong>Take care of the basics.</strong> Sleep, eat regularly, move, get daylight. It is not the whole solution, but without it everything weighs more.</li>
+          <li><strong>Talk to someone you trust.</strong> Saying “lately I feel empty” out loud takes power away from the silence.</li>
+          <li><strong>Give it time.</strong> The emptiness formed over years. Getting out of it is also a process, not a day.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">A ten-minute exercise for tonight</h2>
+
+        <p className="mb-4">Take paper and a pen. Answer honestly, without worrying about how it sounds:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>What have I been ignoring for a while?</li>
+          <li>What really hurts?</li>
+          <li>What do I need and not allow myself?</li>
+          <li>Am I living my life or surviving it?</li>
+          <li>If no one were going to judge me, what would I want to change first?</li>
+        </ul>
+
+        <p className="mb-4">You do not need to solve anything. Read it again the next day. What repeats in your answers usually points to where to begin.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to ask for professional help</h2>
+
+        <p className="mb-4">Writing, taking pauses and talking to someone all help. But there are times when supporting yourself alone is not enough. See a psychologist, psychiatrist or doctor if:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>The emptiness lasts more than two weeks in a row.</li>
+          <li>It affects your work, your studies or your relationships.</li>
+          <li>You have lost interest in almost everything, not just some things.</li>
+          <li>Your sleep or appetite has changed a lot.</li>
+          <li>You feel hopelessness that does not go away.</li>
+        </ul>
+
+        <p className="mb-4">If you have thought about harming yourself or ending your life, seek help now: call your country's emergency number or a mental health line, or reach out to someone who can be with you right now. You do not have to wait until you are “worse” to ask for help.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>Is it normal to feel empty even when everything is going well in my life?</strong> It is more common than people admit. Having everything in order outside does not guarantee you feel connected inside; it often happens precisely when things finally calm down.</p>
+
+        <p className="mb-4"><strong>Is emotional emptiness the same as depression?</strong> Not necessarily. Emptiness is an experience; depression is a clinical diagnosis that only a professional can assess. They can overlap, which is why it matters to get help if it lasts or limits you.</p>
+
+        <p className="mb-4"><strong>How long does it take to pass?</strong> There is no fixed timeline. It depends on its origin and on what you change. Many people notice a shift when they start listening to themselves regularly, but it is a gradual process.</p>
+
+        <p className="mb-4"><strong>How do I stop feeling empty quickly?</strong> There is no honest shortcut. What relieves you right away (distracting yourself, filling up on activity) usually brings the emptiness back later. What works is slow: coming back to yourself, step by step.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">Maybe you are not empty.</p>
+
+        <p className="mb-4">Maybe you are full of everything you never expressed.</p>
+
+        <p className="mb-4">And healing begins when you stop running from yourself.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to start gently, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <p className="mb-4">And if you feel your emptiness has deeper roots, <strong>Invisible Wounds</strong> helps you understand how what you lived through still shapes what you feel today: <a href="https://payhip.com/b/BYviE" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">See Invisible Wounds</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/living-on-autopilot" className="hover:text-[#c8964e]">Living on autopilot</a></li>
+          <li><a href="/en/blog/heal-emotional-wounds" className="hover:text-[#c8964e]">How to heal emotional wounds</a></li>
+          <li><a href="/en/blog/why-do-i-feel-lost" className="hover:text-[#c8964e]">Why do I feel lost?</a></li>
+          <li><a href="/en/blog/how-to-reconnect-with-yourself" className="hover:text-[#c8964e]">How to reconnect with yourself</a></li>
+        </ul>
+
+        </div>
       </>
     ),
 
@@ -418,7 +550,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "Cómo sanar heridas emocionales: guía en 7 pasos | Drevaia",
+    en: "How to Heal Emotional Wounds: a 7-Step Guide | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -466,7 +601,7 @@ export const posts: Post[] = [
         <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
           <li><strong>Reconoce que algo duele.</strong> Parece obvio, pero mucha gente lleva años diciendo “no fue para tanto”. Decir “esto me afectó” es el primer acto de cuidado.</li>
           <li><strong>Comprende tu historia.</strong> Ponle contexto a lo que sientes: ¿cuándo aprendí esto? ¿qué necesitaba entonces y no recibí? Entender no justifica el daño; te explica tus reacciones.</li>
-          <li><strong>Escucha lo que sientes, sin juicio.</strong> Escucharte sin juicio cambia todo. Si aparece tristeza, rabia o vergüenza, no las corrijas: noméalas. “Siento rabia, y tiene sentido que la sienta”.</li>
+          <li><strong>Escucha lo que sientes, sin juicio.</strong> Escucharte sin juicio cambia todo. Si aparece tristeza, rabia o vergüenza, no las corrijas: nómbralas. “Siento rabia, y tiene sentido que la sienta”.</li>
           <li><strong>Expresa lo que llevas dentro.</strong> Escribir a mano, hablar con alguien de confianza, hacer arte, mover el cuerpo. Lo que sale deja de pesar igual.</li>
           <li><strong>Aprende a calmar tu cuerpo.</strong> Las heridas se sienten en el cuerpo: tensión, nudo en el pecho, insomnio. Respiración lenta, caminar, estirarte, dormir bien y reducir los estímulos ayudan a que el sistema nervioso baje la alerta.</li>
           <li><strong>Pon límites y elige vínculos que cuiden.</strong> Sanar también es dejar de exponerte a lo que repite el daño, cuando esté en tus manos.</li>
@@ -482,10 +617,10 @@ export const posts: Post[] = [
           <li>Escríbele una carta, sin filtro: lo que pasó, cómo te sentiste, lo que necesitabas y no recibiste.</li>
           <li>No la envíes. No es para el otro: es para ti.</li>
           <li>Al terminar, escribe al final una frase que le diría a esa versión de ti que lo vivió.</li>
-          <li>Guárdala o desházla con cuidado. Lo importante ya ocurrió: lo dijiste.</li>
+          <li>Guárdala o deséchala con cuidado. Lo importante ya ocurrió: lo dijiste.</li>
         </ol>
 
-        <p className="mb-4">Si algo es demasiado intenso, deténte. No tienes que terminar en una sola sesión.</p>
+        <p className="mb-4">Si algo es demasiado intenso, detente. No tienes que terminar en una sola sesión.</p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Cuánto tarda y cómo saber que avanzas</h2>
 
@@ -556,7 +691,141 @@ export const posts: Post[] = [
       </>
     ),
 
-    en: (<p>Healing starts when you stop living from old pain.</p>),
+    en: (
+      <>
+        <p className="mb-4">Healing emotional wounds does not mean forgetting what happened.</p>
+
+        <p className="mb-4">It means no longer living from that pain.</p>
+
+        <p className="mb-4">Many wounds were born when you had to adapt in order to survive emotionally: staying quiet so you would not bother anyone, being strong because no one else could be, earning affection instead of receiving it. What you did back then made sense. Today's question is different: is it still serving you?</p>
+
+        <p className="mb-4">This guide does not promise to erase the past or offer a quick cure. It gives you a clear path to begin, at your own pace, and tells you honestly when it is wise to do it with support.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What is an emotional wound?</h2>
+
+        <p className="mb-4">An emotional wound is a painful experience that could not be processed at the time and that keeps influencing how you feel, think and relate to others.</p>
+
+        <p className="mb-4">It can come from a specific event (a loss, a betrayal, an abandonment, a humiliation) or from something quieter and repeated: growing up without anyone validating what you felt, or feeling that you had to earn affection.</p>
+
+        <p className="mb-4">It is not measured by how “serious” it looks from the outside. It is measured by what it left in you.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Signs that a wound is still active</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Intense reactions</strong> to situations that, objectively, do not warrant them. A small criticism feels like an attack.</li>
+          <li><strong>Fear of abandonment</strong> or rejection, even in stable relationships.</li>
+          <li><strong>Repeating patterns:</strong> different people, the same story.</li>
+          <li><strong>Constant self-demand.</strong> Nothing is enough, and resting brings guilt.</li>
+          <li><strong>Inner emptiness</strong> or disconnection, as if you had switched off a part of yourself in order to keep going.</li>
+          <li><strong>Avoiding certain topics, places or people</strong> so you do not feel the same thing again.</li>
+          <li><strong>Difficulty trusting</strong> or asking for help.</li>
+        </ul>
+
+        <p className="mb-4">If you recognize several, it does not mean you are irreparably damaged. It means something is asking to be tended to.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Why “turning the page” is not enough</h2>
+
+        <p className="mb-4">Emotions that are not acknowledged do not leave: they change shape. They become irritability, tiredness, anxiety, distance, perfectionism. Moving on without looking usually works for a while, until something —a breakup, a loss, a change— touches the same place again.</p>
+
+        <p className="mb-4">Healing is not poking at the pain or staying in it. It is looking long enough to understand, and then deciding differently.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to start healing: seven steps</h2>
+
+        <p className="mb-4">They are not a recipe and they have no rigid order. They are footholds to move forward safely.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Acknowledge that something hurts.</strong> It sounds obvious, but many people have spent years saying “it wasn't that big a deal”. Saying “this affected me” is the first act of care.</li>
+          <li><strong>Understand your story.</strong> Give context to what you feel: when did I learn this? What did I need back then and not receive? Understanding does not justify the harm; it explains your reactions.</li>
+          <li><strong>Listen to what you feel, without judgment.</strong> Listening to yourself without judgment changes everything. If sadness, anger or shame appear, do not correct them: name them. “I feel angry, and it makes sense that I do.”</li>
+          <li><strong>Express what you carry inside.</strong> Handwriting, talking to someone you trust, making art, moving your body. What comes out stops weighing the same.</li>
+          <li><strong>Learn to calm your body.</strong> Wounds are felt in the body: tension, a knot in the chest, insomnia. Slow breathing, walking, stretching, sleeping well and reducing stimulation help your nervous system lower its alert.</li>
+          <li><strong>Set boundaries and choose relationships that take care of you.</strong> Healing also means no longer exposing yourself to what repeats the harm, when it is in your hands.</li>
+          <li><strong>Treat yourself as someone who matters.</strong> Speak to yourself the way you would to someone you love. Self-compassion is not weakness: it is the foundation of any lasting change.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">An exercise to start today: the letter you do not send</h2>
+
+        <p className="mb-4">It will take about twenty minutes.</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Choose a situation or a person that still stirs something inside you.</li>
+          <li>Write them a letter, unfiltered: what happened, how you felt, what you needed and did not receive.</li>
+          <li>Do not send it. It is not for the other person: it is for you.</li>
+          <li>When you finish, write at the end one sentence you would say to the version of you who lived through it.</li>
+          <li>Keep it or let it go with care. The important part has already happened: you said it.</li>
+        </ol>
+
+        <p className="mb-4">If something becomes too intense, stop. You do not have to finish in a single session.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How long it takes and how to know you are moving forward</h2>
+
+        <p className="mb-4">There is no calendar. Some wounds ease within months; others, especially those from childhood, take years and ups and downs. Feeling pain again does not mean you have gone backwards.</p>
+
+        <p className="mb-4">Signs of progress:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>You react less intensely than before to the same thing.</li>
+          <li>You recover faster after a bad day.</li>
+          <li>You can talk about the subject without being overwhelmed.</li>
+          <li>You notice the pattern in time and choose differently.</li>
+          <li>You treat yourself more kindly.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to do it with a professional</h2>
+
+        <p className="mb-4">Some wounds are too big to carry alone, and there is nothing wrong with that. Look for a psychologist or a mental health professional if:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>You lived through violence, abuse, serious neglect or a traumatic loss.</li>
+          <li>You have intrusive memories, nightmares or frequent startle reactions.</li>
+          <li>You avoid important parts of your life out of fear of reliving what happened.</li>
+          <li>Sadness, anxiety or anger affect your work, your rest or your relationships.</li>
+          <li>You feel you cannot handle this on your own.</li>
+        </ul>
+
+        <p className="mb-4">If you have thought about harming yourself or ending your life, seek help now: call your country's emergency number or a mental health line. Asking for help is a strong decision, not a sign of failure.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>Can childhood emotional wounds be healed?</strong> They can be transformed: how they affect you and how you respond changes. The past does not change, but your relationship with it does.</p>
+
+        <p className="mb-4"><strong>Does healing mean forgiving?</strong> Not necessarily. Forgiving can be part of the path for some people, but it is neither mandatory nor a requirement. You can heal without reconciling.</p>
+
+        <p className="mb-4"><strong>Can I heal without therapy?</strong> For many people, writing, self-knowledge and the support of people close to them help a great deal. When the wound is deep or the distress is intense, therapy is the safest route.</p>
+
+        <p className="mb-4"><strong>Why do I sometimes feel worse when I start?</strong> Looking at what the pain was avoiding can stir up emotions at first. It is common. If it becomes unmanageable, go more slowly and look for support.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">Healing is coming back to yourself.</p>
+
+        <p className="mb-4">It is not about no longer feeling. It is about being able to feel without the past deciding for you.</p>
+
+        <p className="mb-4">And that path begins with one small step, today.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to begin gently, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <p className="mb-4">To understand how what you lived through shapes your present, you can read <strong>Invisible Wounds</strong>: <a href="https://payhip.com/b/BYviE" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">See Invisible Wounds</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/why-do-i-feel-empty" className="hover:text-[#c8964e]">Why do I feel empty?</a></li>
+          <li><a href="/en/blog/anxious-attachment-signs" className="hover:text-[#c8964e]">Anxious attachment: signs and healing</a></li>
+          <li><a href="/en/blog/heal-emotional-abandonment" className="hover:text-[#c8964e]">How to heal emotional abandonment</a></li>
+          <li><a href="/en/blog/why-do-i-feel-lost" className="hover:text-[#c8964e]">Why do I feel lost?</a></li>
+        </ul>
+
+        </div>
+      </>
+    ),
+
     fr: (<p>Guérir commence quand tu cesses de vivre depuis l’ancienne douleur.</p>),
     pt: (<p>Curar começa quando você para de viver da dor antiga.</p>),
   },
@@ -935,7 +1204,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "Apego ansioso: señales, causas y cómo sanarlo | Drevaia",
+    en: "Anxious Attachment: Signs, Causes and How to Heal | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -1076,8 +1348,137 @@ export const posts: Post[] = [
 
     en: (
       <>
-        <p className="mb-4">Anxious attachment often means loving through fear.</p>
-        <p className="mb-4">Healing begins with inner safety.</p>
+        <p className="mb-4">Anxious attachment does not mean loving too much.</p>
+
+        <p className="mb-4">Many times it means fearing the loss so much… that you end up losing yourself.</p>
+
+        <p className="mb-4">If you check your phone waiting for a reply, if a silence makes you imagine the worst, if you give more than you receive out of fear that they will leave, this article is for you. Not to judge you, but to help you understand what is behind it.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What is anxious attachment?</h2>
+
+        <p className="mb-4">Attachment is the way we learned to bond with the people who matter to us. Attachment theory, developed from the studies of John Bowlby and Mary Ainsworth, describes different bonding styles. Anxious attachment is one of them.</p>
+
+        <p className="mb-4">It is not a diagnosis or a final label. It is a pattern: a way of reacting to closeness and distance in relationships, which can be understood and, with work, transformed.</p>
+
+        <p className="mb-4">It is born when love felt uncertain, inconsistent or conditional. When you have to stay alert so as not to lose it, the body learns to keep watch.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common signs of anxious attachment</h2>
+
+        <p className="mb-4">Not everyone experiences them in the same way or with the same intensity. These are the most frequent:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>You need a lot of validation.</strong> You ask whether everything is okay, you look for confirmation that you are loved, and the calm does not last.</li>
+          <li><strong>You fear being abandoned.</strong> Even without clear reasons, a part of you expects the other person to leave.</li>
+          <li><strong>You overthink messages and silences.</strong> A short reply or a delay becomes a whole story in your head.</li>
+          <li><strong>It is hard to stay calm when someone pulls away.</strong> Distance, even ordinary distance, feels like a threat.</li>
+          <li><strong>You give too much for fear of losing.</strong> You please, you give in, you adapt, even when it costs you.</li>
+          <li><strong>Your peace depends on an outside response.</strong> Your mood goes up or down depending on how the other person treats you that day.</li>
+          <li><strong>It is hard to set boundaries.</strong> Saying “no” seems to put the bond at risk.</li>
+        </ul>
+
+        <p className="mb-4">Recognizing yourself in some of these does not mean you “have” anxious attachment like an illness. It means there is a pattern worth paying attention to.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What causes it</h2>
+
+        <p className="mb-4">It usually begins in bonds where affection was unpredictable: sometimes yes, sometimes no. A caregiver who was present but inconsistent, affection that depended on how you behaved, or later relationships where love felt uncertain.</p>
+
+        <p className="mb-4">You learned to watch over love instead of feeling it as safe.</p>
+
+        <p className="mb-4">That is not a character flaw. It was a way of adapting. The problem is that what once protected you can today keep you on constant alert, even with people who are trustworthy.</p>
+
+        <p className="mb-4">It can also be reactivated in adulthood: an infidelity, a painful breakup or a relationship with someone emotionally distant can intensify a pattern that already existed.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Is it anxious attachment, or a relationship that does not make you feel secure?</h2>
+
+        <p className="mb-4">This distinction matters. Sometimes insecurity does not come only from your history, but from what the relationship gives you today.</p>
+
+        <p className="mb-4">Ask yourself honestly:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Is the other person consistent between what they say and what they do?</li>
+          <li>Can you express a need without fear of retaliation, mockery or emotional punishment?</li>
+          <li>Do your doubts also appear with trustworthy people, or mostly with this one?</li>
+        </ul>
+
+        <p className="mb-4">If your alarm goes off in response to real behaviors of contempt, control, lies or silence used as punishment, it is not about “working on your attachment” and putting up with it. It is about protecting your well-being. If that is your situation, talking to a professional is especially important.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to start healing it</h2>
+
+        <p className="mb-4">Changing an attachment pattern does not happen with a decision made in one day. It is built with practice, and with relationships that give you different experiences. Here are some starting points:</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Learn to regulate yourself before you react.</strong> When you feel the urge to write, call or ask for reassurance, wait ten minutes. Breathe slowly, walk, drink water. The urgency usually fades on its own.</li>
+          <li><strong>Observe your fears without obeying them.</strong> Name them: “right now I am afraid they will leave me”. Feeling a fear does not make it a fact.</li>
+          <li><strong>Build a life of your own outside the relationship.</strong> Friendships, interests, routines that are yours. The more support you have, the less each silence weighs.</li>
+          <li><strong>Communicate needs calmly.</strong> Instead of “you never text me”, try “I feel calmer when I hear from you during the day; can we talk about that?”. Asking directly works better than testing the other person.</li>
+          <li><strong>Choose consistent relationships.</strong> Security is learned with people who do what they say, over time.</li>
+          <li><strong>Strengthen your self-esteem every day.</strong> Keep small promises to yourself, celebrate what you do well, speak to yourself the way you would to someone you love.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">An exercise for when you feel the anxiety rising</h2>
+
+        <p className="mb-4">The next time an unanswered message stirs you up inside, write on a piece of paper:</p>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>What is happening</strong> (facts only): “They haven't replied in three hours.”</li>
+          <li><strong>What story I am telling myself:</strong> “They don't care about me anymore.”</li>
+          <li><strong>What other explanations could exist:</strong> “They are in a meeting, out of battery, busy.”</li>
+          <li><strong>What I need right now:</strong> “To calm down and do something that is good for me.”</li>
+        </ol>
+
+        <p className="mb-4">It does not eliminate the fear, but it gives back something that anxious attachment usually takes away: the sense of choosing how to respond.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to seek professional support</h2>
+
+        <p className="mb-4">Therapy, especially therapy that works with relationships, can help you understand your history and practice safer ways of relating. Consider seeing someone if:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Your fear of abandonment leads you to behaviors that hurt you or damage your relationships.</li>
+          <li>Anxiety in your relationships interferes with your work or your rest.</li>
+          <li>You are in a relationship where you feel controlled, humiliated or afraid.</li>
+          <li>You notice the same patterns repeating again and again.</li>
+        </ul>
+
+        <p className="mb-4">If you are in danger or have thought about harming yourself, seek immediate help through your country's emergency number or a mental health line.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>Can anxious attachment change?</strong> Yes. Attachment styles are not a life sentence. With awareness, practice and relationships that offer security, many people develop calmer ways of relating.</p>
+
+        <p className="mb-4"><strong>Is it the same as being jealous or dependent?</strong> Not necessarily. It can include jealousy or a need for closeness, but the center is the fear of losing the bond, not wanting to control.</p>
+
+        <p className="mb-4"><strong>Does it only happen in romantic relationships?</strong> No. It can also appear in friendships, in the family or with important figures, although it is usually more noticeable in a couple.</p>
+
+        <p className="mb-4"><strong>How can I support someone with anxious attachment?</strong> By being consistent: doing what you say, letting them know when you will be late, and talking about needs without mockery. Patience helps, but your own boundaries are valid too.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">You are not intense for feeling.</p>
+
+        <p className="mb-4">Maybe you simply learned to love from fear.</p>
+
+        <p className="mb-4">And everything changes when you learn to love from security.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to start with yourself, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <p className="mb-4">To look more deeply at what your relationships reflect back to you, you can read <strong>Mirrors</strong>: <a href="https://payhip.com/b/lFxuV" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">See Mirrors</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/why-do-i-feel-empty" className="hover:text-[#c8964e]">Why do I feel empty?</a></li>
+          <li><a href="/en/blog/heal-emotional-wounds" className="hover:text-[#c8964e]">How to heal emotional wounds</a></li>
+          <li><a href="/en/blog/how-to-rebuild-self-esteem" className="hover:text-[#c8964e]">How to rebuild self-esteem after years of pain</a></li>
+          <li><a href="/en/blog/heal-emotional-abandonment" className="hover:text-[#c8964e]">How to heal emotional abandonment</a></li>
+        </ul>
+
+        </div>
       </>
     ),
 
