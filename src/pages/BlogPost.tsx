@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 
 import { posts } from "@/data/posts";
 import { useLanguage } from "@/context/LanguageContext";
+import ArticleBody from "@/components/blog/ArticleBody";
 
 type Lang = "es" | "en" | "fr" | "pt";
 
@@ -369,9 +370,7 @@ export default function BlogPost() {
 
           {/* CONTENT */}
 
-          <div className="text-gray-300 leading-relaxed whitespace-pre-line">
-            {content}
-          </div>
+          <ArticleBody key={`${post.slug.es}-${language}`} language={language}>{content}</ArticleBody>
 
           {/* CONVERSION CTA */}
 
@@ -386,7 +385,7 @@ export default function BlogPost() {
                 {ui.description}
               </p>
 
-              <p className="text-sm text-gray-500 mb-6">
+              <p className="text-sm text-gray-400 mb-6">
                 {ui.urgency}
               </p>
 

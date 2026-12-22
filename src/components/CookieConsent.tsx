@@ -6,25 +6,25 @@ const TEXTS = {
     body: "Usamos cookies de analítica para entender qué lecturas te ayudan y mejorar Drevaia. Solo se activan si aceptas.",
     accept: "Aceptar",
     reject: "Rechazar",
-    more: "Más información",
+    more: "Más información sobre las cookies",
   },
   en: {
     body: "We use analytics cookies to understand which readings help you and to improve Drevaia. They only turn on if you accept.",
     accept: "Accept",
     reject: "Decline",
-    more: "Learn more",
+    more: "Learn more about cookies",
   },
   fr: {
     body: "Nous utilisons des cookies d’analyse pour comprendre quelles lectures vous aident et améliorer Drevaia. Ils ne s’activent que si vous acceptez.",
     accept: "Accepter",
     reject: "Refuser",
-    more: "En savoir plus",
+    more: "En savoir plus sur les cookies",
   },
   pt: {
     body: "Usamos cookies de análise para entender quais leituras ajudam você e melhorar a Drevaia. Eles só são ativados se você aceitar.",
     accept: "Aceitar",
     reject: "Recusar",
-    more: "Saiba mais",
+    more: "Saiba mais sobre os cookies",
   },
 } as const;
 
@@ -74,7 +74,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => setConsent("granted")}
-            className="rounded-full bg-[#a07c3b] px-4 py-2 text-sm text-white hover:bg-[#8a6a31]"
+            className="rounded-full bg-[#8a6a31] px-4 py-2 text-sm text-white hover:bg-[#7d5f2c]"
           >
             {t.accept}
           </button>

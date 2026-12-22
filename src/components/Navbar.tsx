@@ -124,7 +124,7 @@ export function Navbar({ language }: Props) {
 
           <Link to="/" className="flex items-center gap-3 ml-2">
             <img
-              src="/assets/logo/logo-icon-azul.png"
+              src="/assets/logo/logo-icon-azul-192.webp"
               alt="Drevaia"
               className="h-9 md:h-10 w-auto"
             />
