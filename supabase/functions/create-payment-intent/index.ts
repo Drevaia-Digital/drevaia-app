@@ -32,7 +32,7 @@ async function loadCatalog(ids: string[]): Promise<CatalogRow[]> {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
   if (!supabaseUrl || !serviceKey) throw new Error('Servidor sin configurar')
 
-  const query = `id=in.(${ids.map((id) => `"${id}"`).join(',')})&select=id,title,price,currency`
+  const query = `id=in.(${ids.map((id) => `"${id}"`).join(',')})&status=eq.ready&select=id,title,price,currency`
   const res = await fetch(`${supabaseUrl}/rest/v1/books?${query}`, {
     headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
   })

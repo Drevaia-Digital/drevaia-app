@@ -13,9 +13,9 @@ serve(async (req) => {
 
   try {
     const url = new URL(req.url)
-    // Paginacion acotada: evita pedir tablas enteras con pageSize enorme o valores no numericos
+    // Paginacion acotada (max. 200 por pagina): evita pedir tablas enteras con pageSize enorme o valores no numericos
     const page = Math.min(Math.max(parseInt(url.searchParams.get('page') || '1') || 1, 1), 10000)
-    const pageSize = Math.min(Math.max(parseInt(url.searchParams.get('pageSize') || '10') || 10, 1), 50)
+    const pageSize = Math.min(Math.max(parseInt(url.searchParams.get('pageSize') || '10') || 10, 1), 200)
     const platform = (url.searchParams.get('platform') || '').slice(0, 40) || null
 
     // Usar SERVICE ROLE KEY (no requiere auth del cliente)
