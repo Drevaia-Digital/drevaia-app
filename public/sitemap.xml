@@ -233,6 +233,18 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <priority>0.8</priority>
 
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-rebuild-self-esteem"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/how-to-rebuild-self-esteem</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-rebuild-self-esteem"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
 </url>
 
@@ -243,6 +255,18 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <priority>0.8</priority>
 
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-abandonment"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/heal-emotional-abandonment</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-abandonment"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
 </url>
 
@@ -253,6 +277,18 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <priority>0.8</priority>
 
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-attract-cold-people"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/en/blog/why-do-i-attract-cold-people</loc>
+<lastmod>2026-12-21</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-attract-cold-people"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
 </url>
 

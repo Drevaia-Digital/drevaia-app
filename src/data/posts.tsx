@@ -1920,7 +1920,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "Cómo reconstruir la autoestima paso a paso | Drevaia",
+    en: "How to Rebuild Self-Esteem After Years of Pain | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -1963,7 +1966,7 @@ export const posts: Post[] = [
           <li><strong>Habla contigo como hablarías con alguien amado.</strong> No necesitas frases rosas; basta con ser justo y amable.</li>
           <li><strong>Celebra avances pequeños.</strong> Cumpliste algo, pediste ayuda, dijiste que no. Reconocerlo entrena al cerebro a notar lo que haces bien.</li>
           <li><strong>Aléjate de vínculos que te destruyen.</strong> No siempre es posible de inmediato; empieza por reducir la exposición y buscar apoyo.</li>
-          <li><strong>Haz promesas pequeñas y cúmple.</strong> Cada promesa cumplida contigo es una prueba de confianza hacia ti.</li>
+          <li><strong>Haz promesas pequeñas y cúmplelas.</strong> Cada promesa cumplida contigo es una prueba de confianza hacia ti.</li>
           <li><strong>Recuerda que tu valor no depende del rendimiento.</strong> No eres lo que logras ni lo que produces.</li>
           <li><strong>Rodéate de personas que te traten con respeto.</strong> La autoestima se reconstruye también en relaciones seguras.</li>
         </ol>
@@ -2059,8 +2062,135 @@ export const posts: Post[] = [
 
     en: (
       <>
-        <p className="mb-4">Self-esteem can be rebuilt.</p>
-        <p className="mb-4">Your value was never lost.</p>
+        <p className="mb-4">Self-esteem does not always break in a single day.</p>
+
+        <p className="mb-4">Sometimes it wears down slowly amid criticism, rejection, abandonment, comparisons and years of forgetting about yourself. A comment here, an absence there, and one day you discover that you speak to yourself with a harshness you would never allow anyone else.</p>
+
+        <p className="mb-4">But what was hurt can also be rebuilt. Not all at once or with mirror affirmations, but with small, sustained habits.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What is self-esteem and why does it get damaged?</h2>
+
+        <p className="mb-4">Self-esteem is the value you place on yourself: how you see yourself, how much you respect yourself and whether you feel you deserve care and love. It is not boasting or believing you are better than anyone; it is being able to recognize your worth without having to prove it constantly.</p>
+
+        <p className="mb-4">It forms mostly in the early stages of life, from how we were looked at and treated, and it keeps being shaped afterwards: at school, in relationships, at work. When those experiences involved criticism, comparison, indifference or rejection, the conclusion many people draw is: “the problem is me”.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Signs of damaged self-esteem</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>You feel you are never enough.</li>
+          <li>You compare yourself constantly and almost always come out behind.</li>
+          <li>It is hard to set boundaries.</li>
+          <li>You look for outside validation to feel good.</li>
+          <li>You speak to yourself harshly: “how stupid”, “you're no good at this”.</li>
+          <li>You sabotage good opportunities or turn them down before others can.</li>
+          <li>It is hard to accept compliments.</li>
+          <li>You apologize for existing or for taking up space.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Something important: it was not born with you</h2>
+
+        <p className="mb-4">Low self-esteem often was not born with you. It was learned in environments that did not know how to reflect your worth. And what is learned can also be unlearned.</p>
+
+        <p className="mb-4">That does not mean the responsibility for repairing it is yours “through your own fault”. It means you have the capacity to change the story you were told about yourself.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to start rebuilding it</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Question the inner voice that humiliates you.</strong> When a cruel phrase appears, ask: whose voice is this? Would I say it to someone I love?</li>
+          <li><strong>Speak to yourself the way you would to someone you love.</strong> You do not need rosy phrases; it is enough to be fair and kind.</li>
+          <li><strong>Celebrate small progress.</strong> You finished something, asked for help, said no. Recognizing it trains the brain to notice what you do well.</li>
+          <li><strong>Move away from relationships that destroy you.</strong> It is not always possible right away; begin by reducing exposure and looking for support.</li>
+          <li><strong>Make small promises and keep them.</strong> Every promise kept to yourself is proof of trust in yourself.</li>
+          <li><strong>Remember that your worth does not depend on performance.</strong> You are not what you achieve or what you produce.</li>
+          <li><strong>Surround yourself with people who treat you with respect.</strong> Self-esteem is also rebuilt in safe relationships.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">A two-week exercise: the log of what I did do</h2>
+
+        <p className="mb-4">Every night, write three lines:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Something I did today that went well, however small.</li>
+          <li>Something in which I treated myself kindly.</li>
+          <li>A boundary I respected or a need I listened to.</li>
+        </ul>
+
+        <p className="mb-4">After two weeks, read it again. Seeing the facts in writing weighs more than any encouraging phrase.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What tends to slow the process down</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Waiting to feel worthy before you start acting.</strong> It is usually the other way around: you act with respect toward yourself and the feeling comes later.</li>
+          <li><strong>Perfectionism.</strong> One bad day does not erase progress. Start again without punishing yourself.</li>
+          <li><strong>Comparing yourself with other people's self-esteem.</strong> What others show is not what they feel.</li>
+          <li><strong>Doing it only when the pain is very strong.</strong> Calm consistency works better.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What the harsh inner voice sounds like and how to answer it</h2>
+        <p className="mb-4">Damaged self-esteem tends to speak in absolute phrases: “I always fail”, “I never do anything right”, “nobody cares about me”. They feel like facts, but they are interpretations. One way to start separating them is to translate them into something more accurate:</p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Instead of “I always fail”: “this time it did not go as I expected, and I can see what to learn”.</li>
+          <li>Instead of “I'm no good at this”: “I haven't mastered it yet”.</li>
+          <li>Instead of “I'm a mess”: “today I made a mistake, and a mistake does not define me”.</li>
+        </ul>
+        <p className="mb-4">It is not about repeating positive phrases you do not believe. It is about being more precise and less cruel.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Self-esteem and boundaries: two things that are trained together</h2>
+        <p className="mb-4">Every time you say yes while meaning no, your body registers that your needs are worth less. Every time you say a calm “no”, it registers the opposite. That is why setting boundaries is one of the practices that help most in rebuilding self-esteem, even if it brings guilt at first.</p>
+        <p className="mb-4">Start with low-risk boundaries: an invitation you do not want to accept, a task that is not yours, an hour of rest that you decide to protect.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What to expect from the process</h2>
+        <p className="mb-4">There will be good days and days when the critical voice comes back strongly. That does not erase what you have gained: it is part of the path. Over time you usually notice that the voice takes longer to appear and that you recover sooner.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to ask for professional help</h2>
+
+        <p className="mb-4">Damaged self-esteem can be related to difficult experiences, anxiety or depression, and therapy is a very valuable help. Consider seeing someone if:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Your thoughts about yourself are constantly cruel or hopeless.</li>
+          <li>You lived through mistreatment, humiliation or violence.</li>
+          <li>You self-harm or have thought about doing so.</li>
+          <li>Self-criticism affects your work, your relationships or your rest.</li>
+        </ul>
+
+        <p className="mb-4">If you have thought about harming yourself, seek help now: call your country's emergency number or a mental health line.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>Can self-esteem be rebuilt in adulthood?</strong> Yes. It is slower when the wound is old, but the brain keeps learning from new experiences at any age.</p>
+
+        <p className="mb-4"><strong>How long does it take?</strong> There is no figure. Small changes are usually noticeable within weeks; deeper ones, within months or years.</p>
+
+        <p className="mb-4"><strong>Do positive affirmations work?</strong> They can help some people if they are believable to you. When they sound false, it usually works better to rely on concrete facts: what you did do.</p>
+
+        <p className="mb-4"><strong>Is it the same as ego or vanity?</strong> No. Healthy self-esteem does not need superiority; it is based on respect for yourself and for others.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">You do not need to become someone else to deserve love.</p>
+
+        <p className="mb-4">Maybe you only need to stop looking at yourself through eyes that were not yours.</p>
+
+        <p className="mb-4">And begin to see yourself truthfully.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to begin gently, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/heal-emotional-wounds" className="hover:text-[#c8964e]">How to heal emotional wounds</a></li>
+          <li><a href="/en/blog/anxious-attachment-signs" className="hover:text-[#c8964e]">Anxious attachment: signs and healing</a></li>
+          <li><a href="/en/blog/heal-emotional-abandonment" className="hover:text-[#c8964e]">How to heal emotional abandonment</a></li>
+          <li><a href="/en/blog/how-to-reconnect-with-yourself" className="hover:text-[#c8964e]">How to reconnect with yourself</a></li>
+        </ul>
+
+        </div>
       </>
     ),
 
@@ -2103,7 +2233,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "Cómo sanar el abandono emocional: guía | Drevaia",
+    en: "How to Heal Emotional Abandonment: a Guide | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -2164,7 +2297,7 @@ export const posts: Post[] = [
           <li>Guárdala y léela de nuevo cuando vuelva esa sensación.</li>
         </ol>
 
-        <p className="mb-4">Si es demasiado intenso, deténte y pide acompañamiento.</p>
+        <p className="mb-4">Si es demasiado intenso, detente y pide acompañamiento.</p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Cuando se activa la herida</h2>
         <p className="mb-4">Suele activarse con detalles: un mensaje sin respuesta durante horas, un tono distinto, un plan cancelado. De pronto el cuerpo reacciona como si hubiera una amenaza grande: el corazón se acelera, la mente arma escenarios y sientes ganas de escribir veinte mensajes o de desaparecer.</p>
@@ -2244,8 +2377,137 @@ export const posts: Post[] = [
 
     en: (
       <>
-        <p className="mb-4">Emotional abandonment often starts inside.</p>
-        <p className="mb-4">Healing means choosing reciprocal love.</p>
+        <p className="mb-4">Emotional abandonment does not always happen when someone leaves.</p>
+
+        <p className="mb-4">Sometimes it happens when someone stays… but is never truly with you. And it also happens when you learned to abandon yourself so that others would not leave you.</p>
+
+        <p className="mb-4">If you recognize yourself in this, this article does not aim to give you a magic formula. It aims to help you put a name to what you lived through and to begin taking safer steps.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What is emotional abandonment?</h2>
+
+        <p className="mb-4">It is the experience of not receiving emotional presence when you needed it: no one listened to you, validated you or responded to what you felt. It can happen in childhood, with caregivers who were there but did not accompany you, or in adult relationships with cold, inconsistent or absent bonds.</p>
+
+        <p className="mb-4">It does not need a dramatic event. Often it is a sum of small absences: the conversation that never happened, the “it's not that big a deal”, the silence when you most needed words.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common signs</h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Intense fear of being left.</li>
+          <li>A need for constant approval.</li>
+          <li>Tolerating emotional crumbs and being grateful for them.</li>
+          <li>Anxiety when someone pulls away.</li>
+          <li>Feeling insufficient and “too much” at the same time.</li>
+          <li>Abandoning yourself to please: staying quiet about what you feel, always giving in.</li>
+          <li>Difficulty asking for help or accepting care.</li>
+          <li>Choosing relationships where you have to make an effort to be seen.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How it is lived from the inside</h2>
+
+        <p className="mb-4">Someone who grew up with emotional abandonment usually learns two things: that their needs are a bother and that love has to be earned. As an adult, this can show up in two opposite ways: clinging to people for fear of losing them, or avoiding closeness so as not to depend on anyone.</p>
+
+        <p className="mb-4">Both are ways of protecting yourself. Neither is a character flaw.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to start healing</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Acknowledge that it hurt.</strong> Without minimizing it or comparing it to other pain. What you lived counts.</li>
+          <li><strong>Stop normalizing cold relationships.</strong> Ask whether what you receive is presence or only promises.</li>
+          <li><strong>Learn to give yourself what you ask for outside.</strong> Attention, listening, time. It does not replace other people, but it keeps you from depending on them to feel seen.</li>
+          <li><strong>Set limits on inconsistent love.</strong> You can care for someone and still not accept that they appear and disappear.</li>
+          <li><strong>Strengthen your inner worth.</strong> Keep what you promise yourself, respect your needs, celebrate what you do.</li>
+          <li><strong>Look for reciprocal relationships.</strong> Reciprocity shows in sustained actions, not in speeches.</li>
+          <li><strong>Allow yourself to be cared for.</strong> At first it may feel strange. Go little by little.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Something key</h2>
+
+        <p className="mb-4">Healing emotional abandonment is not about ceasing to love. It is about ceasing to chase love where there was never real presence.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">An exercise: the letter to the part of you that waited</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Remember a situation in which you needed someone and they were not there.</li>
+          <li>Write a letter to yourself in that moment: what you felt, what you needed.</li>
+          <li>Answer the way someone who cares for you would: “I see you. You were not exaggerating. You deserved presence.”</li>
+          <li>Keep it and read it again when that feeling returns.</li>
+        </ol>
+
+        <p className="mb-4">If it is too intense, stop and ask for support.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When the wound is triggered</h2>
+        <p className="mb-4">It is usually triggered by details: a message unanswered for hours, a different tone, a cancelled plan. Suddenly the body reacts as if there were a big threat: your heart speeds up, your mind builds scenarios and you feel like writing twenty messages or disappearing.</p>
+        <p className="mb-4">That moment can be worked with. Some ideas:</p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Name what is happening:</strong> “my fear of being left has been triggered”.</li>
+          <li><strong>Wait before acting:</strong> twenty minutes of space, a walk, slow breathing.</li>
+          <li><strong>Separate facts from interpretations:</strong> what do I know for certain and what am I assuming?</li>
+          <li><strong>Afterwards, if the relationship is safe, express what you need</strong> with a simple sentence: “I felt uneasy when you did not reply, can we talk about it?”.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Asking for what you need, in simple sentences</h2>
+        <p className="mb-4">Someone who learned that their needs are a bother usually asks in roundabout ways, with apologies, or does not ask at all. Practicing short, clear sentences helps asking stop feeling like a threat:</p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>“I need you to listen to me for a few minutes, not to give me a solution.”</li>
+          <li>“It would help me to know whether you will be able to come, even if the answer is no.”</li>
+          <li>“When you disappear without telling me, I get uneasy. I would prefer you to tell me something.”</li>
+        </ul>
+        <p className="mb-4">There is no guarantee that the other person will respond as you hope, but the response you receive gives you valuable information about that relationship.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What to expect from the process</h2>
+        <p className="mb-4">Healing emotional abandonment is not linear. There will be weeks when you feel solid and others when a small situation brings back the old fear. It does not mean you have gone backwards: it means the wound is still sensitive and that you now have more tools to tend it.</p>
+        <p className="mb-4">When childhood stories are involved, doing it with therapeutic support is usually safer and easier to bear.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to ask for professional help</h2>
+
+        <p className="mb-4">Emotional abandonment leaves deep marks, and therapy can be decisive. Seek support if:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Memories or emotions overwhelm you.</li>
+          <li>You repeat relationships that hurt you.</li>
+          <li>You feel intense fear or panic when others pull away.</li>
+          <li>There is persistent sadness, hopelessness or isolation.</li>
+          <li>You lived through mistreatment, serious neglect or violence.</li>
+        </ul>
+
+        <p className="mb-4">If you have thought about harming yourself, seek help now: call your country's emergency number or a mental health line.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>Is emotional abandonment the same as anxious attachment?</strong> No. Emotional abandonment is a lived experience; anxious attachment is a relationship pattern that can arise from it, though not always.</p>
+
+        <p className="mb-4"><strong>Can I heal it if it happened in childhood?</strong> Yes. It does not change what happened, but you can change how it affects you today, especially with support.</p>
+
+        <p className="mb-4"><strong>How do I know if my partner is emotionally abandoning me?</strong> If you feel alone while being accompanied, your needs are frequently dismissed and important conversations are avoided, it is worth talking about. If nothing changes or there is contempt or control, look for support.</p>
+
+        <p className="mb-4"><strong>Does healing mean forgiving?</strong> Not necessarily. You can heal without reconciling or justifying what happened.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">You were not hard to love.</p>
+
+        <p className="mb-4">You only looked for warmth in cold places.</p>
+
+        <p className="mb-4">And you deserve to learn the difference.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to begin gently, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/anxious-attachment-signs" className="hover:text-[#c8964e]">Anxious attachment: signs and healing</a></li>
+          <li><a href="/en/blog/how-to-rebuild-self-esteem" className="hover:text-[#c8964e]">How to rebuild self-esteem after years of pain</a></li>
+          <li><a href="/en/blog/heal-emotional-wounds" className="hover:text-[#c8964e]">How to heal emotional wounds</a></li>
+          <li><a href="/en/blog/why-do-i-attract-cold-people" className="hover:text-[#c8964e]">Why do I attract cold people?</a></li>
+        </ul>
+
+        </div>
       </>
     ),
 
@@ -2288,7 +2550,10 @@ export const posts: Post[] = [
 
   seoTitle: {
     es: "¿Por qué atraigo personas frías? Rompe el patrón | Drevaia",
+    en: "Why Do I Attract Emotionally Cold People? | Drevaia",
   },
+
+  translated: { en: true },
 
   content: {
     es: (
@@ -2422,8 +2687,130 @@ export const posts: Post[] = [
 
     en: (
       <>
-        <p className="mb-4">You may be repeating familiar emotional patterns.</p>
-        <p className="mb-4">Healing means choosing consistency.</p>
+        <p className="mb-4">You do not always attract cold people.</p>
+
+        <p className="mb-4">Sometimes you recognize as familiar what once hurt you. And the nervous system often confuses intensity, distance or uncertainty with love.</p>
+
+        <p className="mb-4">If you wonder why you keep ending up with people who give little, take a long time to reply or disappear when you need them most, this read is for you. Not to blame you: to help you see the pattern and choose differently.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Do you attract cold people, or do you choose them without realizing it?</h2>
+
+        <p className="mb-4">It is not magic or bad luck. Nor is what others do your fault. But there is something that can be observed: we tend to be drawn to what feels familiar, even when it hurts us.</p>
+
+        <p className="mb-4">If you grew up earning affection through effort, or receiving it only now and then, a relationship where you have to chase the other person can feel like “chemistry”. And a person who is available and consistent can feel boring. Not because they are, but because your body does not yet recognize them as love.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Common reasons you repeat this pattern</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>You normalized inconsistent affection.</strong> If care came sometimes yes and sometimes no, you learned to wait and settle.</li>
+          <li><strong>You confuse chasing with loving.</strong> The anxiety of waiting for a reply feels intense, and intensity gets mistaken for passion.</li>
+          <li><strong>You feel you must earn affection.</strong> So you try harder with the person who gives less.</li>
+          <li><strong>Emotional availability seems boring to you.</strong> Calm feels strange when you were used to being on alert.</li>
+          <li><strong>Your self-esteem tolerates less than you deserve.</strong> You accept crumbs because you believe that is all there is.</li>
+          <li><strong>You try to repair old wounds in new relationships.</strong> You hope that someone who could not give you what you need will give it now.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Signs that a relationship is emotionally cold</h2>
+
+        <p className="mb-4">It is not about labeling or diagnosing anyone; it is about looking at behaviors:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Constant inconsistency: close one day, absent the next.</li>
+          <li>They avoid deep conversations or change the subject.</li>
+          <li>They give emotional crumbs and expect you to be grateful.</li>
+          <li>They only show up when it suits them.</li>
+          <li>They make you doubt the obvious (“you're exaggerating”).</li>
+          <li>Your needs are always “too much”.</li>
+          <li>After talking to them, you are left with more doubts than before.</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Cold is not the same as harmful</h2>
+
+        <p className="mb-4">Some people are distant because they learned to protect themselves, and some relationships can be talked through and improved. But if there is contempt, humiliation, control, repeated lies or punishment through silence, it is no longer just coldness: it is a dynamic that can harm you, and it is wise to seek professional support or the support of people you trust.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">How to break the pattern</h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-300">
+          <li><strong>Work on your personal worth.</strong> The clearer you are about what you deserve, the less room there is for what diminishes you.</li>
+          <li><strong>Learn to tolerate calm, not just intensity.</strong> If someone is consistent and it makes you uneasy, try staying with the unease instead of running from it.</li>
+          <li><strong>Observe facts, not promises.</strong> For three months, pay attention to what they do, not to what they say they will do.</li>
+          <li><strong>Step back from the ambiguous.</strong> If every week you ask yourself “what are we?”, you already have part of the answer.</li>
+          <li><strong>Choose reciprocity.</strong> Look for someone who gives as much as they receive, without you having to ask for everything.</li>
+          <li><strong>Heal earlier wounds of abandonment.</strong> As long as you do not, you will tend to repeat similar stories.</li>
+          <li><strong>Give yourself time between one relationship and the next.</strong> Learning to be with yourself keeps you from seeking someone just to fill a gap.</li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">An exercise before starting or continuing a relationship</h2>
+
+        <p className="mb-4">Answer in writing:</p>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>How do I feel after being with this person: calmer or more uneasy?</li>
+          <li>Do their actions match their words?</li>
+          <li>Am I putting in more effort than they are?</li>
+          <li>Can I express a need without fear?</li>
+          <li>If a friend told me about this relationship, what would I say to them?</li>
+        </ul>
+
+        <p className="mb-4">There is no right answer; it is for looking honestly.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">An example of what the pattern looks like</h2>
+        <p className="mb-4">Imagine you meet someone who at first writes a lot and suddenly takes days to reply. When they reappear, they are warm, and you feel great relief. That relief looks like love, but it is actually the rest from the anxiety that the same situation produced. Over time, the relationship becomes organized around waiting, interpreting and waiting again.</p>
+        <p className="mb-4">Noticing the difference between relief and well-being is one of the most useful clues: well-being is stable, while relief comes after tension.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">What changes when you choose differently</h2>
+        <p className="mb-4">At first, a consistent person may seem to you “without spark”. That boredom is often the nervous system missing the alert. If you stay long enough, it is possible that the calm stops feeling boring and begins to feel safe. Give that transition a few weeks before deciding whether there is chemistry or just habit.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Questions to ask yourself if you are already in a relationship like this</h2>
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-300">
+          <li>Which part of me keeps waiting and which part is already tired?</li>
+          <li>What would I tell a friend who was in my place?</li>
+          <li>Can I talk about this with the other person without them making me feel I am exaggerating?</li>
+          <li>What do I need in order to decide calmly, without urgency?</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">When it is a good idea to ask for professional help</h2>
+
+        <p className="mb-4">If you notice that you repeat relationships that hurt you, or that anxiety in your relationships overwhelms you, therapy can help you understand the pattern and build safer relationships. The same applies if you live or lived through humiliation, control, violence or fear in a relationship.</p>
+
+        <p className="mb-4">If you are in danger, call your country's emergency number now. If you have thought about harming yourself, seek immediate help through a mental health line.</p>
+
+        <p className="mb-4">This article is for information only and does not replace the care of a health professional.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Frequently asked questions</h2>
+
+        <p className="mb-4"><strong>Why am I attracted to people who do not commit?</strong> Often because uncertainty reproduces a familiar dynamic and anxiety gets mistaken for attraction.</p>
+
+        <p className="mb-4"><strong>Is it my fault that I attract this kind of person?</strong> No. What others do is not your responsibility. You can, however, review what kinds of relationships you choose and what you tolerate.</p>
+
+        <p className="mb-4"><strong>Can I stop repeating the pattern?</strong> Yes, with awareness, boundaries and, often, therapeutic support. It is usually a gradual process.</p>
+
+        <p className="mb-4"><strong>How do I recognize someone who is emotionally available?</strong> They are consistent, communicate clearly, respect your boundaries and their actions match their words, even when it is uncomfortable.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Drevaia closing</h2>
+
+        <p className="mb-4">You do not attract cold people because you are worth little.</p>
+
+        <p className="mb-4">Maybe you simply learned to call what hurt “love”.</p>
+
+        <p className="mb-4">And today you can learn something new.</p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">Next step</h2>
+
+        <p className="mb-4">If you want to begin gently, download Drevaia's free ebook: <a href="/en/empieza" className="underline decoration-[#c8964e]/60 hover:text-[#c8964e]">Get the free book</a>.</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-gray-400">
+
+          <p className="mb-2 text-sm uppercase tracking-wide">You may also resonate with</p>
+
+        <ul className="space-y-1">
+          <li><a href="/en/blog/anxious-attachment-signs" className="hover:text-[#c8964e]">Anxious attachment: signs and healing</a></li>
+          <li><a href="/en/blog/heal-emotional-abandonment" className="hover:text-[#c8964e]">How to heal emotional abandonment</a></li>
+          <li><a href="/en/blog/how-to-rebuild-self-esteem" className="hover:text-[#c8964e]">How to rebuild self-esteem after years of pain</a></li>
+          <li><a href="/en/blog/heal-emotional-wounds" className="hover:text-[#c8964e]">How to heal emotional wounds</a></li>
+        </ul>
+
+        </div>
       </>
     ),
 
