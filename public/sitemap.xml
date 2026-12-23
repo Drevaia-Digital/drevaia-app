@@ -103,6 +103,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-empty"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-me-sinto-vazio"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-je-me-sens-vide"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
 </url>
 
@@ -115,6 +116,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-empty"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-me-sinto-vazio"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-je-me-sens-vide"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
 </url>
 
@@ -127,6 +129,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-empty"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-me-sinto-vazio"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-je-me-sens-vide"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/pourquoi-je-me-sens-vide</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-empty"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-me-sinto-vazio"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-je-me-sens-vide"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-vacio"/>
 </url>
 
@@ -139,6 +155,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/living-on-autopilot"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/viver-no-automatico"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/vivre-en-mode-automatique"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
 </url>
 
@@ -151,6 +168,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/living-on-autopilot"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/viver-no-automatico"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/vivre-en-mode-automatique"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
 </url>
 
@@ -163,6 +181,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/living-on-autopilot"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/viver-no-automatico"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/vivre-en-mode-automatique"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/vivre-en-mode-automatique</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/living-on-autopilot"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/viver-no-automatico"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/vivre-en-mode-automatique"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/vivir-en-automatico"/>
 </url>
 
@@ -175,6 +207,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-wounds"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-feridas-emocionais"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-blessures-emotionnelles"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
 </url>
 
@@ -187,6 +220,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-wounds"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-feridas-emocionais"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-blessures-emotionnelles"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
 </url>
 
@@ -199,6 +233,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-wounds"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-feridas-emocionais"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-blessures-emotionnelles"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/guerir-blessures-emotionnelles</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-wounds"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-feridas-emocionais"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-blessures-emotionnelles"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-sanar-heridas-emocionales"/>
 </url>
 
@@ -211,6 +259,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-lost"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-me-sinto-perdido"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-je-me-sens-perdu"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
 </url>
 
@@ -223,6 +272,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-lost"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-me-sinto-perdido"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-je-me-sens-perdu"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
 </url>
 
@@ -235,6 +285,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-lost"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-me-sinto-perdido"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-je-me-sens-perdu"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/pourquoi-je-me-sens-perdu</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-feel-lost"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-me-sinto-perdido"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-je-me-sens-perdu"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-me-siento-perdido"/>
 </url>
 
@@ -247,6 +311,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-reconnect-with-yourself"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/como-se-reconectar-consigo"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/comment-se-reconnecter-a-soi"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
 </url>
 
@@ -259,6 +324,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-reconnect-with-yourself"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/como-se-reconectar-consigo"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/comment-se-reconnecter-a-soi"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
 </url>
 
@@ -271,6 +337,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-reconnect-with-yourself"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/como-se-reconectar-consigo"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/comment-se-reconnecter-a-soi"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/comment-se-reconnecter-a-soi</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-reconnect-with-yourself"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/como-se-reconectar-consigo"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/comment-se-reconnecter-a-soi"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconectar-contigo-mismo"/>
 </url>
 
@@ -283,6 +363,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/anxious-attachment-signs"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/sinais-apego-ansioso"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/signes-attachement-anxieux"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
 </url>
 
@@ -295,6 +376,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/anxious-attachment-signs"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/sinais-apego-ansioso"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/signes-attachement-anxieux"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
 </url>
 
@@ -307,6 +389,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/anxious-attachment-signs"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/sinais-apego-ansioso"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/signes-attachement-anxieux"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/signes-attachement-anxieux</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/anxious-attachment-signs"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/sinais-apego-ansioso"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/signes-attachement-anxieux"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/apego-ansioso-senales"/>
 </url>
 
@@ -319,6 +415,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-rebuild-self-esteem"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/como-reconstruir-autoestima"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/comment-reconstruire-estime-de-soi"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
 </url>
 
@@ -331,6 +428,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-rebuild-self-esteem"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/como-reconstruir-autoestima"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/comment-reconstruire-estime-de-soi"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
 </url>
 
@@ -343,6 +441,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-rebuild-self-esteem"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/como-reconstruir-autoestima"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/comment-reconstruire-estime-de-soi"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/comment-reconstruire-estime-de-soi</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/how-to-rebuild-self-esteem"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/como-reconstruir-autoestima"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/comment-reconstruire-estime-de-soi"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/como-reconstruir-autoestima"/>
 </url>
 
@@ -355,6 +467,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-abandonment"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-abandono-emocional"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-abandon-emocional"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
 </url>
 
@@ -367,6 +480,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-abandonment"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-abandono-emocional"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-abandon-emocional"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
 </url>
 
@@ -379,6 +493,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-abandonment"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-abandono-emocional"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-abandon-emocional"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/guerir-abandon-emocional</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/heal-emotional-abandonment"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/curar-abandono-emocional"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/guerir-abandon-emocional"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/sanar-abandono-emocional"/>
 </url>
 
@@ -391,6 +519,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-attract-cold-people"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-atraio-pessoas-frias"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-jattire-des-personnes-froides"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
 </url>
 
@@ -403,6 +532,7 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-attract-cold-people"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-atraio-pessoas-frias"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-jattire-des-personnes-froides"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
 </url>
 
@@ -415,6 +545,20 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-attract-cold-people"/>
 <xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-atraio-pessoas-frias"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-jattire-des-personnes-froides"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
+</url>
+
+<url>
+<loc>https://drevaia.com/fr/blog/pourquoi-jattire-des-personnes-froides</loc>
+<lastmod>2026-12-22</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/blog/why-do-i-attract-cold-people"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/blog/por-que-atraio-pessoas-frias"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/blog/pourquoi-jattire-des-personnes-froides"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/blog/por-que-atraigo-personas-frias"/>
 </url>
 
