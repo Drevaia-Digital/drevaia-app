@@ -10,7 +10,7 @@ interface SeoProps {
 export function Seo({
   title,
   description,
-  image = 'https://drevaia.com/og-cover.jpg',
+  image = 'https://drevaia.com/logo.png',
   canonical,
 }: SeoProps) {
   const siteTitle = `${title} | Drevaia`;
