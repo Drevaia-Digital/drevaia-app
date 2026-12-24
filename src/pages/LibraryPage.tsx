@@ -376,6 +376,16 @@ export default function LibraryPage() {
           name="description"
           content={LIBRARY_DESCRIPTIONS[language as keyof typeof LIBRARY_DESCRIPTIONS] ?? LIBRARY_DESCRIPTIONS.es}
         />
+        <link rel="canonical" href={`https://drevaia.com/${language}/library`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Drevaia Digital" />
+        <meta property="og:title" content={pageTitle} />
+        <meta
+          property="og:description"
+          content={LIBRARY_DESCRIPTIONS[language as keyof typeof LIBRARY_DESCRIPTIONS] ?? LIBRARY_DESCRIPTIONS.es}
+        />
+        <meta property="og:url" content={`https://drevaia.com/${language}/library`} />
+        <meta property="og:image" content="https://drevaia.com/logo.png" />
       </Helmet>
 
       {/* TOP */}
