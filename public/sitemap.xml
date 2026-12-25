@@ -640,4 +640,60 @@ xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <priority>0.5</priority>
 </url>
 
+<!-- EMPIEZA / LEAD MAGNET ES -->
+<url>
+<loc>https://drevaia.com/es/empieza</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/empieza"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/empieza"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/empieza"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/empieza"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/empieza"/>
+</url>
+
+<!-- EMPIEZA / LEAD MAGNET EN -->
+<url>
+<loc>https://drevaia.com/en/empieza</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.85</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/empieza"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/empieza"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/empieza"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/empieza"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/empieza"/>
+</url>
+
+<!-- EMPIEZA / LEAD MAGNET FR -->
+<url>
+<loc>https://drevaia.com/fr/empieza</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.85</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/empieza"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/empieza"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/empieza"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/empieza"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/empieza"/>
+</url>
+
+<!-- EMPIEZA / LEAD MAGNET PT -->
+<url>
+<loc>https://drevaia.com/pt/empieza</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.85</priority>
+
+<xhtml:link rel="alternate" hreflang="es" href="https://drevaia.com/es/empieza"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://drevaia.com/en/empieza"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://drevaia.com/fr/empieza"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://drevaia.com/pt/empieza"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://drevaia.com/es/empieza"/>
+</url>
+
 </urlset>
