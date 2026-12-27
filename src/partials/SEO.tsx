@@ -11,6 +11,8 @@ interface SEOProps {
   language?: string;
   noIndex?: boolean;
   structuredData?: object;
+  /** Idiomas en los que esta página existe de verdad. Si se omite: es, en, fr y pt (comportamiento anterior). */
+  alternateLanguages?: string[];
 }
 
 export function SEO({
@@ -24,7 +26,9 @@ export function SEO({
   language = 'es',
   noIndex = false,
   structuredData,
+  alternateLanguages,
 }: SEOProps) {
+  const alternateKey = alternateLanguages?.join(',') ?? '';
   useEffect(() => {
     // Update document title
     document.title = title;
@@ -88,13 +92,22 @@ export function SEO({
       canonical.setAttribute('href', canonicalUrl);
     }
 
-// Add hreflang alternates
-const hreflangs = [
-  { lang: 'es', url: canonicalUrl?.replace(/\/(es|en|fr|pt)\//, '/es/') },
-  { lang: 'en', url: canonicalUrl?.replace(/\/(es|en|fr|pt)\//, '/en/') },
-  { lang: 'fr', url: canonicalUrl?.replace(/\/(es|en|fr|pt)\//, '/fr/') },
-  { lang: 'pt', url: canonicalUrl?.replace(/\/(es|en|fr|pt)\//, '/pt/') },
-];
+// Add hreflang alternates (solo los idiomas que existen para esta página)
+const available = alternateKey ? alternateKey.split(',') : ['es', 'en', 'fr', 'pt'];
+const hreflangs = ['es', 'en', 'fr', 'pt']
+  .filter((lang) => available.includes(lang))
+  .map((lang) => ({
+    lang,
+    url: canonicalUrl?.replace(/\/(es|en|fr|pt)\//, `/${lang}/`),
+  }));
+
+// quita alternates de idiomas que no existen para esta página
+document
+  .querySelectorAll('link[rel="alternate"][hreflang]')
+  .forEach((el) => {
+    const code = el.getAttribute('hreflang') || '';
+    if (code !== 'x-default' && !available.includes(code)) el.remove();
+  });
 
 hreflangs.forEach(({ lang, url }) => {
   if (!url) return;
@@ -114,6 +127,7 @@ hreflangs.forEach(({ lang, url }) => {
 });
 
 // x-default
+const defaultLang = available.includes('es') ? 'es' : available[0];
 let xDefault = document.querySelector(
   'link[hreflang="x-default"]'
 ) as HTMLLinkElement;
@@ -127,7 +141,7 @@ if (!xDefault) {
 
 xDefault.setAttribute(
   'href',
-  canonicalUrl?.replace(/\/(es|en|fr|pt)\//, '/es/') || ''
+  canonicalUrl?.replace(/\/(es|en|fr|pt)\//, `/${defaultLang}/`) || ''
 );
 
     // Update language
@@ -149,7 +163,7 @@ xDefault.setAttribute(
     return () => {
       // Optional: cleanup meta tags on unmount
     };
-  }, [title, description, keywords, author, ogImage, ogType, canonicalUrl, language, noIndex, structuredData]);
+  }, [title, description, keywords, author, ogImage, ogType, canonicalUrl, language, noIndex, structuredData, alternateKey]);
 
   return null;
 }
