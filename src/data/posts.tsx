@@ -2375,7 +2375,7 @@ export const posts: Post[] = [
   },
 
   description: {
-    es: "Reconectar contigo no es volverte otra persona, es regresar. 7 pasos prácticos y una rutina de 10 minutos para empezar hoy.",
+    es: "Reconectar con uno mismo no es volverte otra persona, es regresar. 7 pasos prácticos y una rutina de 10 minutos para empezar hoy.",
     en: "Reconnecting with yourself isn't becoming someone else; it's coming back. Simple practices to start listening to yourself again.",
     fr: "Se reconnecter à soi, ce n'est pas devenir quelqu'un d'autre, c'est revenir. Des pratiques simples pour recommencer à vous écouter.",
     pt: "Reconectar-se consigo não é virar outra pessoa, é voltar. Práticas simples para voltar a se escutar.",
