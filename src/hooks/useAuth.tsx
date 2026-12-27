@@ -10,7 +10,8 @@ interface AuthContextType {
   profile: Profile | null;
   isLoading: boolean;
   isAuthenticated: boolean;
-  signUp: (email: string, password: string, fullName?: string) => Promise<void>;
+  /** needsConfirmation: true si falta abrir el correo de confirmación. */
+  signUp: (email: string, password: string, language?: string) => Promise<{ needsConfirmation: boolean }>;
   signIn: (email: string, password: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -33,19 +34,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        loadProfile(session.user.id);
+        loadProfile(session.user);
       }
       setIsLoading(false);
     });
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
+      (_event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
         
         if (session?.user) {
-          await loadProfile(session.user.id);
+          // Fuera del aviso de Supabase: consultar la base de datos aquí dentro puede bloquear el acceso.
+          const { user } = session;
+          setTimeout(() => loadProfile(user), 0);
         } else {
           setProfile(null);
         }
@@ -57,19 +60,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  const loadProfile = async (userId: string) => {
+  const loadProfile = async (user: User) => {
     try {
-      const profile = await authService.getProfile(userId);
+      const profile = await authService.ensureProfile(user);
       setProfile(profile);
     } catch (error) {
       console.error('Error loading profile:', error);
     }
   };
 
-  const signUp = async (email: string, password: string, fullName?: string) => {
+  const signUp = async (email: string, password: string, language?: string) => {
     setIsLoading(true);
     try {
-      await authService.signUp({ email, password, fullName });
+      const { session } = await authService.signUp({ email, password, language });
+      return { needsConfirmation: !session };
     } finally {
       setIsLoading(false);
     }
@@ -117,7 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refreshProfile = async () => {
     if (user) {
-      await loadProfile(user.id);
+      await loadProfile(user);
     }
   };
 

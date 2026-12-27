@@ -1,3 +1,4 @@
+import './recovery'; // debe ir antes de crear el cliente: lee el enlace de recuperación
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = "https://hkjiqihczalnekzuwjtw.supabase.co";
