@@ -44,3 +44,13 @@ npm run test:seo        # pruebas del generador (datos de ejemplo en scripts/pre
 npm run books:refresh   # (opcional) guarda una copia local en prerender/books.json
 BOOKS_JSON=scripts/prerender/__fixtures__/books.sample.json npm run build   # prueba local con datos de ejemplo
 ```
+
+## Direcciones inexistentes (404 real)
+
+`scripts/prerender/routes.mjs` es el último paso del build. Genera `dist/404.html` y `dist/_redirects`, de modo que una URL
+que no existe devuelve código 404 en lugar de la portada con código 200.
+
+- **Ruta nueva sin prerender:** añadirla a `PUBLIC_ROUTES` o `PRIVATE_ROUTES` (`noindex`). `npm run test:seo` falla si falta.
+- **Libros:** si el build no puede leer Supabase, sus fichas siguen respondiendo como SPA, pero no entran en el sitemap.
+  Aparece un AVISO en el registro del despliegue: hay que volver a desplegar.
+- **Libro nuevo:** hace falta un despliegue para que su dirección directa responda 200.

@@ -153,7 +153,7 @@ export function AuthPage({ t, language, mode }: any) {
         <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-amber-500/20 rounded-full blur-[120px] animate-pulse" />
       </div>
 
-      <SEO title="Auth" description="Auth Drevaia" language={currentLang} />
+      <SEO title="Auth" description="Auth Drevaia" language={currentLang} noIndex />
       <Navigation />
 
       <main className="pt-24 pb-16 relative z-10">

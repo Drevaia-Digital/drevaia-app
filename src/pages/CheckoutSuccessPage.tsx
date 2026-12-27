@@ -27,7 +27,7 @@ export function CheckoutSuccessPage({ t, language }: CheckoutSuccessPageProps) {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <SEO title={`${labels.title} | Drevaia Digital`} description={labels.description} language={language} />
+      <SEO title={`${labels.title} | Drevaia Digital`} description={labels.description} language={language} noIndex />
       <Navigation />
       <main className="flex items-center justify-center min-h-[70vh] py-16">
         <div className="max-w-xl mx-auto px-4 text-center">

@@ -40,5 +40,8 @@ jobs:
         run: npm run lint
         continue-on-error: true
 
+      - name: Pruebas SEO
+        run: npm run test:seo
+
       - name: Production build
         run: npm run build

@@ -112,6 +112,8 @@ export default function GalleryDetailPage() {
           {(post.title || post.caption).slice(0, 60)} | {copy.heading}
         </title>
 
+        <link rel="canonical" href={`https://drevaia.com/gallery/${post.id}`} />
+
         <meta
           property="og:url"
           content={`https://drevaia.com/gallery/${post.id}`}

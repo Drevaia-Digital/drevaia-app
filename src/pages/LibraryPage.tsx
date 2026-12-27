@@ -539,7 +539,7 @@ export default function LibraryPage() {
                   path: `/${language}/library`,
                   meta: { target: "lead_magnet_bzn24" },
                 });
-                navigate(`/${language}/lead-magnet`);
+                navigate(`/${language}/empieza`);
               }}
               className="w-full block bg-purple-600 hover:bg-purple-700 py-3 rounded-xl font-semibold transition"
             >
