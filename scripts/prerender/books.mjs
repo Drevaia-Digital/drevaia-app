@@ -19,10 +19,10 @@ const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,119}$/i;
 const HIDDEN_STATUS = /^(draft|hidden|archived|unpublished|inactive|private|deleted|borrador|oculto)$/i;
 
 const LABELS = {
-  es: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoría", buy: "Ver el ebook", back: "Volver a la biblioteca" },
-  en: { library: "Library", by: "By", pages: "pages", category: "Category", buy: "View the ebook", back: "Back to the library" },
-  fr: { library: "Bibliothèque", by: "Par", pages: "pages", category: "Catégorie", buy: "Voir l'ebook", back: "Retour à la bibliothèque" },
-  pt: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoria", buy: "Ver o ebook", back: "Voltar à biblioteca" },
+  es: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoría", buy: "Ver el ebook", back: "Volver a la biblioteca", related: "También te puede interesar", catalog: "Todos los ebooks" },
+  en: { library: "Library", by: "By", pages: "pages", category: "Category", buy: "View the ebook", back: "Back to the library", related: "You may also like", catalog: "All ebooks" },
+  fr: { library: "Bibliothèque", by: "Par", pages: "pages", category: "Catégorie", buy: "Voir l'ebook", back: "Retour à la bibliothèque", related: "Vous aimerez aussi", catalog: "Tous les ebooks" },
+  pt: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoria", buy: "Ver o ebook", back: "Voltar à biblioteca", related: "Também pode gostar", catalog: "Todos os ebooks" },
 };
 const LOCALE = { es: "es_ES", en: "en_US", fr: "fr_FR", pt: "pt_BR" };
 
@@ -89,6 +89,29 @@ const stripTags = (html) =>
     .replace(/<meta\b[^>]*?>/gis, (t) =>
       /(name|property)\s*=\s*["'](description|robots|keywords|og:[^"']*|twitter:[^"']*)["']/i.test(t) ? "" : t)
     .replace(/<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/gi, "");
+
+/** Enlaces rastreables a otras fichas del mismo idioma (enlazado interno). */
+export function relatedHtml(book, all, max = 6) {
+  const L = LABELS[book.language];
+  const others = all
+    .filter((x) => x.language === book.language && x.slug !== book.slug)
+    .sort((a, b) => plain(a.title).localeCompare(plain(b.title), book.language))
+    .slice(0, max);
+  if (!others.length) return "";
+  const items = others.map((x) => `<li><a href="/${x.language}/books/${esc(x.slug)}">${esc(plain(x.title))}</a></li>`);
+  return `<section aria-label="${esc(L.related)}"><h2>${esc(L.related)}</h2><ul>${items.join("")}</ul></section>`;
+}
+
+/** Catálogo con enlaces <a href> reales para la biblioteca prerenderizada (la web navega por JS, Google necesita enlaces). */
+export function catalogHtml(lang, all) {
+  const L = LABELS[lang];
+  const list = all
+    .filter((x) => x.language === lang)
+    .sort((a, b) => plain(a.title).localeCompare(plain(b.title), lang));
+  if (!list.length) return "";
+  const items = list.map((x) => `<li><a href="/${lang}/books/${esc(x.slug)}">${esc(plain(x.title))}</a></li>`);
+  return `<section data-prerender="catalog" aria-label="${esc(L.catalog)}"><h2>${esc(L.catalog)}</h2><ul>${items.join("")}</ul></section>`;
+}
 
 export function renderBookPage(template, b, all) {
   const lang = b.language;
@@ -165,6 +188,7 @@ export function renderBookPage(template, b, all) {
     buy ? `<p><a href="${esc(buy)}" rel="noopener">${esc(L.buy)}</a></p>` : "",
     `<p><a href="/${lang}/library">${esc(L.back)}</a></p>`,
     `</article>`,
+    relatedHtml(b, all),
     `</main>`,
   ].filter(Boolean).join("\n");
 
@@ -265,10 +289,24 @@ async function main() {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, renderBookPage(template, b, books));
   }
+  let linked = 0;
+  for (const lang of LANGS) {
+    const lib = path.join(dist, lang, "library.html");
+    const block = catalogHtml(lang, books);
+    if (!block || !fs.existsSync(lib)) continue;
+    const snapFile = path.join(root, "prerender", "snapshots", `${lang}__library.json`);
+    if (!fs.existsSync(snapFile)) continue;
+    const snapBody = JSON.parse(fs.readFileSync(snapFile, "utf8")).body;
+    const html = fs.readFileSync(lib, "utf8");
+    const needle = `<div id="root">${snapBody}</div>`;
+    if (!snapBody || !html.includes(needle) || html.includes('data-prerender="catalog"')) continue;
+    fs.writeFileSync(lib, html.replace(needle, () => `<div id="root">${snapBody}${block}</div>`));
+    linked++;
+  }
   const smPath = path.join(dist, "sitemap.xml");
   if (fs.existsSync(smPath)) fs.writeFileSync(smPath, injectIntoSitemap(fs.readFileSync(smPath, "utf8"), books));
   const per = Object.fromEntries(LANGS.map((l) => [l, books.filter((b) => b.language === l).length]));
-  console.log(`[books] ${books.length} páginas de libros prerenderizadas y añadidas al sitemap (fuente: ${source}; ${JSON.stringify(per)}; descartadas: ${rows.length - books.length})`);
+  console.log(`[books] ${books.length} páginas de libros prerenderizadas y añadidas al sitemap (fuente: ${source}; ${JSON.stringify(per)}; descartadas: ${rows.length - books.length}; bibliotecas con enlaces: ${linked})`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

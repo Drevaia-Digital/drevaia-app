@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
+import { catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const rows = JSON.parse(fs.readFileSync(path.join(dir, "__fixtures__/books.sample.json"), "utf8"));
@@ -63,4 +63,15 @@ test("el sitemap añade los libros, es idempotente y no inventa lastmod", () => 
 test("la meta descripción se recorta sin cortar palabras", () => {
   const d = metaDescription("palabra ".repeat(60));
   assert.ok(d.length <= 160 && d.endsWith("…"));
+});
+
+test("enlazado interno: relacionados y catálogo con <a href> reales, solo del mismo idioma", () => {
+  const books = selectBooks(rows);
+  assert.equal(relatedHtml(books[0], books), ""); // solo hay un libro en español
+  const cat = catalogHtml("es", books);
+  assert.match(cat, /<a href="\/es\/books\/libro-de-prueba">/);
+  assert.doesNotMatch(cat, /\/en\/books/);
+  assert.equal(catalogHtml("pt", books), "");
+  const two = [books[0], { ...books[0], id: "x", slug: "otro-libro", title: "Otro" }];
+  assert.match(relatedHtml(two[0], two), /\/es\/books\/otro-libro/);
 });
