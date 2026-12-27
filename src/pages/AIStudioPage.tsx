@@ -511,6 +511,7 @@ const handleGenerate = async () => {
         title={t.aiStudio.title}
         description={t.aiStudio.subtitle}
         language={language}
+        canonicalUrl={`https://drevaia.com/${language}/studio`}
       />
 
       <Navigation />

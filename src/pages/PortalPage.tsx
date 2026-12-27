@@ -126,6 +126,7 @@ export function PortalPage() {
         title={t.title}
         description={t.subtitle}
         language={language}
+        canonicalUrl={`https://drevaia.com/${language}/portal`}
       />
 
       <Navigation />

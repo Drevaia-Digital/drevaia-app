@@ -109,7 +109,7 @@ export default function AIStudioFavoritesPage() {
       <SEO
         title={t.aiStudio.favoritesPage.seoTitle}
         description={t.aiStudio.favoritesPage.seoDescription}
-        language={language}
+        language={language} noIndex
       />
 
       <Navigation />

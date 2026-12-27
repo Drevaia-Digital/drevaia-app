@@ -47,7 +47,7 @@ export default function AIStudioHistoryPage() {
       <SEO
         title={t.aiStudio.historyPage.seoTitle}
         description={t.aiStudio.historyPage.seoDescription}
-        language={language}
+        language={language} noIndex
       />
 
       <Navigation />
