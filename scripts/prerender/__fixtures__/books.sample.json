@@ -1,0 +1,11 @@
+[
+  {"id":"t1","language":"es","slug":"libro-de-prueba","title":"Libro de prueba \"A&B\"","subtitle":"Subtítulo de ejemplo","description":"Texto de ejemplo para pruebas automáticas. No es un producto real de Drevaia.\nSegundo párrafo de ejemplo para comprobar que se separan los párrafos y que se escapa <b>HTML</b>.","author":"Autor de prueba","price":9,"currency":"USD","pages":120,"link":"https://example.com/comprar","image":"https://example.com/portada.jpg","tags":["uno","dos"],"category":"Pruebas","updated_at":"2026-12-20T10:00:00Z"},
+  {"id":"t2","language":"en","slug":"libro-de-prueba","title":"Test book","subtitle":"","description":"Example text for automated tests only. This is not a real Drevaia product, used to check hreflang.","author":"","price":9,"currency":"USD","pages":0,"link":"javascript:alert(1)","image":"","tags":[],"category":""},
+  {"id":"t3","language":"fr","slug":"seulement-en-francais","title":"Livre unique","description":"Texte d'exemple pour les tests automatiques uniquement, sans équivalent dans les autres langues.","tags":null},
+  {"id":"t4","language":"es","slug":"borrador-oculto","title":"Borrador","description":"Texto largo suficiente para pasar el filtro de longitud pero marcado como borrador en los datos.","status":"draft"},
+  {"id":"t5","language":"es","slug":"no-publicado","title":"No publicado","description":"Texto largo suficiente para pasar el filtro de longitud pero con published igual a false.","published":false},
+  {"id":"t6","language":"es","slug":"sin-contenido","title":"Corto","description":"Muy corto"},
+  {"id":"t7","language":"es","slug":"../escape","title":"Slug peligroso","description":"Texto largo suficiente para pasar el filtro de longitud pero el slug intenta salir del directorio."},
+  {"id":"t8","language":"de","slug":"idioma-no-soportado","title":"Alemán","description":"Texto largo suficiente para pasar el filtro de longitud pero el idioma no está publicado en el sitio."},
+  {"id":"t9","language":"es","slug":"libro-de-prueba","title":"Duplicado","description":"Fila duplicada con el mismo idioma y slug que la primera: no debe generar una segunda página."}
+]

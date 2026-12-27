@@ -38,6 +38,7 @@ export function BookDetailPage() {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [book, setBook] = useState<Book | null>(null);
   const [relatedBooks, setRelatedBooks] = useState<Book[]>([]);
+  const [bookLanguages, setBookLanguages] = useState<string[] | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   
   const { trackEvent } = useAnalytics();
@@ -117,6 +118,17 @@ const loadBook = async () => {
     ...bookData,
     coverImage: bookData.image || "",
   };
+
+  // idiomas en los que existe este libro (para hreflang correcto); se fija antes que el libro
+  const { data: langRows } = await supabase
+    .from("books")
+    .select("language")
+    .eq("slug", slug);
+  setBookLanguages(
+    langRows && langRows.length
+      ? Array.from(new Set(langRows.map((r: { language: string }) => r.language)))
+      : undefined
+  );
 
   setBook(mappedBook);
 
@@ -208,6 +220,7 @@ const bookSchema = {
   language={language}
   canonicalUrl={`https://drevaia.com/${language}/books/${book.slug}`}
   structuredData={bookSchema}
+  alternateLanguages={bookLanguages}
 />
       
       <Navigation />

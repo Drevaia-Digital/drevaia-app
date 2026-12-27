@@ -22,3 +22,25 @@ git add prerender && git commit
 - Una URL nueva (artículo, idioma) debe añadirse al `public/sitemap.xml` y regenerarse las instantáneas.
 - Si una ruta no existe en la app, el script la omite (no escribe páginas «no encontrado»).
 - Las rutas con barra final no se generan: el sitemap y los canonical usan URLs sin barra final.
+
+## Páginas de libros (`/{lang}/books/{slug}`)
+
+Las fichas de los ebooks salen de la tabla `books` de Supabase, no de instantáneas. Tras `inject.mjs`, el build ejecuta
+`scripts/prerender/books.mjs`, que:
+
+1. Lee `books` en solo lectura con la misma URL y clave **pública** de `src/lib/supabase.ts` (si falla, usa `prerender/books.json`
+   si existe; si no hay datos, el build sigue y las fichas funcionan como SPA, igual que antes).
+2. Escribe `dist/{lang}/books/{slug}.html` con título, descripción, canonical, hreflang, Open Graph, JSON-LD (`Book` y
+   `BreadcrumbList`) y el contenido ya dentro de `#root`. React monta encima como en el resto de páginas.
+3. Añade esas URL a `dist/sitemap.xml` (bloque `BOOKS:START/END`; `public/sitemap.xml` no se modifica).
+
+**Reglas:** solo entran libros con idioma publicado (es/en/fr/pt), slug seguro, descripción útil (≥ 40 caracteres) y sin marca de
+borrador/no publicado (`published`, `visible`, `active`, `status`…). hreflang solo para los idiomas en los que ese slug existe
+de verdad. `lastmod` solo si la fila trae `updated_at`; si no, se omite. Los productos nuevos o cambiados aparecen en cada
+despliegue (no hace falta tocar código).
+
+```bash
+npm run test:seo        # pruebas del generador (datos de ejemplo en scripts/prerender/__fixtures__)
+npm run books:refresh   # (opcional) guarda una copia local en prerender/books.json
+BOOKS_JSON=scripts/prerender/__fixtures__/books.sample.json npm run build   # prueba local con datos de ejemplo
+```

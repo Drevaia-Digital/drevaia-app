@@ -1,0 +1,66 @@
+// Pruebas del prerenderizado de libros. Sin dependencias: `node --test scripts/prerender/books.test.mjs`
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
+
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const rows = JSON.parse(fs.readFileSync(path.join(dir, "__fixtures__/books.sample.json"), "utf8"));
+const template = `<!doctype html><html lang="es"><head><title>x</title><meta name="description" content="viejo"/><link rel="canonical" href="https://drevaia.com/"/></head><body><div id="root"></div></body></html>`;
+
+test("filtra libros no públicos, duplicados, slugs peligrosos e idiomas no publicados", () => {
+  const ids = selectBooks(rows).map((b) => b.id);
+  assert.deepEqual(ids, ["t1", "t2", "t3"]);
+});
+
+test("hreflang solo para los idiomas donde el libro existe", () => {
+  const books = selectBooks(rows);
+  const both = alternatesFor(books[0], books).map(([l]) => l);
+  assert.deepEqual(both, ["es", "en", "x-default"]);
+  const single = alternatesFor(books[2], books);
+  assert.deepEqual(single, [["fr", "https://drevaia.com/fr/books/seulement-en-francais"], ["x-default", "https://drevaia.com/fr/books/seulement-en-francais"]]);
+});
+
+test("la página tiene título, descripción, canonical, hreflang, JSON-LD y contenido", () => {
+  const books = selectBooks(rows);
+  const html = renderBookPage(template, books[0], books);
+  assert.match(html, /<html lang="es"/);
+  assert.match(html, /<title data-rh="true">Libro de prueba &quot;A&amp;B&quot; \| Drevaia Digital<\/title>/);
+  assert.match(html, /rel="canonical" href="https:\/\/drevaia\.com\/es\/books\/libro-de-prueba"/);
+  assert.match(html, /hreflang="en" href="https:\/\/drevaia\.com\/en\/books\/libro-de-prueba"/);
+  assert.match(html, /hreflang="x-default" href="https:\/\/drevaia\.com\/es\/books\/libro-de-prueba"/);
+  assert.match(html, /"@type":"Book"/);
+  assert.match(html, /"@type":"BreadcrumbList"/);
+  assert.match(html, /<h1>Libro de prueba &quot;A&amp;B&quot;<\/h1>/);
+  assert.doesNotMatch(html, /<b>HTML<\/b>/); // el HTML de los datos no se inyecta
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  assert.equal((html.match(/<title/g) || []).length, 1);
+  assert.doesNotMatch(html, /viejo/);
+});
+
+test("un enlace de compra que no es https no se publica", () => {
+  const books = selectBooks(rows);
+  const html = renderBookPage(template, books[1], books);
+  assert.doesNotMatch(html, /javascript:/);
+  assert.match(html, /<html lang="en"/);
+});
+
+test("el sitemap añade los libros, es idempotente y no inventa lastmod", () => {
+  const books = selectBooks(rows);
+  const base = `<?xml version="1.0"?>\n<urlset>\n<url><loc>https://drevaia.com/es</loc></url>\n</urlset>`;
+  const once = injectIntoSitemap(base, books);
+  const twice = injectIntoSitemap(once, books);
+  assert.equal(once, twice);
+  assert.equal((once.match(/<url>/g) || []).length, 1 + books.length);
+  assert.match(once, /<lastmod>2026-12-20<\/lastmod>/); // solo t1 tiene updated_at
+  assert.equal((once.match(/<lastmod>/g) || []).length, 1);
+  assert.equal(lastmodOf(books[1]), "");
+  assert.equal(injectIntoSitemap(once, []), base.replace("</urlset>", "</urlset>"));
+});
+
+test("la meta descripción se recorta sin cortar palabras", () => {
+  const d = metaDescription("palabra ".repeat(60));
+  assert.ok(d.length <= 160 && d.endsWith("…"));
+});

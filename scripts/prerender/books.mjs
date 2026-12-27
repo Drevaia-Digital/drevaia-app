@@ -1,0 +1,279 @@
+// Post-build: prerenderiza la página de cada ebook (/{lang}/books/{slug}) y las añade
+// al sitemap publicado (dist/sitemap.xml). Corre DESPUÉS de inject.mjs.
+//
+// Fuente de datos, en este orden:
+//   1. BOOKS_JSON=/ruta/archivo.json   (pruebas locales; nunca en producción)
+//   2. Supabase en vivo (misma URL y clave PÚBLICA que usa la web: src/lib/supabase.ts),
+//      tabla `books`, solo lectura, como cualquier visitante.
+//   3. prerender/books.json (copia guardada con `node scripts/prerender/books.mjs --refresh`)
+// Si ninguna fuente responde el build NO falla: las páginas de libros siguen funcionando
+// como SPA normal, igual que antes. No se toca ningún dato ni ninguna ruta de pago.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const SITE = "https://drevaia.com";
+export const LANGS = ["es", "en", "fr", "pt"];
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,119}$/i;
+const HIDDEN_STATUS = /^(draft|hidden|archived|unpublished|inactive|private|deleted|borrador|oculto)$/i;
+
+const LABELS = {
+  es: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoría", buy: "Ver el ebook", back: "Volver a la biblioteca" },
+  en: { library: "Library", by: "By", pages: "pages", category: "Category", buy: "View the ebook", back: "Back to the library" },
+  fr: { library: "Bibliothèque", by: "Par", pages: "pages", category: "Catégorie", buy: "Voir l'ebook", back: "Retour à la bibliothèque" },
+  pt: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoria", buy: "Ver o ebook", back: "Voltar à biblioteca" },
+};
+const LOCALE = { es: "es_ES", en: "en_US", fr: "fr_FR", pt: "pt_BR" };
+
+export const esc = (s) =>
+  String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const plain = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+const httpsUrl = (s) => (/^https:\/\/[^\s"<>]+$/i.test(String(s ?? "").trim()) ? String(s).trim() : "");
+
+export function metaDescription(text, max = 160) {
+  const t = plain(text);
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, Math.max(cut.lastIndexOf(" "), 80)).replace(/[\s,.;:–-]+$/, "") + "…";
+}
+
+/** Un libro entra solo si es público, tiene idioma y slug válidos y contenido útil. */
+export function isEligible(b) {
+  if (!b || typeof b !== "object") return false;
+  if (!LANGS.includes(b.language)) return false;
+  if (!SLUG_RE.test(String(b.slug ?? ""))) return false;
+  if (!plain(b.title)) return false;
+  if (plain(b.description).length < 40) return false; // páginas casi vacías no se ofrecen a Google
+  for (const k of ["published", "is_published", "is_public", "visible", "active", "is_active", "available"]) {
+    if (b[k] === false) return false;
+  }
+  for (const k of ["status", "visibility"]) {
+    if (typeof b[k] === "string" && (HIDDEN_STATUS.test(b[k].trim()))) return false;
+  }
+  return true;
+}
+
+export function selectBooks(rows) {
+  const seen = new Set();
+  const out = [];
+  for (const b of rows || []) {
+    if (!isEligible(b)) continue;
+    const key = `${b.language}/${b.slug}`;
+    if (seen.has(key)) continue; // una sola página canónica por idioma+slug
+    seen.add(key);
+    out.push(b);
+  }
+  return out;
+}
+
+/** hreflang reales: solo los idiomas en los que ese libro existe. */
+export function alternatesFor(book, all) {
+  const langs = LANGS.filter((l) => all.some((x) => x.slug === book.slug && x.language === l));
+  const links = langs.map((l) => [l, `${SITE}/${l}/books/${book.slug}`]);
+  const def = langs.includes("es") ? "es" : langs[0];
+  links.push(["x-default", `${SITE}/${def}/books/${book.slug}`]);
+  return links;
+}
+
+export function lastmodOf(b) {
+  const raw = b.updated_at || b.updatedAt || b.modified_at;
+  if (!raw) return ""; // sin modificación real registrada: no se inventa fecha
+  const d = new Date(raw);
+  return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
+}
+
+const stripTags = (html) =>
+  html
+    .replace(/<title>[\s\S]*?<\/title>/i, "")
+    .replace(/<meta\b[^>]*?>/gis, (t) =>
+      /(name|property)\s*=\s*["'](description|robots|keywords|og:[^"']*|twitter:[^"']*)["']/i.test(t) ? "" : t)
+    .replace(/<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/gi, "");
+
+export function renderBookPage(template, b, all) {
+  const lang = b.language;
+  const L = LABELS[lang];
+  const url = `${SITE}/${lang}/books/${b.slug}`;
+  const title = `${plain(b.title)} | Drevaia Digital`;
+  const description = metaDescription(b.description);
+  const image = httpsUrl(b.image);
+  const tags = Array.isArray(b.tags) ? b.tags.map(plain).filter(Boolean) : [];
+  const author = plain(b.author) || "Noa Drevaia";
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: plain(b.title),
+    description: plain(b.description),
+    inLanguage: lang,
+    author: { "@type": "Person", name: author },
+    ...(image ? { image } : {}),
+    url,
+    publisher: { "@type": "Organization", name: "Drevaia Digital" },
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: L.library, item: `${SITE}/${lang}/library` },
+      { "@type": "ListItem", position: 2, name: plain(b.title), item: url },
+    ],
+  };
+  const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+
+  const metas = [
+    ["name", "description", description],
+    ...(tags.length ? [["name", "keywords", tags.join(", ")]] : []),
+    ["name", "author", author],
+    ["name", "robots", "index,follow,max-image-preview:large"],
+    ["property", "og:title", title],
+    ["property", "og:description", description],
+    ["property", "og:type", "book"],
+    ["property", "og:url", url],
+    ["property", "og:locale", LOCALE[lang]],
+    ...(image ? [["property", "og:image", image], ["name", "twitter:image", image]] : []),
+    ["name", "twitter:card", "summary_large_image"],
+    ["name", "twitter:title", title],
+    ["name", "twitter:description", description],
+  ];
+  const head = [
+    `<title data-rh="true">${esc(title)}</title>`,
+    `<link data-rh="true" rel="canonical" href="${esc(url)}" />`,
+    ...metas.map(([k, n, c]) => `<meta data-rh="true" ${k}="${esc(n)}" content="${esc(c)}" />`),
+    ...alternatesFor(b, all).map(([l, h]) => `<link rel="alternate" hreflang="${esc(l)}" href="${esc(h)}" />`),
+    ld(schema),
+    ld(crumbs),
+  ].join("\n  ");
+
+  const paragraphs = String(b.description).split(/\n{1,}/).map(plain).filter(Boolean);
+  const buy = httpsUrl(b.link);
+  const facts = [
+    Number(b.pages) > 0 ? `<li>${esc(b.pages)} ${esc(L.pages)}</li>` : "",
+    plain(b.category) ? `<li>${esc(L.category)}: ${esc(plain(b.category))}</li>` : "",
+  ].join("");
+  const body = [
+    `<main data-prerender="book">`,
+    `<nav aria-label="breadcrumb"><a href="/${lang}/library">${esc(L.library)}</a></nav>`,
+    `<article>`,
+    `<h1>${esc(plain(b.title))}</h1>`,
+    plain(b.subtitle) ? `<p>${esc(plain(b.subtitle))}</p>` : "",
+    `<p>${esc(L.by)} ${esc(author)}</p>`,
+    image ? `<img src="${esc(image)}" alt="${esc(plain(b.title))}" width="400" height="600" />` : "",
+    ...paragraphs.map((p) => `<p>${esc(p)}</p>`),
+    facts ? `<ul>${facts}</ul>` : "",
+    tags.length ? `<p>${tags.map(esc).join(" · ")}</p>` : "",
+    buy ? `<p><a href="${esc(buy)}" rel="noopener">${esc(L.buy)}</a></p>` : "",
+    `<p><a href="/${lang}/library">${esc(L.back)}</a></p>`,
+    `</article>`,
+    `</main>`,
+  ].filter(Boolean).join("\n");
+
+  return stripTags(template)
+    .replace(/<html lang="[^"]*"/, `<html lang="${esc(lang)}"`)
+    .replace("</head>", () => `  ${head}\n</head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+}
+
+export function sitemapBlock(books) {
+  const entries = books.map((b) => {
+    const lm = lastmodOf(b);
+    return [
+      `<url>`,
+      `<loc>${esc(`${SITE}/${b.language}/books/${b.slug}`)}</loc>`,
+      lm ? `<lastmod>${lm}</lastmod>` : "",
+      `<changefreq>monthly</changefreq>`,
+      `<priority>0.7</priority>`,
+      ...alternatesFor(b, books).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${esc(l)}" href="${esc(h)}"/>`),
+      `</url>`,
+    ].filter(Boolean).join("\n");
+  });
+  return `<!-- BOOKS:START (generado en el build desde la tabla books) -->\n${entries.join("\n\n")}\n<!-- BOOKS:END -->`;
+}
+
+export function injectIntoSitemap(xml, books) {
+  const clean = xml.replace(/<!-- BOOKS:START[\s\S]*?<!-- BOOKS:END -->\s*/g, "");
+  if (!books.length) return clean;
+  return clean.replace("</urlset>", () => `${sitemapBlock(books)}\n\n</urlset>`);
+}
+
+function supabaseConfig() {
+  const env = process.env;
+  let url = env.SUPABASE_URL || env.VITE_SUPABASE_URL || "";
+  let key = env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY || "";
+  if (!url || !key) {
+    const src = fs.readFileSync(path.join(root, "src/lib/supabase.ts"), "utf8");
+    url ||= (src.match(/supabaseUrl\s*=\s*["']([^"']+)["']/) || [])[1] || "";
+    key ||= (src.match(/supabaseAnonKey\s*=\s*["']([^"']+)["']/) || [])[1] || "";
+  }
+  return { url: url.replace(/\/$/, ""), key };
+}
+
+async function fetchLive() {
+  const { url, key } = supabaseConfig();
+  if (!url || !key || typeof fetch !== "function") throw new Error("sin configuración de Supabase");
+  const rows = [];
+  for (let from = 0; from < 20000; from += 1000) {
+    const res = await fetch(`${url}/rest/v1/books?select=*&order=id.asc`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${from}-${from + 999}`, "Range-Unit": "items" },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const page = await res.json();
+    if (!Array.isArray(page)) throw new Error("respuesta inesperada");
+    rows.push(...page);
+    if (page.length < 1000) break;
+  }
+  return rows;
+}
+
+export async function loadBooks() {
+  if (process.env.BOOKS_JSON) {
+    return { rows: JSON.parse(fs.readFileSync(process.env.BOOKS_JSON, "utf8")), source: `archivo ${process.env.BOOKS_JSON}` };
+  }
+  try {
+    const rows = await fetchLive();
+    return { rows, source: "Supabase (en vivo)" };
+  } catch (e) {
+    console.warn(`[books] lectura en vivo no disponible (${e.message}); se intenta la copia guardada`);
+  }
+  const saved = path.join(root, "prerender", "books.json");
+  if (fs.existsSync(saved)) return { rows: JSON.parse(fs.readFileSync(saved, "utf8")), source: "prerender/books.json" };
+  return { rows: [], source: "ninguna" };
+}
+
+async function main() {
+  if (process.argv.includes("--refresh")) {
+    const rows = await fetchLive();
+    fs.writeFileSync(path.join(root, "prerender", "books.json"), JSON.stringify(rows, null, 1) + "\n");
+    console.log(`[books] prerender/books.json actualizado: ${rows.length} filas`);
+    return;
+  }
+  const dist = path.join(root, "dist");
+  if (!fs.existsSync(path.join(dist, "index.html"))) {
+    console.log("[books] sin dist/index.html: se omite");
+    return;
+  }
+  const { rows, source } = await loadBooks();
+  const books = selectBooks(rows);
+  if (!books.length) {
+    console.warn(`[books] 0 libros publicables (fuente: ${source}): no se genera nada, la web sigue como SPA`);
+    return;
+  }
+  const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+  for (const b of books) {
+    const out = path.join(dist, b.language, "books", `${b.slug}.html`);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, renderBookPage(template, b, books));
+  }
+  const smPath = path.join(dist, "sitemap.xml");
+  if (fs.existsSync(smPath)) fs.writeFileSync(smPath, injectIntoSitemap(fs.readFileSync(smPath, "utf8"), books));
+  const per = Object.fromEntries(LANGS.map((l) => [l, books.filter((b) => b.language === l).length]));
+  console.log(`[books] ${books.length} páginas de libros prerenderizadas y añadidas al sitemap (fuente: ${source}; ${JSON.stringify(per)}; descartadas: ${rows.length - books.length})`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    // Nunca romper el build por esto: la web funciona igual que antes.
+    console.warn(`[books] omitido por error: ${e.message}`);
+  });
+}
