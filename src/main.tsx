@@ -1,4 +1,5 @@
 ﻿import './sentry';
+import { openedFromRecoveryLink } from './lib/recovery';
 import { getConsent, loadAnalytics } from './lib/consent';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -15,8 +16,9 @@ if (typeof window !== "undefined" && "serviceWorker" in navigator) {
   });
 }
 
-// 📊 ANALÍTICA (Google Analytics + PostHog): solo con consentimiento previo
-if (typeof window !== "undefined" && getConsent() === "granted") {
+// 📊 ANALÍTICA (Google Analytics + PostHog): solo con consentimiento previo.
+// No se carga al llegar desde el correo de recuperación: esa URL contiene una clave temporal.
+if (typeof window !== "undefined" && !openedFromRecoveryLink && getConsent() === "granted") {
   loadAnalytics();
 }
 

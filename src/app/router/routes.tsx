@@ -29,6 +29,7 @@ const AIStudioTemplatesPage = lazy(
 
 import { useLanguage } from "@/context/LanguageContext";
 import { PageLoader } from '@/components/motion/PageLoader';
+const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'));
 const AuthCallbackPage = lazy(() => import('@/pages/AuthCallbackPage'));
 const CheckoutSuccessPage = lazy(() => import('@/pages/CheckoutSuccessPage').then((m) => ({ default: m.CheckoutSuccessPage })));
 
@@ -216,6 +217,7 @@ export function AppRoutes() {
    {/* 🔐 AUTH */}
       <Route path="/auth/login" element={<AuthPage mode="login" />} />
       <Route path="/auth/register" element={<AuthPage mode="register" />} />
+      <Route path="/auth/reset-password" element={<ResetPasswordPage />} />
       <Route path="/auth/forgot-password" element={<AuthPage mode="forgot-password" />} />
       <Route path="/:lang/auth/login" element={<AuthPage mode="login" />} />
       <Route path="/:lang/auth/register" element={<AuthPage mode="register" />} />

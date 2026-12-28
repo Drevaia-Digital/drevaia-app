@@ -1,5 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import type { Profile } from '@/lib/supabase';
+import type { User } from '@supabase/supabase-js';
+import { RESET_PATH } from '@/lib/recovery';
 
 export interface AuthError {
   message: string;
@@ -24,6 +26,7 @@ class AuthService {
       email,
       password,
       options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
         data: {
           full_name: fullName,
           language,
@@ -33,15 +36,8 @@ class AuthService {
 
     if (error) throw error;
 
-    // Create profile
-    if (data.user) {
-      await this.createProfile(data.user.id, {
-        email,
-        full_name: fullName,
-        language,
-      });
-    }
-
+    // El perfil se crea en ensureProfile cuando ya hay sesión: la base de datos (RLS) no
+    // permite crearlo antes de confirmar el correo.
     return data;
   }
 
@@ -86,7 +82,7 @@ class AuthService {
 
   async resetPassword(email: string) {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/reset-password`,
+      redirectTo: `${window.location.origin}${RESET_PATH}`,
     });
     if (error) throw error;
   }
@@ -122,13 +118,22 @@ class AuthService {
   return data;
 }
 
-  private async createProfile(userId: string, profile: Partial<Profile>) {
+  /** Devuelve el perfil y, si es el primer acceso, lo crea. */
+  async ensureProfile(user: User): Promise<Profile | null> {
+    const existing = await this.getProfile(user.id);
+    if (existing || !user.email) return existing;
+
+    const meta = user.user_metadata ?? {};
     const { error } = await supabase.from('profiles').insert({
-      id: userId,
-      ...profile,
+      id: user.id,
+      email: user.email,
+      full_name: meta.full_name ?? meta.name ?? null,
+      language: meta.language ?? localStorage.getItem('language') ?? 'es',
     });
 
-    if (error) throw error;
+    // 23505: ya se creó a la vez desde otra consulta o pestaña
+    if (error && error.code !== '23505') throw error;
+    return this.getProfile(user.id);
   }
 
   onAuthStateChange(callback: (event: string, session: any) => void) {

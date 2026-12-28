@@ -29,7 +29,7 @@ export const PUBLIC_ROUTES = [
 /** Privadas o transaccionales: nunca deben aparecer en Google. */
 export const PRIVATE_ROUTES = [
   "/checkout/success", "/auth/callback", "/:lang/auth/callback",
-  "/auth/login", "/auth/register", "/auth/forgot-password",
+  "/auth/login", "/auth/register", "/auth/forgot-password", "/auth/reset-password",
   "/:lang/auth/login", "/:lang/auth/register", "/:lang/auth/forgot-password", "/:lang/onboarding",
   "/studio/history", "/:lang/studio/history", "/studio/favorites", "/:lang/studio/favorites",
 ];

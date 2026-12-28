@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "@/context/LanguageContext";
 
-export default function OnboardingPage({ language }: any) {
+export default function OnboardingPage() {
+  const { language } = useLanguage();
   const navigate = useNavigate();
 
   const content = {
@@ -26,8 +28,7 @@ export default function OnboardingPage({ language }: any) {
     }
   };
 
-  const lang = (language || "es") as "es" | "en" | "fr" | "pt";
-const t = content[lang];
+  const t = content[language];
 
   return (
     <div className="min-h-screen bg-[#0f0f1a] text-white flex items-center justify-center px-6">
