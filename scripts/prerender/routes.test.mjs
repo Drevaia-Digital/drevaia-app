@@ -50,3 +50,11 @@ test("las fichas en otros idiomas responden solo para libros que existen", () =>
   assert.doesNotMatch(out, /^\/es\/books/m);
   assert.doesNotMatch(out, /books\/:slug \/spa/);
 });
+
+test("las reglas fijas van antes que las de comodín y caben en los límites de Cloudflare", () => {
+  const bookSlugs = Array.from({ length: 200 }, (_, i) => `libro-${i}`);
+  const dyn = buildRedirects({ booksPrerendered: true, bookSlugs }).split("\n").filter((l) => l.startsWith("/")).map((l) => /[:*]/.test(l.split(" ")[0]));
+  const first = dyn.indexOf(true);
+  assert.ok(first > 600 && dyn.slice(first).every(Boolean));
+  assert.ok(dyn.length - first <= 100 && first <= 2000);
+});
