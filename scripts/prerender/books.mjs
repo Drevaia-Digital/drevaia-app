@@ -54,6 +54,17 @@ export function isEligible(b) {
   return true;
 }
 
+/** Motivo por el que una fila no se prerenderiza (solo para el registro del build; no cambia qué entra). */
+export function discardReason(b) {
+  if (!b || typeof b !== "object") return "fila no válida";
+  if (!LANGS.includes(b.language)) return `idioma no soportado (${b.language ?? "vacío"})`;
+  if (!SLUG_RE.test(String(b.slug ?? ""))) return "slug no válido";
+  if (!plain(b.title)) return "sin título";
+  if (plain(b.description).length < 40) return `descripción corta (${plain(b.description).length} caracteres)`;
+  if (!isEligible(b)) return "oculto o no publicado";
+  return "slug duplicado en ese idioma";
+}
+
 export function selectBooks(rows) {
   const seen = new Set();
   const out = [];
@@ -305,6 +316,8 @@ async function main() {
   }
   const smPath = path.join(dist, "sitemap.xml");
   if (fs.existsSync(smPath)) fs.writeFileSync(smPath, injectIntoSitemap(fs.readFileSync(smPath, "utf8"), books));
+  const kept = new Set(books);
+  for (const r of rows) if (!kept.has(r)) console.log(`[books] descartado: ${r?.language ?? "?"}/${r?.slug ?? "?"} — ${discardReason(r)}`);
   const per = Object.fromEntries(LANGS.map((l) => [l, books.filter((b) => b.language === l).length]));
   console.log(`[books] ${books.length} páginas de libros prerenderizadas y añadidas al sitemap (fuente: ${source}; ${JSON.stringify(per)}; descartadas: ${rows.length - books.length}; bibliotecas con enlaces: ${linked})`);
 }
