@@ -114,6 +114,7 @@ const TITLES: Record<string, Titles> = {
   },
   // lidiar-contra-la-derrota
   "b27147af-22fd-4a85-bb55-f66722e8287d": {
+    es: "Liderar contra la derrota",
     en: "Leading Against Defeat",
     fr: "Leader contre la défaite",
     pt: "Liderar contra a derrota",
@@ -183,4 +184,40 @@ export function getBookPrice(
   if (!book) return undefined;
   const override = PRICE_OVERRIDES[String(book.id ?? "")]?.[normalizeLang(language)];
   return override !== undefined ? override : (book.price ?? undefined);
+}
+
+const HTTPS = /^https:\/\/[^\s"<>]+$/i;
+
+// Enlace de compra del libro en el idioma pedido. La tabla `books` guarda un enlace por idioma
+// (buy_url_es, buy_url_en…); `link` es el campo antiguo y suele estar vacío.
+// `edition` dice a qué idioma pertenece el enlace, para avisar cuando no es el de la página.
+export function getBuyUrl(
+  book: Record<string, unknown> | null | undefined,
+  language?: string
+): { url: string; edition: Lang } | null {
+  if (!book) return null;
+  const lang = normalizeLang(language);
+  const first = (keys: string[]) =>
+    keys.map((k) => String(book[k] ?? "").trim()).find((u) => HTTPS.test(u));
+  const own = first([`buy_url_${lang}`, `payhip_${lang}`, `payhip_url_${lang}`, `url_${lang}`]);
+  if (own) return { url: own, edition: lang };
+  const base = normalizeLang(typeof book.language === "string" ? book.language : "es");
+  const general = first(["link", "payhip_url", `buy_url_${base}`]);
+  return general ? { url: general, edition: base } : null;
+}
+
+// Libros cuya portada original tiene erratas visibles: se muestra la versión tipográfica provisional
+// (scripts/portadas/portadas.cjs) hasta que exista la definitiva. Al sustituirla, quitar el slug.
+const TYPO_COVERS = new Set([
+  "lidiar-contra-la-derrota",
+  "tu-marca-no-puede-serlo",
+  "pesa-mas-la-simpatia",
+  "heridas-invisibles",
+]);
+
+export function getBookCover(book: Record<string, unknown> | null | undefined, language?: string): string {
+  if (!book) return "";
+  const slug = String(book.slug ?? "").toLowerCase();
+  if (TYPO_COVERS.has(slug)) return `/images/books/tipo/${slug}-${normalizeLang(language)}.webp`;
+  return String(book.image ?? "").trim();
 }

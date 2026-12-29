@@ -29,7 +29,28 @@ const LOCALE = { es: "es_ES", en: "en_US", fr: "fr_FR", pt: "pt_BR" };
 export const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const plain = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+// Mantener igual que TYPO_COVERS y getBookCover en src/lib/bookTitles.ts (hay una prueba que lo comprueba).
+export const TYPO_COVERS = ["lidiar-contra-la-derrota", "tu-marca-no-puede-serlo", "pesa-mas-la-simpatia", "heridas-invisibles"];
+const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota" };
 const httpsUrl = (s) => (/^https:\/\/[^\s"<>]+$/i.test(String(s ?? "").trim()) ? String(s).trim() : "");
+
+/** Portada con URL absoluta: la provisional si la original tiene erratas; si no, la de la tabla (que suele ser relativa). */
+export function coverOf(b) {
+  const slug = String(b.slug ?? "").toLowerCase();
+  if (TYPO_COVERS.includes(slug)) return `${SITE}/images/books/tipo/${slug}-${b.language}.webp`;
+  const raw = String(b.image ?? "").trim();
+  if (/^\/(?!\/)[^\s"<>]+$/.test(raw)) return SITE + encodeURI(raw);
+  return httpsUrl(raw);
+}
+
+/** Enlace de compra: el del idioma de la página; `link` es el campo antiguo. */
+export function buyUrlOf(b) {
+  for (const k of [`buy_url_${b.language}`, `payhip_${b.language}`, `payhip_url_${b.language}`, `url_${b.language}`, "link", "payhip_url"]) {
+    const u = httpsUrl(b[k]);
+    if (u) return u;
+  }
+  return "";
+}
 
 export function metaDescription(text, max = 160) {
   const t = plain(text);
@@ -73,7 +94,7 @@ export function selectBooks(rows) {
     const key = `${b.language}/${b.slug}`;
     if (seen.has(key)) continue; // una sola página canónica por idioma+slug
     seen.add(key);
-    out.push(b);
+    out.push(TITLE_FIX[b.slug] && b.language === "es" ? { ...b, title: TITLE_FIX[b.slug] } : b);
   }
   return out;
 }
@@ -130,7 +151,7 @@ export function renderBookPage(template, b, all) {
   const url = `${SITE}/${lang}/books/${b.slug}`;
   const title = `${plain(b.title)} | Drevaia Digital`;
   const description = metaDescription(b.description);
-  const image = httpsUrl(b.image);
+  const image = coverOf(b);
   const tags = Array.isArray(b.tags) ? b.tags.map(plain).filter(Boolean) : [];
   const author = plain(b.author) || "Noa Drevaia";
 
@@ -180,7 +201,7 @@ export function renderBookPage(template, b, all) {
   ].join("\n  ");
 
   const paragraphs = String(b.description).split(/\n{1,}/).map(plain).filter(Boolean);
-  const buy = httpsUrl(b.link);
+  const buy = buyUrlOf(b);
   const facts = [
     Number(b.pages) > 0 ? `<li>${esc(b.pages)} ${esc(L.pages)}</li>` : "",
     plain(b.category) ? `<li>${esc(L.category)}: ${esc(plain(b.category))}</li>` : "",
@@ -316,8 +337,8 @@ async function main() {
   }
   const smPath = path.join(dist, "sitemap.xml");
   if (fs.existsSync(smPath)) fs.writeFileSync(smPath, injectIntoSitemap(fs.readFileSync(smPath, "utf8"), books));
-  const kept = new Set(books);
-  for (const r of rows) if (!kept.has(r)) console.log(`[books] descartado: ${r?.language ?? "?"}/${r?.slug ?? "?"} — ${discardReason(r)}`);
+  const kept = new Set(books.map((b) => b.id ?? b));
+  for (const r of rows) if (!kept.has(r?.id ?? r)) console.log(`[books] descartado: ${r?.language ?? "?"}/${r?.slug ?? "?"} — ${discardReason(r)}`);
   const per = Object.fromEntries(LANGS.map((l) => [l, books.filter((b) => b.language === l).length]));
   console.log(`[books] ${books.length} páginas de libros prerenderizadas y añadidas al sitemap (fuente: ${source}; ${JSON.stringify(per)}; descartadas: ${rows.length - books.length}; bibliotecas con enlaces: ${linked})`);
 }

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
+import { TYPO_COVERS, buyUrlOf, coverOf, catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const rows = JSON.parse(fs.readFileSync(path.join(dir, "__fixtures__/books.sample.json"), "utf8"));
@@ -74,4 +74,21 @@ test("enlazado interno: relacionados y catálogo con <a href> reales, solo del m
   assert.equal(catalogHtml("pt", books), "");
   const two = [books[0], { ...books[0], id: "x", slug: "otro-libro", title: "Otro" }];
   assert.match(relatedHtml(two[0], two), /\/es\/books\/otro-libro/);
+});
+
+test("el enlace de compra sale de buy_url_<idioma> aunque `link` esté vacío", () => {
+  const b = { language: "es", link: null, buy_url_es: "https://payhip.com/b/AAA", buy_url_en: "https://payhip.com/b/BBB" };
+  assert.equal(buyUrlOf(b), "https://payhip.com/b/AAA");
+  assert.equal(buyUrlOf({ language: "fr", link: "https://payhip.com/b/CCC" }), "https://payhip.com/b/CCC");
+  assert.equal(buyUrlOf({ language: "es", buy_url_es: "javascript:alert(1)" }), "");
+});
+
+test("la portada relativa se publica con URL absoluta y las que tienen erratas usan la provisional", () => {
+  assert.equal(coverOf({ language: "es", slug: "x", image: "/images/books/a-ñ.webp" }), "https://drevaia.com/images/books/a-%C3%B1.webp");
+  assert.equal(coverOf({ language: "es", slug: "x", image: "//otro.com/a.webp" }), "");
+  const lib = fs.readFileSync(path.join(dir, "../../src/lib/bookTitles.ts"), "utf8").split("TYPO_COVERS")[1];
+  for (const s of TYPO_COVERS) {
+    assert.ok(lib.includes(`"${s}"`));
+    for (const l of ["es", "en", "fr", "pt"]) assert.ok(fs.existsSync(path.join(dir, `../../public/images/books/tipo/${s}-${l}.webp`)));
+  }
 });

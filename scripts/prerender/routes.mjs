@@ -43,7 +43,7 @@ export const MOVED = [
 // Solo los 4 idiomas reales: /xx/portal debe ser 404.
 const expand = (r) => (r.startsWith("/:lang/") ? LANGS.map((l) => r.replace("/:lang", `/${l}`)) : [r]);
 
-export function buildRedirects({ booksPrerendered }) {
+export function buildRedirects({ booksPrerendered, bookSlugs = [] }) {
   const lines = ["# Generado por scripts/prerender/routes.mjs: no editar a mano"];
   for (const [from, to] of MOVED) {
     const targets = to.startsWith("/:lang/") ? expand(to) : [to];
@@ -54,6 +54,9 @@ export function buildRedirects({ booksPrerendered }) {
   // Si el build no pudo leer los libros, sus fichas no tienen HTML: se sirven como SPA
   // para no devolver 404 en libros que sí existen.
   if (!booksPrerendered) for (const r of expand("/:lang/books/:slug")) lines.push(`${r} /spa 200`);
+  // La ficha en en/fr/pt sale de la misma fila que la española (título y compra por idioma) y su
+  // canonical apunta a ella: se sirve como SPA, solo para los libros que existen.
+  else for (const s of bookSlugs) for (const l of LANGS) if (l !== "es") lines.push(`/${l}/books/${encodeURI(s)} /spa 200`);
   return lines.join("\n") + "\n";
 }
 
@@ -73,11 +76,14 @@ function main() {
   const dist = path.join(root, "dist");
   const shell = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   const booksPrerendered = LANGS.some((l) => fs.existsSync(path.join(dist, l, "books")));
+  const esBooks = path.join(dist, "es", "books");
+  const bookSlugs = (fs.existsSync(esBooks) ? fs.readdirSync(esBooks) : [])
+    .filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)).sort();
   const write = (f, s) => fs.writeFileSync(path.join(dist, f), s);
   write("spa.html", shell);
   write("app.html", withNoindex(shell));
   write("404.html", withNoindex(shell));
-  write("_redirects", buildRedirects({ booksPrerendered }));
+  write("_redirects", buildRedirects({ booksPrerendered, bookSlugs }));
   write("index.html", withRootCanonical(shell));
   if (!booksPrerendered) {
     console.warn("[routes] AVISO: sin fichas de libros; el sitemap se publica sin ellas. Revisa la conexión con Supabase y vuelve a desplegar.");

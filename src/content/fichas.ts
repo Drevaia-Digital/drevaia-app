@@ -1,0 +1,149 @@
+// Presentación editorial de cada ficha (/{idioma}/books/{slug}).
+// `vive`: la situación con la que la persona se reconoce. Describe lo que vive; no promete resultados.
+// `sigue`: lecturas que continúan la conversación, en orden. Solo slugs que existen en la tabla `books`.
+import type { Language } from '@/i18n';
+
+interface Ficha {
+  vive?: Record<Language, string>;
+  sigue?: string[];
+}
+
+const FICHAS: Record<string, Ficha> = {
+  'como-decir-no-sin-culpa': {
+    vive: {
+      es: 'Decir sí a todo te está agotando. Decir no te hace sentir culpa.',
+      en: 'Saying yes to everything is wearing you out. Saying no makes you feel guilty.',
+      fr: 'Dire oui à tout t’épuise. Dire non te fait culpabiliser.',
+      pt: 'Dizer sim a tudo está te esgotando. Dizer não te faz sentir culpa.',
+    },
+    sigue: ['cuidar-tu-mente', 'heridas-invisibles', 'espejos'],
+  },
+  'cuando-el-miedo-te-encerro': {
+    vive: {
+      es: 'Cuando el refugio se volvió una jaula.',
+      en: 'When the shelter became a cage.',
+      fr: 'Quand le refuge est devenu une cage.',
+      pt: 'Quando o refúgio virou uma gaiola.',
+    },
+    sigue: ['heridas-invisibles', 'sabia-a-donde-queria-llegar', 'abrazos'],
+  },
+  'cuidar-tu-mente': {
+    vive: {
+      es: 'Emprender y sostenerlo todo sin quemarte por dentro.',
+      en: 'Building something and holding it all together without burning out inside.',
+      fr: 'Entreprendre et tout porter sans te consumer de l’intérieur.',
+      pt: 'Empreender e sustentar tudo sem se queimar por dentro.',
+    },
+    sigue: ['como-decir-no-sin-culpa', 'sensacion-de-ir-en-automatico', 'mas-alla-de-la-pantalla'],
+  },
+  'de-invisible-a-referente': {
+    vive: {
+      es: 'Tener algo valioso que decir y que nadie lo vea.',
+      en: 'Having something valuable to say and no one seeing it.',
+      fr: 'Avoir quelque chose de précieux à dire et que personne ne le voie.',
+      pt: 'Ter algo valioso a dizer e ninguém ver.',
+    },
+    sigue: ['tu-marca-no-puede-serlo', 'pesa-mas-la-simpatia', 'guia-seo-ia'],
+  },
+  'el-tiempo-no-pudo-borrar': {
+    vive: {
+      es: 'Lo que heredamos, lo que callamos y lo que seguimos cargando.',
+      en: 'What we inherit, what we keep silent and what we still carry.',
+      fr: 'Ce dont nous héritons, ce que nous taisons et ce que nous portons encore.',
+      pt: 'O que herdamos, o que calamos e o que ainda carregamos.',
+    },
+    sigue: ['heridas-invisibles', 'mi-amigo-fiel', 'abrazos'],
+  },
+  'heridas-invisibles': {
+    vive: {
+      es: 'Algo dentro de ti parece frenarte, aunque te esfuerzas tanto.',
+      en: 'Something inside seems to hold you back, no matter how hard you try.',
+      fr: 'Quelque chose en toi semble te freiner, malgré tous tes efforts.',
+      pt: 'Algo dentro de você parece te frear, embora você se esforce tanto.',
+    },
+    sigue: ['espejos', 'el-tiempo-no-pudo-borrar', 'cuando-el-miedo-te-encerro'],
+  },
+  'mas-alla-de-la-pantalla': {
+    vive: {
+      es: 'Conexión todo el día y, aun así, cada vez más distancia.',
+      en: 'Connected all day and, even so, further and further away.',
+      fr: 'Une connexion toute la journée et, pourtant, toujours plus de distance.',
+      pt: 'Conexão o dia todo e, ainda assim, cada vez mais distância.',
+    },
+    sigue: ['brainrot', 'sensacion-de-ir-en-automatico', 'reflexiones-para-reconectar-contigo-mismo'],
+  },
+  'mi-amigo-fiel': {
+    vive: {
+      es: 'Para quienes aman, o amaron, a un perro.',
+      en: 'For those who love, or loved, a dog.',
+      fr: 'Pour celles et ceux qui aiment, ou ont aimé, un chien.',
+      pt: 'Para quem ama, ou amou, um cachorro.',
+    },
+    sigue: ['el-tiempo-no-pudo-borrar', 'abrazos', 'susurros'],
+  },
+  'no-se-que-hacer-con-mi-vida': {
+    vive: {
+      es: 'Sentirte sin rumbo aunque todo parezca estar bien.',
+      en: 'Feeling adrift even though everything seems fine.',
+      fr: 'Te sentir sans cap alors que tout semble aller bien.',
+      pt: 'Sentir-se sem rumo mesmo que tudo pareça bem.',
+    },
+    sigue: ['sabia-a-donde-queria-llegar', 'sensacion-de-ir-en-automatico', 'nunca-pares-de-soñar'],
+  },
+  'nunca-pares-de-soñar': {
+    vive: {
+      es: 'Lo bueno no siempre es suficiente cuando sabes que puedes más.',
+      en: 'Good is not always enough when you know you have more in you.',
+      fr: 'Le bien ne suffit pas toujours quand tu sais que tu peux plus.',
+      pt: 'O bom nem sempre basta quando você sabe que pode mais.',
+    },
+    sigue: ['sabia-a-donde-queria-llegar', 'lidiar-contra-la-derrota', 'no-se-que-hacer-con-mi-vida'],
+  },
+  'lidiar-contra-la-derrota': {
+    vive: {
+      es: 'Después de un golpe fuerte, cómo volver a decidir con claridad.',
+      en: 'After a hard blow, how to decide clearly again.',
+      fr: 'Après un coup dur, comment décider à nouveau avec clarté.',
+      pt: 'Depois de um golpe forte, como voltar a decidir com clareza.',
+    },
+    sigue: ['pesa-mas-la-simpatia', 'sabia-a-donde-queria-llegar', 'tu-marca-no-puede-serlo'],
+  },
+  'pesa-mas-la-simpatia': {
+    vive: {
+      es: 'Lo que la gente recuerda de ti pesa más que lo que dijiste.',
+      en: 'What people remember about you weighs more than what you said.',
+      fr: 'Ce que les gens retiennent de toi pèse plus que ce que tu as dit.',
+      pt: 'O que as pessoas lembram de você pesa mais do que o que você disse.',
+    },
+    sigue: ['de-invisible-a-referente', 'lidiar-contra-la-derrota', 'tu-marca-no-puede-serlo'],
+  },
+  'sabia-a-donde-queria-llegar': {
+    vive: {
+      es: 'Tener claro el destino y no ver el camino.',
+      en: 'Knowing the destination and not seeing the way.',
+      fr: 'Connaître la destination et ne pas voir le chemin.',
+      pt: 'Ter claro o destino e não ver o caminho.',
+    },
+    sigue: ['no-se-que-hacer-con-mi-vida', 'nunca-pares-de-soñar', 'lidiar-contra-la-derrota'],
+  },
+  'sensacion-de-ir-en-automatico': {
+    vive: {
+      es: 'Tu cuerpo sigue, pero tú ya no estás ahí.',
+      en: 'Your body keeps going, but you are no longer there.',
+      fr: 'Ton corps continue, mais toi, tu n’es plus là.',
+      pt: 'Seu corpo continua, mas você já não está ali.',
+    },
+    sigue: ['mas-alla-de-la-pantalla', 'no-se-que-hacer-con-mi-vida', 'reflexiones-para-reconectar-contigo-mismo'],
+  },
+  'tu-marca-no-puede-serlo': {
+    vive: {
+      es: 'Por qué muchos proyectos en internet no conectan, y cómo comunicar con verdad.',
+      en: 'Why many online projects fail to connect, and how to communicate with truth.',
+      fr: 'Pourquoi tant de projets en ligne ne touchent personne, et comment communiquer avec vérité.',
+      pt: 'Por que muitos projetos na internet não conectam, e como comunicar com verdade.',
+    },
+    sigue: ['de-invisible-a-referente', 'guia-seo-ia', 'pesa-mas-la-simpatia'],
+  },
+};
+
+export const getFicha = (slug?: string): Ficha => FICHAS[String(slug ?? '').normalize('NFC').toLowerCase()] ?? {};

@@ -1,0 +1,72 @@
+// Portadas tipográficas provisionales para libros cuya portada actual tiene erratas.
+// Uso: FUENTES=<carpeta node_modules con @fontsource> node scripts/portadas/portadas.cjs
+// Requiere Playwright. Escribe public/images/books/tipo/<slug>-<idioma>.webp (1024×1536).
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const OUT = path.resolve(__dirname, '../../public/images/books/tipo');
+const F = process.env.FUENTES || '';
+const face = (n, w, f) => `@font-face{font-family:"${n}";font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(F, f)).toString('base64')})}`;
+const css = F ? face('Playfair Display', 600, '@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2') + face('Montserrat', 500, '@fontsource/montserrat/files/montserrat-latin-500-normal.woff2') : '';
+
+const oro = 'fill="none" stroke="url(#o)" stroke-linecap="round" stroke-linejoin="round"', tinta = 'fill="none" stroke="#5a4438" stroke-linecap="round" stroke-linejoin="round"';
+const rings = Array.from({ length: 9 }, (_, i) => {
+  const r = 34 + i * 27, a = -90 + i * 23, g = 40 + (i % 3) * 16, p = (d) => [360 + r * Math.cos(d * Math.PI / 180), 330 + r * 1.16 * Math.sin(d * Math.PI / 180)].map((n) => n.toFixed(1)).join(' ');
+  return `<path d="M${p(a)}A${r} ${(r * 1.16).toFixed(1)} 0 1 1 ${p(a - g)}" ${i === 5 ? oro + ' stroke-width="9"' : tinta + ' stroke-width="4.5"'}/>`;
+}).join('');
+const ARTE = {
+  // el camino roto que sigue hasta la luz
+  'lidiar-contra-la-derrota': `<circle cx="360" cy="235" r="118" fill="url(#o)" opacity=".9"/><path d="M20 352H700" ${tinta} stroke-width="4"/><path d="M318 352L120 660M402 352L600 660" ${tinta} stroke-width="4"/><path d="M360 352l-10 40 26 34-40 48 58 44-74 56 40 86" ${oro} stroke-width="10"/>`,
+  // una huella: identidad que no se copia
+  'tu-marca-no-puede-serlo': rings,
+  // una piedra grande pesa menos que un gesto pequeño
+  'pesa-mas-la-simpatia': `<path d="M360 150V610M270 610H450" ${tinta} stroke-width="6"/><path d="M130 232L590 348" ${tinta} stroke-width="6"/><circle cx="360" cy="290" r="13" fill="#5a4438"/><path d="M130 232L62 372H198ZM590 348L522 488H658Z" ${tinta} stroke-width="3.5"/><path d="M52 372H208Q196 424 130 424T52 372ZM512 488H668Q656 540 590 540T512 488Z" fill="#efe2cb" stroke="#5a4438" stroke-width="4.5"/><path d="M74 370C62 308 92 262 134 268S206 322 188 370Z" fill="#cdbca3" stroke="#5a4438" stroke-width="4"/><circle cx="590" cy="460" r="25" fill="url(#o)"/>`,
+  // una grieta en el papel, cosida con hilo de oro
+  'heridas-invisibles': `<path d="M362 60C330 150 402 210 352 300S396 470 346 640C380 480 336 400 384 306S352 170 362 60Z" fill="#8f7762" opacity=".55"/>${[120, 190, 262, 334, 406, 478, 550].map((y, i) => `<path d="M${308 + (i % 2) * 14} ${y + 16}L${412 + (i % 2) * 10} ${y - 14}" ${oro} stroke-width="8"/>`).join('')}`,
+};
+const LIBROS = {
+  'lidiar-contra-la-derrota': {
+    es: ['Liderar contra la derrota', 'Manual de arquitectura mental para tiempos de colapso'],
+    en: ['Leading Against Defeat', 'A manual of mental architecture for times of collapse'],
+    fr: ['Leader contre la défaite', 'Manuel d’architecture mentale pour temps d’effondrement'],
+    pt: ['Liderar contra a derrota', 'Manual de arquitetura mental para tempos de colapso'],
+  },
+  'tu-marca-no-puede-serlo': {
+    es: ['Tu marca no puede serlo', 'Storytelling, copywriting emocional y estrategia de marketing digital'],
+    en: ['Your Brand Cannot Be', 'Storytelling, emotional copywriting and digital marketing strategy'],
+    fr: ['Votre marque ne peut pas l’être', 'Storytelling, copywriting émotionnel et stratégie de marketing digital'],
+    pt: ['Sua marca não pode ser', 'Storytelling, copywriting emocional e estratégia de marketing digital'],
+  },
+  'pesa-mas-la-simpatia': {
+    es: ['Pesa más la simpatía', 'Magnetismo personal, calor humano y conexión auténtica'],
+    en: ['Sympathy Weighs More', 'Personal magnetism, human warmth and genuine connection'],
+    fr: ['La sympathie pèse davantage', 'Magnétisme personnel, chaleur humaine et lien authentique'],
+    pt: ['A simpatia pesa mais', 'Magnetismo pessoal, calor humano e conexão autêntica'],
+  },
+  'heridas-invisibles': {
+    es: ['Heridas invisibles', 'Cómo están moldeando tu realidad'],
+    en: ['Invisible Wounds', 'How they are shaping your reality'],
+    fr: ['Blessures invisibles', 'Comment elles façonnent votre réalité'],
+    pt: ['Feridas invisíveis', 'Como estão moldando sua realidade'],
+  },
+};
+const html = (slug, [t, s]) => `<style>${css}
+*{box-sizing:border-box;margin:0}body{width:1024px;height:1536px;overflow:hidden;position:relative;background:linear-gradient(155deg,#fffaf0,#f6ead4 55%,#e6d2b1);color:#3c2f2f;font-family:Montserrat,sans-serif;text-align:center}
+.luz{position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 30%,#fff9 31%,#fffc 43%,transparent 44%,transparent 47%,#fff9 48%,#fffb 60%,transparent 61%);filter:blur(16px)}
+svg.g{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.38}
+main{position:absolute;inset:0;padding:112px 88px 96px;display:flex;flex-direction:column;align-items:center}
+h1{font:600 ${t.length > 27 ? 94 : t.length > 19 ? 104 : 118}px/1.06 "Playfair Display",serif;text-wrap:balance;letter-spacing:-.01em}
+p{font-size:33px;line-height:1.4;margin-top:28px;max-width:760px;text-wrap:balance;color:#5a4438}
+.a{flex:1;min-height:0;width:100%;margin:36px 0 30px;filter:drop-shadow(0 10px 12px #7a5a3a30)}b{font-weight:500;font-size:37px;letter-spacing:.24em;padding-left:.24em}</style>
+<div class="luz"></div><svg class="g"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .33 0 0 0 .42 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<main><h1>${t}</h1><p>${s}</p><svg class="a" viewBox="0 0 720 680"><defs><linearGradient id="o" gradientUnits="userSpaceOnUse" x1="100" y1="60" x2="620" y2="640"><stop stop-color="#e2bd62"/><stop offset=".5" stop-color="#b07d1f"/><stop offset="1" stop-color="#e8c878"/></linearGradient></defs>${ARTE[slug]}</svg><b>NOA DREVAIA</b></main>`;
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1024, height: 1536 } });
+  for (const [slug, L] of Object.entries(LIBROS)) for (const [l, tx] of Object.entries(L)) {
+    await p.setContent(html(slug, tx)); await p.evaluate(() => document.fonts.ready);
+    const png = path.join(OUT, `${slug}-${l}.png`); await p.screenshot({ path: png });
+    const c = await p.evaluate(() => [document.querySelector('h1').getBoundingClientRect().width, document.querySelector('.a').getBoundingClientRect().height]);
+    if (c[1] < 480) console.warn('arte pequeño', slug, l, c);
+  }
+  await b.close();
+})();
