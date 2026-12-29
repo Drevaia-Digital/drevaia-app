@@ -35,10 +35,10 @@ export function Hero({ language }: Props) {
     },
 
     patrones: {
-      es: "No es que no avances. Es que repites lo que no has sanado.",
-      en: "You're not stuck. You're repeating what hasn't healed.",
-      fr: "Tu n'es pas bloqué. Tu répètes ce qui n'a pas guéri.",
-      pt: "Você não está travado. Está repetindo o que não curou.",
+      es: "No es que no avances. Es que repites lo que aún no has entendido.",
+      en: "You're not stuck. You're repeating what you haven't understood yet.",
+      fr: "Tu n'es pas bloqué. Tu répètes ce que tu n'as pas encore compris.",
+      pt: "Você não está travado. Está repetindo o que ainda não entendeu.",
     },
   };
 
@@ -414,7 +414,7 @@ export function Hero({ language }: Props) {
               text-xl
               sm:text-2xl
               md:text-4xl
-              text-primary
+              text-[#e3b878]
               font-semibold
               mb-4
             "

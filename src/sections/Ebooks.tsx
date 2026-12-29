@@ -28,33 +28,33 @@ interface Collection {
 
 const uiText = {
   es: {
-    title: "No es solo lectura. Es transformación.",
+    title: "Lecturas que parecen hablar de ti.",
     subtitle:
-      "No puedes sanar lo que no escuchas. Aquí empiezas a entender lo que te pasa… y a cambiarlo.",
+      "Elige la que se parezca a lo que estás viviendo y empieza por ahí.",
     cta: "Empezar ahora",
     trust: "Acceso inmediato · Lectura privada · Sin complicaciones",
   },
 
   en: {
-    title: "This is not just reading. It’s transformation.",
+    title: "Books that seem to know your story.",
     subtitle:
-      "You can’t heal what you don’t listen to. This is where you begin to understand… and change.",
+      "Pick the one that sounds like what you’re living, and start there.",
     cta: "Start now",
     trust: "Instant access · Private reading · No complications",
   },
 
   fr: {
-    title: "Ce n’est pas juste lire. C’est se transformer.",
+    title: "Des lectures qui semblent parler de toi.",
     subtitle:
-      "Tu ne peux pas guérir ce que tu n’écoutes pas. Ici commence le changement.",
+      "Choisis celle qui ressemble à ce que tu vis, et commence par là.",
     cta: "Commencer maintenant",
     trust: "Accès immédiat · Lecture privée · Sans complication",
   },
 
   pt: {
-    title: "Não é apenas leitura. É transformação.",
+    title: "Leituras que parecem falar de você.",
     subtitle:
-      "Você não pode curar o que não escuta. Aqui começa a mudança.",
+      "Escolha a que mais se parece com o que você está vivendo e comece por ela.",
     cta: "Começar agora",
     trust: "Acesso imediato · Leitura privada · Sem complicações",
   },
@@ -64,7 +64,7 @@ const collections: Collection[] = [
   {
     id: "es",
     name: "Español",
-    subtitle: "Sanación emocional profunda",
+    subtitle: "Para ponerle nombre a lo que sientes",
     flag: "🇪🇸",
 
     books: [
@@ -115,7 +115,7 @@ const collections: Collection[] = [
   {
     id: "en",
     name: "English",
-    subtitle: "Emotional transformation",
+    subtitle: "To put a name to what you feel",
     flag: "🇬🇧",
 
     books: [
@@ -166,7 +166,7 @@ const collections: Collection[] = [
   {
     id: "fr",
     name: "Français",
-    subtitle: "Guérison intérieure",
+    subtitle: "Pour mettre des mots sur ce que tu ressens",
     flag: "🇫🇷",
 
     books: [
@@ -217,7 +217,7 @@ const collections: Collection[] = [
   {
     id: "pt",
     name: "Português",
-    subtitle: "Transformação emocional",
+    subtitle: "Para dar nome ao que você sente",
     flag: "🇧🇷",
 
     books: [
