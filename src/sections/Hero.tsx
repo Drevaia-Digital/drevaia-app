@@ -414,7 +414,7 @@ export function Hero({ language }: Props) {
               text-xl
               sm:text-2xl
               md:text-4xl
-              text-primary
+              text-[#e3b878]
               font-semibold
               mb-4
             "
