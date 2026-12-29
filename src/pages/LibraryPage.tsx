@@ -5,14 +5,13 @@ import { useLanguage } from '@/context/LanguageContext';
 import { Navigation } from '@/sections/Navigation';
 import { Footer } from '@/sections/Footer';
 import { SEO } from '@/partials/SEO';
-import { supabase } from '@/lib/supabase';
+import { fetchBooks, isOwnBook, type BookRow as Row } from '@/lib/books';
 import { trackEvent } from '@/lib/analytics';
 import { addToHistory } from '@/lib/userHistory';
-import { getBookCover, getBookPrice, getBookTitle, publicSlug } from '@/lib/bookTitles';
+import { getBookCover, getBookPrice, getBookTitle } from '@/lib/bookTitles';
 import { getFicha, type Momento } from '@/content/fichas';
 import type { Language } from '@/i18n';
 
-type Row = Record<string, unknown> & { id: string; title: string; slug: string; language?: string };
 type Grupo = Momento | 'otros';
 
 const ORDEN: Grupo[] = ['lejos', 'duele', 'limites', 'camino', 'trabajo', 'otros'];
@@ -65,10 +64,10 @@ export default function LibraryPage() {
 
   useEffect(() => {
     let alive = true;
-    supabase.from('books').select('*').then(({ data, error }) => {
+    fetchBooks().then(({ books, failed }) => {
       if (!alive) return;
-      if (error) setFailed(true);
-      else setRows(((data ?? []) as Row[]).filter((b) => b.slug).map((b) => ({ ...b, slug: publicSlug(b.slug) })));
+      if (failed) setFailed(true);
+      else setRows(books);
     });
     return () => { alive = false; };
   }, [attempt]);
@@ -85,11 +84,12 @@ export default function LibraryPage() {
   const groups = useMemo(() => {
     const by = new Map<Grupo, Row[]>();
     for (const b of rows ?? []) {
+      if (isOwnBook(b.slug) && !b[`buy_url_${lang}`]) continue; // sin edición en este idioma
       const g = getFicha(b.slug).momento ?? 'otros';
       by.set(g, [...(by.get(g) ?? []), b]);
     }
     return ORDEN.filter((g) => by.has(g)).map((g) => [g, by.get(g)!] as const);
-  }, [rows]);
+  }, [rows, lang]);
 
   // Enlace directo a una situación (/library#duele): las secciones aparecen después de cargar los libros.
   useEffect(() => {

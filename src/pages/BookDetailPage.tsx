@@ -5,7 +5,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { Navigation } from '@/sections/Navigation';
 import { Footer } from '@/sections/Footer';
 import { SEO } from '@/partials/SEO';
-import { supabase } from '@/lib/supabase';
+import { fetchBooks, isOwnBook, type BookRow as Row } from '@/lib/books';
 import { trackEvent } from '@/lib/analytics';
 import { FavoriteButtonSupabase } from '@/components/FavoriteButtonSupabase';
 import { usePageTracking } from '@/hooks/useAnalytics';
@@ -13,13 +13,11 @@ import { getBookCover, getBookPrice, getBookTitle, getBuyUrl, publicSlug } from 
 import { getFicha } from '@/content/fichas';
 import type { Language } from '@/i18n';
 
-type Row = Record<string, unknown> & { id: string; title: string; slug: string; language?: string };
-
 const SERIF = { fontFamily: '"Playfair Display", Georgia, "Times New Roman", serif' };
 
 const TXT = {
   es: {
-    back: 'Biblioteca', by: 'por', buy: 'Comprar el ebook', get: 'Recibir el ebook', free: 'Gratis', price: 'Precio',
+    back: 'Biblioteca', by: 'por', buy: 'Comprar el ebook', sample: 'Leer el comienzo gratis', get: 'Recibir el ebook', free: 'Gratis', price: 'Precio',
     pages: 'páginas', how: 'La compra se completa en Payhip.',
     edition: 'Esta edición está en', next: 'Para seguir leyendo', more: 'Ver la lectura', loading: 'Abriendo el libro…',
     missing: 'No encontramos este libro.', failed: 'No pudimos abrir este libro. Revisa tu conexión e inténtalo de nuevo.', retry: 'Reintentar',
@@ -28,7 +26,7 @@ const TXT = {
     langs: { es: 'español', en: 'inglés', fr: 'francés', pt: 'portugués' },
   },
   en: {
-    back: 'Library', by: 'by', buy: 'Buy the ebook', get: 'Get the ebook', free: 'Free', price: 'Price',
+    back: 'Library', by: 'by', buy: 'Buy the ebook', sample: 'Read the opening for free', get: 'Get the ebook', free: 'Free', price: 'Price',
     pages: 'pages', how: 'Checkout takes place on Payhip.',
     edition: 'This edition is in', next: 'Keep reading', more: 'See this book', loading: 'Opening the book…',
     missing: 'We could not find this book.', failed: 'We could not open this book. Check your connection and try again.', retry: 'Try again',
@@ -37,7 +35,7 @@ const TXT = {
     langs: { es: 'Spanish', en: 'English', fr: 'French', pt: 'Portuguese' },
   },
   fr: {
-    back: 'Bibliothèque', by: 'par', buy: 'Acheter l’ebook', get: 'Recevoir l’ebook', free: 'Gratuit', price: 'Prix',
+    back: 'Bibliothèque', by: 'par', buy: 'Acheter l’ebook', sample: 'Lire le début gratuitement', get: 'Recevoir l’ebook', free: 'Gratuit', price: 'Prix',
     pages: 'pages', how: 'Le paiement se fait sur Payhip.',
     edition: 'Cette édition est en', next: 'Pour continuer à lire', more: 'Voir ce livre', loading: 'Ouverture du livre…',
     missing: 'Nous n’avons pas trouvé ce livre.', failed: 'Impossible d’ouvrir ce livre. Vérifie ta connexion et réessaie.', retry: 'Réessayer',
@@ -46,7 +44,7 @@ const TXT = {
     langs: { es: 'espagnol', en: 'anglais', fr: 'français', pt: 'portugais' },
   },
   pt: {
-    back: 'Biblioteca', by: 'por', buy: 'Comprar o ebook', get: 'Receber o ebook', free: 'Grátis', price: 'Preço',
+    back: 'Biblioteca', by: 'por', buy: 'Comprar o ebook', sample: 'Ler o começo grátis', get: 'Receber o ebook', free: 'Grátis', price: 'Preço',
     pages: 'páginas', how: 'A compra é concluída no Payhip.',
     edition: 'Esta edição está em', next: 'Para continuar lendo', more: 'Ver a leitura', loading: 'Abrindo o livro…',
     missing: 'Não encontramos este livro.', failed: 'Não conseguimos abrir este livro. Verifique sua conexão e tente de novo.', retry: 'Tentar de novo',
@@ -71,16 +69,14 @@ export function BookDetailPage() {
 
   useEffect(() => {
     let alive = true;
-    supabase
-      .from('books')
-      .select('*')
-      .then(({ data, error }) => {
-        if (!alive) return;
-        if (error) setFailed(true);
-        else setRows(((data ?? []) as Row[]).map((r) => ({ ...r, slug: publicSlug(r.slug) })));
-      });
+    fetchBooks().then(({ books, failed }) => {
+      if (!alive) return;
+      // Un libro del repositorio se puede abrir aunque la tabla no responda.
+      if (failed && !isOwnBook(slug)) setFailed(true);
+      else setRows(books);
+    });
     return () => { alive = false; };
-  }, [attempt]);
+  }, [attempt, slug]);
 
   // Cada libro es una sola fila (en español) con un enlace de compra por idioma.
   // Si algún día hay una fila propia del idioma, tiene prioridad.
@@ -129,6 +125,8 @@ export function BookDetailPage() {
   const next = (ficha.sigue ?? []).map((s) => find(s)).filter((b): b is Row => !!b && b.id !== book.id).slice(0, 3);
   // Solo la edición del idioma de la fila es una página propia; las demás apuntan a ella.
   const canonical = `https://drevaia.com/${rowLang}/books/${book.slug}`;
+
+  const sample = text(book.sample_url);
 
   const buyButton = (extra = '') =>
     buy && (
@@ -203,6 +201,11 @@ export function BookDetailPage() {
               )}
               <div className="flex flex-wrap items-center gap-4">
                 {buyButton('w-full sm:w-auto')}
+                {sample && (
+                  <a href={sample} target="_blank" rel="noopener" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-md border-2 border-[#3c2f2f] px-6 py-3 text-center text-lg font-semibold hover:bg-[#fffaf0] sm:w-auto">
+                    {t.sample}
+                  </a>
+                )}
                 <FavoriteButtonSupabase id={book.id} type="book" title={title} url={`/${lang}/books/${book.slug}`} image={cover} language={lang} variant="outline" size="lg" />
               </div>
               {buy && (

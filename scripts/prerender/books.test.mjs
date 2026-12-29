@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { TYPO_COVERS, buyUrlOf, coverOf, catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
+import { withOwn, TYPO_COVERS, buyUrlOf, coverOf, catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const rows = JSON.parse(fs.readFileSync(path.join(dir, "__fixtures__/books.sample.json"), "utf8"));
@@ -113,4 +113,17 @@ test("las etiquetas y categorías que prometen sanar no se publican", () => {
   const [b] = selectBooks([{ language: "es", slug: "susurros", title: "Susurros", description: "Texto de la tabla.", category: "Sanación", tags: ["calma", "sanación interior"] }]);
   assert.deepEqual([b.category, b.tags], ["", ["calma"]]);
   assert.match(b.description, /días difíciles/);
+});
+
+test("los libros del repositorio se suman a la tabla, sin duplicar y nunca solos", () => {
+  assert.deepEqual(withOwn([]), []);
+  const all = selectBooks(withOwn(rows));
+  const own = all.find((b) => b.slug === "porque-lo-escribi");
+  assert.equal(all.length, 4);
+  const html = renderBookPage(template, own, all);
+  assert.match(html, /href="https:\/\/payhip\.com\/b\/7Tfiu"/);
+  assert.match(html, /href="\/muestras\/porque-lo-escribi\.pdf"/);
+  for (const f of [own.image, own.sample_url]) assert.ok(fs.existsSync(path.join(dir, "../../public", f)), f);
+  const row = { ...own, id: "tabla" };
+  assert.deepEqual(withOwn([row]), [row]);
 });
