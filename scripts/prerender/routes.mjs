@@ -57,7 +57,11 @@ export function buildRedirects({ booksPrerendered, bookSlugs = [] }) {
   // La ficha en en/fr/pt sale de la misma fila que la española (título y compra por idioma) y su
   // canonical apunta a ella: se sirve como SPA, solo para los libros que existen.
   else for (const s of bookSlugs) for (const l of LANGS) if (l !== "es") lines.push(`/${l}/books/${encodeURI(s)} /spa 200`);
-  return lines.join("\n") + "\n";
+  // Cloudflare admite 2000 reglas fijas y 100 con comodín, y desde la primera con comodín cuenta
+  // todas como tales: las fijas van delante o las últimas se ignoran en silencio.
+  const [head, ...rules] = lines;
+  const dynamic = (l) => /[:*]/.test(l.split(" ")[0]);
+  return [head, ...rules.filter((l) => !dynamic(l)), ...rules.filter(dynamic)].join("\n") + "\n";
 }
 
 export function withNoindex(html) {
