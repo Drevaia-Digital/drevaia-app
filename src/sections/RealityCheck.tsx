@@ -18,16 +18,16 @@ export function RealityCheck() {
       buy: "Acceder ahora",
       preCTA: {
         line1: "No es que no puedas… es que llevas demasiado tiempo sosteniendo todo solo.",
-        line2: "Este ebook no es teoría. Es una forma de entender lo que te pasa… y empezar a cambiarlo.",
+        line2: "Este ebook no es teoría. Es una forma de entender lo que te pasa, a tu ritmo.",
         trust: "Acceso inmediato · Lectura privada · Pago único",
-        close: "Cuando lo entiendes, todo empieza a cambiar.",
+        close: "Ponerle nombre ya es un primer paso.",
       },
       items: [
         {
           emotion: 'ansiedad',
           title: "No es falta de disciplina",
           desc: "Es agotamiento emocional acumulado",
-          cta: "Ver solución",
+          cta: "Ver la lectura",
           blog: "/blog/por-que-me-siento-vacio",
           link: "https://payhip.com/b/Wz0IG",
         },
@@ -60,16 +60,16 @@ export function RealityCheck() {
       buy: "Access now",
       preCTA: {
         line1: "It’s not that you can’t… you’ve just been carrying too much for too long.",
-        line2: "This isn’t theory. It’s a way to understand what’s happening to you… and start changing it.",
+        line2: "This isn’t theory. It’s a way to understand what’s happening to you, at your own pace.",
         trust: "Instant access · Private reading · One-time payment",
-        close: "Once you understand it, everything starts to shift.",
+        close: "Naming it is already a first step.",
       },
       items: [
         {
           emotion: 'ansiedad',
           title: "It’s not lack of discipline",
           desc: "It’s accumulated emotional exhaustion",
-          cta: "See solution",
+          cta: "See the book",
           blog: "/blog/why-do-i-feel-empty",
           link: "https://payhip.com/b/BYviE",
         },
@@ -102,16 +102,16 @@ export function RealityCheck() {
       buy: "Accéder maintenant",
       preCTA: {
         line1: "Ce n’est pas que tu ne peux pas… tu portes simplement trop depuis trop longtemps.",
-        line2: "Ce livre n’est pas de la théorie. C’est une façon de comprendre ce que tu vis… et de commencer à changer.",
+        line2: "Ce livre n’est pas de la théorie. C’est une façon de comprendre ce que tu vis, à ton rythme.",
         trust: "Accès immédiat · Lecture privée · Paiement unique",
-        close: "Quand tu comprends, tout commence à changer.",
+        close: "Mettre des mots dessus, c’est déjà un premier pas.",
       },
       items: [
         {
           emotion: 'ansiedad',
           title: "Ce n’est pas un manque de discipline",
           desc: "C’est un épuisement émotionnel accumulé",
-          cta: "Voir la solution",
+          cta: "Voir la lecture",
           blog: "/blog/pourquoi-je-me-sens-vide",
           link: "https://payhip.com/b/6xTwV",
         },
@@ -144,16 +144,16 @@ export function RealityCheck() {
       buy: "Acessar agora",
       preCTA: {
         line1: "Não é que você não consiga… você só tem carregado tudo sozinho por tempo demais.",
-        line2: "Este ebook não é teoria. É uma forma de entender o que você está vivendo… e começar a mudar.",
+        line2: "Este ebook não é teoria. É uma forma de entender o que você está vivendo, no seu ritmo.",
         trust: "Acesso imediato · Leitura privada · Pagamento único",
-        close: "Quando você entende, tudo começa a mudar.",
+        close: "Dar um nome a isso já é um primeiro passo.",
       },
       items: [
         {
           emotion: 'ansiedad',
           title: "Não é falta de disciplina",
           desc: "É exaustão emocional acumulada",
-          cta: "Ver solução",
+          cta: "Ver a leitura",
           blog: "/blog/por-que-me-sinto-vazio",
           link: "https://payhip.com/b/OWV4T",
         },

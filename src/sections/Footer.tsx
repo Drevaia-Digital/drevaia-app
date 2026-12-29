@@ -56,7 +56,7 @@ const FacebookIcon = () => (
 const footerTranslations = {
   es: {
     description:
-      "Una biblioteca emocional diseñada para sanar, evolucionar y transformar tu vida desde dentro.",
+      "Una biblioteca emocional para entender lo que sientes y volver a ti, a tu ritmo.",
     explore: "Explorar",
     ebooks: "Ebooks",
     blog: "Blog",
@@ -73,7 +73,7 @@ const footerTranslations = {
 
   en: {
     description:
-      "An emotional library designed to heal, evolve and transform your life from within.",
+      "An emotional library to understand what you feel and return to yourself, at your own pace.",
     explore: "Explore",
     ebooks: "Ebooks",
     blog: "Blog",
@@ -90,7 +90,7 @@ const footerTranslations = {
 
   fr: {
     description:
-      "Une bibliothèque émotionnelle conçue pour guérir, évoluer et transformer votre vie de l'intérieur.",
+      "Une bibliothèque émotionnelle pour comprendre ce que vous ressentez et revenir à vous, à votre rythme.",
     explore: "Explorer",
     ebooks: "Ebooks",
     blog: "Blog",
@@ -107,7 +107,7 @@ const footerTranslations = {
 
   pt: {
     description:
-      "Uma biblioteca emocional criada para curar, evoluir e transformar sua vida de dentro para fora.",
+      "Uma biblioteca emocional para entender o que você sente e voltar a você, no seu ritmo.",
     explore: "Explorar",
     ebooks: "Ebooks",
     blog: "Blog",

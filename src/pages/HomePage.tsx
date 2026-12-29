@@ -47,23 +47,23 @@ useEffect(() => {
 
   const seo = {
     es: {
-      title: 'Drevaia Digital | Sanación emocional y crecimiento personal',
-      desc: 'Ebooks y recursos para sanar heridas emocionales, crecer y transformar tu vida.',
+      title: 'Drevaia Digital | Libros para entender lo que sientes',
+      desc: 'Libros breves sobre heridas emocionales, vacío, límites y vínculos, para entender lo que sientes y volver a ti a tu ritmo.',
     },
 
     en: {
-      title: 'Drevaia Digital | Emotional Healing and Personal Growth',
-      desc: 'Books and resources to heal emotional wounds and transform your life.',
+      title: 'Drevaia Digital | Books to understand what you feel',
+      desc: 'Short books on emotional wounds, emptiness, boundaries and relationships, to understand what you feel at your own pace.',
     },
 
     fr: {
-      title: 'Drevaia Digital | Guérison émotionnelle et croissance personnelle',
-      desc: 'Ressources pour guérir intérieurement et transformer votre vie.',
+      title: 'Drevaia Digital | Des livres pour comprendre ce que tu ressens',
+      desc: 'Des livres courts sur les blessures émotionnelles, le vide, les limites et les liens, pour comprendre ce que tu ressens à ton rythme.',
     },
 
     pt: {
-      title: 'Drevaia Digital | Cura emocional e crescimento pessoal',
-      desc: 'Recursos para curar feridas emocionais e transformar sua vida.',
+      title: 'Drevaia Digital | Livros para entender o que você sente',
+      desc: 'Livros breves sobre feridas emocionais, vazio, limites e vínculos, para entender o que você sente no seu ritmo.',
     },
 
   }[language];

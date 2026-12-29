@@ -201,8 +201,8 @@ sidebar: {
     },
     hero: {
       subtitle: 'Santuario Digital de Transformación Emocional',
-      title: 'Donde la palabra se convierte en medicina',
-      description: 'Un espacio de sanación donde el diseño, la poesía y la espiritualidad se fusionan para guiarte hacia la claridad emocional y la reconexión con tu esencia.',
+      title: 'Donde la palabra te acompaña',
+      description: 'Lecturas breves y honestas para ponerle nombre a lo que sientes y volver a ti, a tu ritmo.',
       cta: 'Comenzar el viaje',
       ctaSecondary: 'Explorar eBooks',
     },
@@ -300,7 +300,7 @@ sidebar: {
       successMessage: 'Has dado el primer paso hacia tu transformación. Revisa tu correo para confirmar tu registro.',
     },
     footer: {
-      tagline: 'Donde la palabra se convierte en medicina',
+      tagline: 'Donde la palabra te acompaña',
       rights: 'Todos los derechos reservados',
       contact: 'Contacto',
       follow: 'Síguenos',
@@ -665,8 +665,8 @@ sidebar: {
     },
     hero: {
       subtitle: 'Santuário Digital de Transformação Emocional',
-      title: 'Onde a palavra se torna medicina',
-      description: 'Um espaço de cura onde design, poesia e espiritualidade se fundem para guiá-lo à clareza emocional e reconexão com sua essência.',
+      title: 'Onde a palavra acompanha você',
+      description: 'Leituras breves e honestas para dar nome ao que você sente e voltar a você, no seu ritmo.',
       cta: 'Começar a jornada',
       ctaSecondary: 'Explorar eBooks',
     },
@@ -789,7 +789,7 @@ sidebar: {
       successMessage: 'Você deu o primeiro passo em direção à sua transformação. Verifique seu e-mail para confirmar seu registro.',
     },
     footer: {
-      tagline: 'Onde a palavra se torna medicina',
+      tagline: 'Onde a palavra acompanha você',
       rights: 'Todos os direitos reservados',
       contact: 'Contato',
       follow: 'Siga-nos',
@@ -1125,8 +1125,8 @@ sidebar: {
     },
     hero: {
       subtitle: 'Sanctuaire Numérique de Transformation Émotionnelle',
-      title: 'Où la parole devient médecine',
-      description: 'Un espace de guérison où le design, la poésie et la spiritualité se fusionnent pour vous guider vers la clarté émotionnelle et la reconnexion avec votre essence.',
+      title: 'Où les mots vous accompagnent',
+      description: 'Des lectures brèves et sincères pour mettre des mots sur ce que vous ressentez et revenir à vous, à votre rythme.',
       cta: 'Commencer le voyage',
       ctaSecondary: 'Explorer les eBooks',
     },
@@ -1249,7 +1249,7 @@ sidebar: {
       successMessage: 'Vous avez fait le premier pas vers votre transformation. Vérifiez votre e-mail pour confirmer votre inscription.',
     },
     footer: {
-      tagline: 'Où la parole devient médecine',
+      tagline: 'Où les mots vous accompagnent',
       rights: 'Tous droits réservés',
       contact: 'Contact',
       follow: 'Suivez-nous',
@@ -1585,8 +1585,8 @@ sidebar: {
     },
     hero: {
       subtitle: 'Digital Sanctuary of Emotional Transformation',
-      title: 'Where words become medicine',
-      description: 'A healing space where design, poetry, and spirituality merge to guide you toward emotional clarity and reconnection with your essence.',
+      title: 'Where words keep you company',
+      description: 'Short, honest reads to put a name to what you feel and return to yourself, at your own pace.',
       cta: 'Start the journey',
       ctaSecondary: 'Explore eBooks',
     },
@@ -1709,7 +1709,7 @@ sidebar: {
       successMessage: 'You have taken the first step toward your transformation. Check your email to confirm your registration.',
     },
     footer: {
-      tagline: 'Where words become medicine',
+      tagline: 'Where words keep you company',
       rights: 'All rights reserved',
       contact: 'Contact',
       follow: 'Follow us',
