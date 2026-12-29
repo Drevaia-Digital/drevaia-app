@@ -1,7 +1,7 @@
 // Presentación editorial de cada ficha (/{idioma}/books/{slug}).
 // `vive`: la situación con la que la persona se reconoce. Describe lo que vive; no promete resultados.
 // `descripcion` y `momento` (grupo de la biblioteca) están en fichas.json, que también usa scripts/prerender/books.mjs.
-// `sigue`: lecturas que continúan la conversación, en orden. Solo slugs que existen en la tabla `books`.
+// `sigue`: lecturas que continúan la conversación, en orden. Solo slugs que existen en la tabla `books` o en libros-propios.json.
 import type { Language } from '@/i18n';
 import { publicSlug } from '@/lib/bookTitles';
 import TEXTOS from './fichas.json';
@@ -123,6 +123,15 @@ const FICHAS: Record<string, Ficha> = {
       pt: 'O que as pessoas lembram de você pesa mais do que o que você disse.',
     },
     sigue: ['de-invisible-a-referente', 'lidiar-contra-la-derrota', 'tu-marca-no-puede-serlo'],
+  },
+  'porque-lo-escribi': {
+    vive: {
+      es: 'Ese mensaje que escribes, borras y vuelves a empezar.',
+      en: 'That message you write, delete and start again.',
+      fr: 'Ce message que tu écris, effaces et recommences.',
+      pt: 'Aquela mensagem que você escreve, apaga e recomeça.',
+    },
+    sigue: ['heridas-invisibles', 'el-tiempo-no-pudo-borrar', 'susurros'],
   },
   'sabia-a-donde-queria-llegar': {
     vive: {

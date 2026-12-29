@@ -19,10 +19,10 @@ const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,119}$/i;
 const HIDDEN_STATUS = /^(draft|hidden|archived|unpublished|inactive|private|deleted|borrador|oculto)$/i;
 
 const LABELS = {
-  es: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoría", buy: "Ver el ebook", back: "Volver a la biblioteca", related: "También te puede interesar", catalog: "Todos los ebooks" },
-  en: { library: "Library", by: "By", pages: "pages", category: "Category", buy: "View the ebook", back: "Back to the library", related: "You may also like", catalog: "All ebooks" },
-  fr: { library: "Bibliothèque", by: "Par", pages: "pages", category: "Catégorie", buy: "Voir l'ebook", back: "Retour à la bibliothèque", related: "Vous aimerez aussi", catalog: "Tous les ebooks" },
-  pt: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoria", buy: "Ver o ebook", back: "Voltar à biblioteca", related: "Também pode gostar", catalog: "Todos os ebooks" },
+  es: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoría", buy: "Ver el ebook", sample: "Leer el comienzo gratis", back: "Volver a la biblioteca", related: "También te puede interesar", catalog: "Todos los ebooks" },
+  en: { library: "Library", by: "By", pages: "pages", category: "Category", buy: "View the ebook", sample: "Read the opening for free", back: "Back to the library", related: "You may also like", catalog: "All ebooks" },
+  fr: { library: "Bibliothèque", by: "Par", pages: "pages", category: "Catégorie", buy: "Voir l'ebook", sample: "Lire le début gratuitement", back: "Retour à la bibliothèque", related: "Vous aimerez aussi", catalog: "Tous les ebooks" },
+  pt: { library: "Biblioteca", by: "Por", pages: "páginas", category: "Categoria", buy: "Ver o ebook", sample: "Ler o começo grátis", back: "Voltar à biblioteca", related: "Também pode gostar", catalog: "Todos os ebooks" },
 };
 const LOCALE = { es: "es_ES", en: "en_US", fr: "fr_FR", pt: "pt_BR" };
 
@@ -33,6 +33,11 @@ const plain = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " 
 export const TYPO_COVERS = ["lidiar-contra-la-derrota", "tu-marca-no-puede-serlo", "pesa-mas-la-simpatia", "heridas-invisibles",
   "no-se-que-hacer-con-mi-vida", "cuando-el-miedo-te-encerro", "sensacion-de-ir-en-automatico", "mi-amigo-fiel"];
 const TEXTOS = JSON.parse(fs.readFileSync(new URL("../../src/content/fichas.json", import.meta.url), "utf8"));
+const PROPIOS = JSON.parse(fs.readFileSync(new URL("../../src/content/libros-propios.json", import.meta.url), "utf8"));
+/** Suma los libros del repositorio, como src/lib/books.ts. Sin tabla no se suman: publicar solo esos dejaría en 404 al resto. */
+export const withOwn = (rows) => rows.length
+  ? [...PROPIOS.filter((p) => !rows.some((b) => publicSlug(b?.slug).toLowerCase() === p.slug)), ...rows]
+  : rows;
 /** Dirección pública: igual que publicSlug en src/lib/bookTitles.ts. */
 export const publicSlug = (s) => String(s ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota", "sensacion-de-ir-en-automatico": "Sensación de ir en automático", "heridas-invisibles": "Heridas invisibles" };
@@ -233,6 +238,7 @@ export function renderBookPage(template, b, all) {
     facts ? `<ul>${facts}</ul>` : "",
     tags.length ? `<p>${tags.map(esc).join(" · ")}</p>` : "",
     buy ? `<p><a href="${esc(buy)}" rel="noopener">${esc(L.buy)}</a></p>` : "",
+    /^\/muestras\/[\w-]+\.pdf$/.test(String(b.sample_url ?? "")) ? `<p><a href="${b.sample_url}">${esc(L.sample)}</a></p>` : "",
     `<p><a href="/${lang}/library">${esc(L.back)}</a></p>`,
     `</article>`,
     relatedHtml(b, all),
@@ -324,7 +330,8 @@ async function main() {
     console.log("[books] sin dist/index.html: se omite");
     return;
   }
-  const { rows, source } = await loadBooks();
+  const { rows: table, source } = await loadBooks();
+  const rows = withOwn(table);
   const books = selectBooks(rows);
   if (!books.length) {
     console.warn(`[books] 0 libros publicables (fuente: ${source}): no se genera nada, la web sigue como SPA`);
