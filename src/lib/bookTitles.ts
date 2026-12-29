@@ -175,6 +175,8 @@ export function withLocalizedTitles<T extends { id?: string | number; title?: st
 // "Never Stop Dreaming" (EN, j28Or) es gratuito; ES/FR/PT cuestan 10,99.
 const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   "6d96fbf2-dc0c-4479-9f17-6f397f391e79": { en: 0 },
+  // reflexiones-para-reconectar-contigo-mismo: gratuito (confirmado por la autora, 29-12-2026)
+  "6181bebc-c42b-43cb-a877-536266677880": { es: 0, en: 0, fr: 0, pt: 0 },
 };
 
 // Devuelve el precio del libro en el idioma pedido (con respaldo en el de la BD).
