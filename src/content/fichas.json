@@ -1,0 +1,227 @@
+{
+ "sensacion-de-ir-en-automatico": {
+  "momento": "lejos",
+  "descripcion": {
+   "es": "Cumples, respondes, sigues. Y al final del día no recuerdas haber estado ahí. Una lectura para quien lleva demasiado tiempo funcionando y quiere volver a estar presente en su propia vida.",
+   "en": "You deliver, you answer, you carry on. And at the end of the day you don’t remember having been there. A read for anyone who has been functioning for too long and wants to be present in their own life again.",
+   "fr": "Tu assures, tu réponds, tu continues. Et le soir, tu ne te souviens pas d’avoir été là. Une lecture pour qui fonctionne depuis trop longtemps et veut redevenir présent dans sa propre vie.",
+   "pt": "Você cumpre, responde, segue. E no fim do dia não se lembra de ter estado ali. Uma leitura para quem funciona há tempo demais e quer voltar a estar presente na própria vida."
+  }
+ },
+ "espejos": {
+  "momento": "lejos",
+  "descripcion": {
+   "es": "Lo que más te mueve de los demás a veces habla de ti. Un libro para mirarte sin miedo y preguntarte qué estás viendo de ti en lo que ves afuera.",
+   "en": "What stirs you most in others sometimes speaks about you. A book to look at yourself without fear and ask what you are seeing of yourself in what you see outside.",
+   "fr": "Ce qui te touche le plus chez les autres parle parfois de toi. Un livre pour te regarder sans peur et te demander ce que tu vois de toi dans ce que tu vois dehors.",
+   "pt": "O que mais mexe com você nos outros às vezes fala de você. Um livro para se olhar sem medo e se perguntar o que você vê de si no que vê lá fora."
+  },
+  "vive": {
+   "es": "Hay reacciones que dicen más de ti que del otro.",
+   "en": "Some reactions say more about you than about the other person.",
+   "fr": "Certaines réactions en disent plus sur toi que sur l’autre.",
+   "pt": "Há reações que dizem mais sobre você do que sobre o outro."
+  }
+ },
+ "reflexiones-para-reconectar-contigo-mismo": {
+  "momento": "lejos",
+  "descripcion": {
+   "es": "Reflexiones breves para hacer una pausa, bajar el ruido y volver a escucharte. Se puede leer a tu ritmo, sin orden y sin prisa.",
+   "en": "Short reflections to pause, lower the noise and listen to yourself again. Read it at your own pace, in no particular order and without rush.",
+   "fr": "De courtes réflexions pour faire une pause, baisser le bruit et t’écouter à nouveau. À lire à ton rythme, sans ordre et sans hâte.",
+   "pt": "Reflexões breves para fazer uma pausa, baixar o ruído e voltar a se escutar. Para ler no seu ritmo, sem ordem e sem pressa."
+  },
+  "vive": {
+   "es": "Tanto ruido alrededor que ya no te escuchas.",
+   "en": "So much noise around that you no longer hear yourself.",
+   "fr": "Tant de bruit autour que tu ne t’entends plus.",
+   "pt": "Tanto ruído em volta que você já não se escuta."
+  }
+ },
+ "heridas-invisibles": {
+  "momento": "duele",
+  "descripcion": {
+   "es": "Hay cosas que viviste hace años y que todavía deciden por ti. Este libro acompaña a mirar cómo esas heridas que nadie ve influyen en lo que eliges, callas o repites.",
+   "en": "There are things you lived years ago that still decide for you. This book helps you look at how the wounds no one sees shape what you choose, silence or repeat.",
+   "fr": "Il y a des choses vécues il y a des années qui décident encore à ta place. Ce livre t’accompagne pour regarder comment ces blessures que personne ne voit influencent ce que tu choisis, tais ou répètes.",
+   "pt": "Há coisas que você viveu anos atrás e que ainda decidem por você. Este livro acompanha você a olhar como essas feridas que ninguém vê influenciam o que você escolhe, cala ou repete."
+  }
+ },
+ "el-tiempo-no-pudo-borrar": {
+  "momento": "duele",
+  "descripcion": {
+   "es": "Dicen que el tiempo lo arregla todo. A veces solo cambia de sitio lo que duele. Una reflexión sobre las marcas que quedan y lo que hacemos con ellas.",
+   "en": "They say time fixes everything. Sometimes it only moves the hurt somewhere else. A reflection on the marks that remain and what we do with them.",
+   "fr": "On dit que le temps arrange tout. Parfois, il ne fait que déplacer ce qui fait mal. Une réflexion sur les marques qui restent et ce que nous en faisons.",
+   "pt": "Dizem que o tempo resolve tudo. Às vezes ele só muda de lugar o que dói. Uma reflexão sobre as marcas que ficam e o que fazemos com elas."
+  }
+ },
+ "cuando-el-miedo-te-encerro": {
+  "momento": "duele",
+  "descripcion": {
+   "es": "Primero te protegió. Después empezó a decidir hasta dónde podías llegar. Un libro sobre el miedo que se vuelve costumbre y sobre cómo reconocerlo cuando habla por ti.",
+   "en": "First it protected you. Then it began to decide how far you could go. A book about fear that turns into habit, and how to recognize it when it speaks for you.",
+   "fr": "D’abord, elle t’a protégé. Puis elle a commencé à décider jusqu’où tu pouvais aller. Un livre sur la peur devenue habitude et sur la façon de la reconnaître quand elle parle à ta place.",
+   "pt": "Primeiro ele protegeu você. Depois começou a decidir até onde você podia ir. Um livro sobre o medo que vira costume e sobre como reconhecê-lo quando fala por você."
+  }
+ },
+ "mi-amigo-fiel": {
+  "momento": "duele",
+  "descripcion": {
+   "es": "Un perro no pregunta cómo te fue: se sienta a tu lado. Un libro sobre la lealtad, el cariño y ese vínculo que nos cambia.",
+   "en": "A dog doesn’t ask how your day went: it sits beside you. A book about loyalty, affection and that bond that changes us.",
+   "fr": "Un chien ne demande pas comment s’est passée ta journée : il s’assoit à côté de toi. Un livre sur la loyauté, la tendresse et ce lien qui nous change.",
+   "pt": "Um cachorro não pergunta como foi o seu dia: ele se senta ao seu lado. Um livro sobre a lealdade, o carinho e esse vínculo que nos muda."
+  }
+ },
+ "abrazos": {
+  "momento": "duele",
+  "descripcion": {
+   "es": "Un libro íntimo sobre el amor propio en los días en que nadie más aparece. Para leer cuando necesitas un poco de compañía.",
+   "en": "An intimate book about self-love on the days when no one else shows up. To read when you need a little company.",
+   "fr": "Un livre intime sur l’amour de soi, les jours où personne d’autre n’est là. À lire quand tu as besoin d’un peu de compagnie.",
+   "pt": "Um livro íntimo sobre o amor-próprio nos dias em que ninguém mais aparece. Para ler quando você precisa de um pouco de companhia."
+  },
+  "vive": {
+   "es": "Sostener a todos y no saber quién te sostiene a ti.",
+   "en": "Holding everyone up and not knowing who holds you.",
+   "fr": "Soutenir tout le monde sans savoir qui te soutient, toi.",
+   "pt": "Sustentar todo mundo e não saber quem sustenta você."
+  }
+ },
+ "susurros": {
+  "momento": "duele",
+  "descripcion": {
+   "es": "Mensajes suaves para los días difíciles. Palabras que se leen despacio, cuando el ruido del mundo pesa demasiado.",
+   "en": "Gentle messages for difficult days. Words to be read slowly, when the noise of the world weighs too much.",
+   "fr": "Des messages doux pour les jours difficiles. Des mots à lire lentement, quand le bruit du monde pèse trop.",
+   "pt": "Mensagens suaves para os dias difíceis. Palavras para ler devagar, quando o ruído do mundo pesa demais."
+  },
+  "vive": {
+   "es": "Lo que tu alma dice cuando todo calla.",
+   "en": "What your soul says when all else is silent.",
+   "fr": "Ce que dit ton âme quand tout se tait.",
+   "pt": "O que a sua alma diz quando tudo se cala."
+  }
+ },
+ "como-decir-no-sin-culpa": {
+  "momento": "limites",
+  "descripcion": {
+   "es": "Dices que sí y luego te enfadas contigo. Una lectura sobre poner límites, contar contigo y sostener un «no» sin dar mil explicaciones.",
+   "en": "You say yes and then get angry with yourself. A read about setting limits, counting yourself in and holding a “no” without a thousand explanations.",
+   "fr": "Tu dis oui, puis tu t’en veux. Une lecture pour poser des limites, compter avec toi et tenir un « non » sans mille explications.",
+   "pt": "Você diz sim e depois se irrita consigo. Uma leitura sobre colocar limites, contar com você e sustentar um “não” sem mil explicações."
+  }
+ },
+ "cuidar-tu-mente": {
+  "momento": "limites",
+  "descripcion": {
+   "es": "Descansar no es algo que se gana cuando ya no puedes más. Un libro sobre cuidar tu mente mientras sostienes todo lo demás, sin sentir que le robas tiempo a nadie.",
+   "en": "Rest is not something you earn once you can’t go on. A book about caring for your mind while you hold up everything else, without feeling you are stealing time from anyone.",
+   "fr": "Le repos ne se mérite pas quand on n’en peut plus. Un livre pour prendre soin de ton esprit pendant que tu portes tout le reste, sans avoir l’impression de voler du temps à quelqu’un.",
+   "pt": "Descansar não é algo que se conquista quando você já não aguenta mais. Um livro sobre cuidar da mente enquanto você sustenta todo o resto, sem sentir que rouba tempo de alguém."
+  }
+ },
+ "brainrot": {
+  "momento": "limites",
+  "descripcion": {
+   "es": "Abres el teléfono un momento y se te va la tarde. Un análisis de lo que el consumo digital constante hace con tu atención, contado sin culpas.",
+   "en": "You open your phone for a moment and the afternoon is gone. A look at what constant digital consumption does to your attention, told without blame.",
+   "fr": "Tu ouvres ton téléphone un instant et l’après-midi a disparu. Une analyse de ce que la consommation numérique constante fait à ton attention, sans culpabiliser.",
+   "pt": "Você abre o celular por um instante e a tarde se vai. Uma análise do que o consumo digital constante faz com a sua atenção, sem culpas."
+  },
+  "vive": {
+   "es": "Deslizar sin parar y no recordar nada de lo que viste.",
+   "en": "Scrolling non-stop and remembering nothing you saw.",
+   "fr": "Faire défiler sans fin et ne rien retenir de ce que tu as vu.",
+   "pt": "Rolar a tela sem parar e não lembrar de nada do que viu."
+  }
+ },
+ "mas-alla-de-la-pantalla": {
+  "momento": "limites",
+  "descripcion": {
+   "es": "Hablas con todo el mundo y hace días que no miras a nadie a los ojos. Una lectura para recuperar presencia fuera de la pantalla.",
+   "en": "You talk to everyone and haven’t looked anyone in the eye for days. A read about recovering presence beyond the screen.",
+   "fr": "Tu parles à tout le monde et cela fait des jours que tu n’as regardé personne dans les yeux. Une lecture pour retrouver de la présence hors de l’écran.",
+   "pt": "Você fala com todo mundo e há dias não olha ninguém nos olhos. Uma leitura para recuperar presença fora da tela."
+  }
+ },
+ "no-se-que-hacer-con-mi-vida": {
+  "momento": "camino",
+  "descripcion": {
+   "es": "Por fuera todo está en orden. Por dentro no sabes hacia dónde vas. Un libro con reflexiones y herramientas para ordenar lo que sientes y pensar un siguiente paso.",
+   "en": "On the outside everything is in order. Inside you don’t know where you are heading. A book with reflections and tools to sort out what you feel and think about a next step.",
+   "fr": "De l’extérieur, tout est en ordre. À l’intérieur, tu ne sais pas où tu vas. Un livre de réflexions et d’outils pour mettre de l’ordre dans ce que tu ressens et penser à un prochain pas.",
+   "pt": "Por fora está tudo em ordem. Por dentro você não sabe para onde vai. Um livro com reflexões e ferramentas para organizar o que você sente e pensar em um próximo passo."
+  }
+ },
+ "sabia-a-donde-queria-llegar": {
+  "momento": "camino",
+  "descripcion": {
+   "es": "Una guía para construir tu propio sendero cuando tienes una visión clara y todavía no existe un camino para llegar a ella.",
+   "en": "A guide to building your own path when your vision is clear and there is still no road that leads to it.",
+   "fr": "Un guide pour construire ton propre sentier quand ta vision est claire et qu’aucun chemin n’y mène encore.",
+   "pt": "Um guia para construir a sua própria trilha quando a visão é clara e ainda não existe um caminho até ela."
+  }
+ },
+ "nunca-pares-de-sonar": {
+  "momento": "camino",
+  "descripcion": {
+   "es": "Una lectura para quien sabe que puede más y nota que se ha ido conformando.",
+   "en": "A read for anyone who knows they have more in them and notices they have been settling.",
+   "fr": "Une lecture pour qui sait qu’il peut plus et remarque qu’il s’est peu à peu contenté de moins.",
+   "pt": "Uma leitura para quem sabe que pode mais e percebe que foi se conformando."
+  }
+ },
+ "lidiar-contra-la-derrota": {
+  "momento": "camino",
+  "descripcion": {
+   "es": "Hay caídas que no se arreglan con ánimo. Una guía práctica para ordenar la cabeza después de un golpe y volver a tomar decisiones.",
+   "en": "Some falls are not fixed with encouragement. A practical guide to put your mind in order after a blow and make decisions again.",
+   "fr": "Certaines chutes ne se réparent pas avec des encouragements. Un guide pratique pour remettre de l’ordre dans ta tête après un coup dur et recommencer à décider.",
+   "pt": "Há quedas que não se resolvem com ânimo. Um guia prático para organizar a cabeça depois de um golpe e voltar a tomar decisões."
+  }
+ },
+ "de-invisible-a-referente": {
+  "momento": "trabajo",
+  "descripcion": {
+   "es": "Haces un buen trabajo y casi nadie lo sabe. Una estructura para ordenar tu identidad digital y que se entienda qué haces, para quién y por qué.",
+   "en": "You do good work and almost no one knows. A structure to organize your digital identity so people understand what you do, for whom and why.",
+   "fr": "Tu fais du bon travail et presque personne ne le sait. Une structure pour organiser ton identité numérique et faire comprendre ce que tu fais, pour qui et pourquoi.",
+   "pt": "Você faz um bom trabalho e quase ninguém sabe. Uma estrutura para organizar a sua identidade digital e deixar claro o que você faz, para quem e por quê."
+  }
+ },
+ "tu-marca-no-puede-serlo": {
+  "momento": "trabajo",
+  "descripcion": {
+   "es": "Cuando intentas sonar como todos, nadie te recuerda. Una lectura sobre dejar de encajar en moldes y comunicar desde lo que de verdad eres.",
+   "en": "When you try to sound like everyone else, no one remembers you. A read about leaving the molds behind and communicating from who you really are.",
+   "fr": "Quand tu essaies de parler comme tout le monde, personne ne se souvient de toi. Une lecture pour sortir des moules et communiquer à partir de ce que tu es vraiment.",
+   "pt": "Quando você tenta soar como todo mundo, ninguém se lembra de você. Uma leitura sobre sair dos moldes e comunicar a partir do que você realmente é."
+  }
+ },
+ "pesa-mas-la-simpatia": {
+  "momento": "trabajo",
+  "descripcion": {
+   "es": "Un enfoque sobre el liderazgo humano y la conexión genuina: por qué la forma en que tratas a alguien se queda más tiempo que tus argumentos.",
+   "en": "A look at human leadership and genuine connection: why the way you treat someone stays longer than your arguments.",
+   "fr": "Un regard sur le leadership humain et le lien sincère : pourquoi ta façon de traiter quelqu’un reste plus longtemps que tes arguments.",
+   "pt": "Um olhar sobre a liderança humana e a conexão genuína: por que a forma como você trata alguém fica mais tempo do que os seus argumentos."
+  }
+ },
+ "guia-seo-ia": {
+  "momento": "trabajo",
+  "descripcion": {
+   "es": "Una guía de posicionamiento web con apoyo de inteligencia artificial para marcas, blogs y tiendas en línea.",
+   "en": "A guide to search visibility with the support of artificial intelligence for brands, blogs and online stores.",
+   "fr": "Un guide de référencement web avec l’appui de l’intelligence artificielle pour les marques, les blogs et les boutiques en ligne.",
+   "pt": "Um guia de posicionamento na web com apoio de inteligência artificial para marcas, blogs e lojas online."
+  },
+  "vive": {
+   "es": "Publicar durante meses y que nadie te encuentre.",
+   "en": "Publishing for months and no one finding you.",
+   "fr": "Publier pendant des mois et que personne ne te trouve.",
+   "pt": "Publicar durante meses e ninguém encontrar você."
+  }
+ }
+}

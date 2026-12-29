@@ -11,9 +11,10 @@ type Titles = Partial<Record<Lang, string>>;
 const TITLES: Record<string, Titles> = {
   // heridas-invisibles
   "ff640d97-3130-4220-9178-966a83f1a1e2": {
-    en: "Discover How Your Invisible Wounds Are Shaping Your Reality… and How to Free Yourself",
-    fr: "Découvrez comment vos blessures invisibles façonnent votre réalité… et comment vous en libérer",
-    pt: "Descubra como suas feridas invisíveis estão moldando sua realidade… e como se libertar delas",
+    es: "Heridas invisibles",
+    en: "Invisible Wounds",
+    fr: "Blessures invisibles",
+    pt: "Feridas invisíveis",
   },
   // sabia-a-donde-queria-llegar
   "756dd666-0e7e-4df4-85c1-54fea5b4722e": {
@@ -114,6 +115,7 @@ const TITLES: Record<string, Titles> = {
   },
   // lidiar-contra-la-derrota
   "b27147af-22fd-4a85-bb55-f66722e8287d": {
+    es: "Liderar contra la derrota",
     en: "Leading Against Defeat",
     fr: "Leader contre la défaite",
     pt: "Liderar contra a derrota",
@@ -173,6 +175,8 @@ export function withLocalizedTitles<T extends { id?: string | number; title?: st
 // "Never Stop Dreaming" (EN, j28Or) es gratuito; ES/FR/PT cuestan 10,99.
 const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   "6d96fbf2-dc0c-4479-9f17-6f397f391e79": { en: 0 },
+  // reflexiones-para-reconectar-contigo-mismo: gratuito (confirmado por la autora, 29-12-2026)
+  "6181bebc-c42b-43cb-a877-536266677880": { es: 0, en: 0, fr: 0, pt: 0 },
 };
 
 // Devuelve el precio del libro en el idioma pedido (con respaldo en el de la BD).
@@ -183,4 +187,48 @@ export function getBookPrice(
   if (!book) return undefined;
   const override = PRICE_OVERRIDES[String(book.id ?? "")]?.[normalizeLang(language)];
   return override !== undefined ? override : (book.price ?? undefined);
+}
+
+const HTTPS = /^https:\/\/[^\s"<>]+$/i;
+
+// Enlace de compra del libro en el idioma pedido. La tabla `books` guarda un enlace por idioma
+// (buy_url_es, buy_url_en…); `link` es el campo antiguo y suele estar vacío.
+// `edition` dice a qué idioma pertenece el enlace, para avisar cuando no es el de la página.
+export function getBuyUrl(
+  book: Record<string, unknown> | null | undefined,
+  language?: string
+): { url: string; edition: Lang } | null {
+  if (!book) return null;
+  const lang = normalizeLang(language);
+  const first = (keys: string[]) =>
+    keys.map((k) => String(book[k] ?? "").trim()).find((u) => HTTPS.test(u));
+  const own = first([`buy_url_${lang}`, `payhip_${lang}`, `payhip_url_${lang}`, `url_${lang}`]);
+  if (own) return { url: own, edition: lang };
+  const base = normalizeLang(typeof book.language === "string" ? book.language : "es");
+  const general = first(["link", "payhip_url", `buy_url_${base}`]);
+  return general ? { url: general, edition: base } : null;
+}
+
+// Libros cuya portada original tiene erratas visibles: se muestra la versión tipográfica provisional
+// (scripts/portadas/portadas.cjs) hasta que exista la definitiva. Al sustituirla, quitar el slug.
+const TYPO_COVERS = new Set([
+  "lidiar-contra-la-derrota",
+  "tu-marca-no-puede-serlo",
+  "pesa-mas-la-simpatia",
+  "heridas-invisibles",
+  "no-se-que-hacer-con-mi-vida",
+  "cuando-el-miedo-te-encerro",
+  "sensacion-de-ir-en-automatico",
+  "mi-amigo-fiel",
+]);
+
+/** Dirección pública del libro: sin espacios ni saltos de línea sobrantes y sin tildes (ñ → n). Igual en scripts/prerender/books.mjs. */
+export const publicSlug = (slug: unknown): string =>
+  String(slug ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+export function getBookCover(book: Record<string, unknown> | null | undefined, language?: string): string {
+  if (!book) return "";
+  const slug = publicSlug(book.slug).toLowerCase();
+  if (TYPO_COVERS.has(slug)) return `/images/books/tipo/${slug}-${normalizeLang(language)}.webp`;
+  return String(book.image ?? "").trim();
 }

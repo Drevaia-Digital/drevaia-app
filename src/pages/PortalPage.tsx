@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { withLocalizedTitles, getBookPrice } from '@/lib/bookTitles';
+import { withLocalizedTitles, getBookPrice, getBookCover } from "@/lib/bookTitles";
 import { Navigation } from '@/sections/Navigation';
 import { Footer } from '@/sections/Footer';
 import { SEO } from '@/partials/SEO';
@@ -220,7 +220,7 @@ export function PortalPage() {
               <EbookCard
                 id={book.id}
                 title={getTitle(book)}
-                cover={book.coverImage || book.image || ""}
+                cover={getBookCover(book, language)}
                 price={getBookPrice(book, language)}
                 onClick={() => navigate(`/${language}/library?book=${book.id}`)}
               />

@@ -43,3 +43,10 @@ test("noindex sustituye al index y la raíz apunta a /es", () => {
   assert.match(n, /noindex/);
   assert.match(withRootCanonical(html), /rel="canonical" href="https:\/\/drevaia\.com\/es"/);
 });
+
+test("las fichas en otros idiomas responden solo para libros que existen", () => {
+  const out = buildRedirects({ booksPrerendered: true, bookSlugs: ["susurros"] });
+  for (const l of ["en", "fr", "pt"]) assert.match(out, new RegExp(`^/${l}/books/susurros /spa 200$`, "m"));
+  assert.doesNotMatch(out, /^\/es\/books/m);
+  assert.doesNotMatch(out, /books\/:slug \/spa/);
+});
