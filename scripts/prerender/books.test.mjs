@@ -108,3 +108,9 @@ test("los textos editoriales están en los cuatro idiomas y sin promesas", () =>
     assert.doesNotMatch(JSON.stringify(f), /sanar|sanaci|heal|guéri|curar|cura |garanti|guarant|diagn|transform|bestseller/i, slug);
   }
 });
+
+test("las etiquetas y categorías que prometen sanar no se publican", () => {
+  const [b] = selectBooks([{ language: "es", slug: "susurros", title: "Susurros", description: "Texto de la tabla.", category: "Sanación", tags: ["calma", "sanación interior"] }]);
+  assert.deepEqual([b.category, b.tags], ["", ["calma"]]);
+  assert.match(b.description, /días difíciles/);
+});

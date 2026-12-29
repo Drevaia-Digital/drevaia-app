@@ -90,8 +90,15 @@ export function discardReason(b) {
   return "slug duplicado en ese idioma";
 }
 
+/** El Canon no promete sanar ni curar: esas etiquetas y categorías de la tabla no se publican. */
+const PROMESA = /sanar|sanaci|curaci|heal|gu[ée]ri|cura\b/i;
 /** La descripción editorial del repositorio sustituye a la de la tabla. */
-const conTexto = (b) => ({ ...b, description: TEXTOS[b.slug.toLowerCase()]?.descripcion?.[b.language] ?? b.description });
+const conTexto = (b) => ({
+  ...b,
+  description: TEXTOS[b.slug.toLowerCase()]?.descripcion?.[b.language] ?? b.description,
+  tags: Array.isArray(b.tags) ? b.tags.filter((t) => !PROMESA.test(String(t))) : b.tags,
+  category: PROMESA.test(String(b.category ?? "")) ? "" : b.category,
+});
 
 export function selectBooks(rows) {
   const seen = new Set();
