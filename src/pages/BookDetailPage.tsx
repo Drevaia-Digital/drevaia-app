@@ -116,7 +116,7 @@ export function BookDetailPage() {
   const ficha = getFicha(book.slug);
   const hook = ficha.vive?.[lang] ?? '';
   // La descripción de la tabla está en el idioma de la fila: no se muestra en español a quien lee en otro.
-  const description = text(book[`description_${lang}`]) || (rowLang === lang ? text(book.description) : '');
+  const description = ficha.descripcion?.[lang] || text(book[`description_${lang}`]) || (rowLang === lang ? text(book.description) : '');
   const subtitle = rowLang === lang ? text(book.subtitle) : '';
   const cover = getBookCover(book, lang);
   const pages = Number(book.pages) > 0 ? Number(book.pages) : 0;

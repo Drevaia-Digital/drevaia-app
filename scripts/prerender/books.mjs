@@ -30,10 +30,12 @@ export const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const plain = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 // Mantener igual que TYPO_COVERS y getBookCover en src/lib/bookTitles.ts (hay una prueba que lo comprueba).
-export const TYPO_COVERS = ["lidiar-contra-la-derrota", "tu-marca-no-puede-serlo", "pesa-mas-la-simpatia", "heridas-invisibles"];
+export const TYPO_COVERS = ["lidiar-contra-la-derrota", "tu-marca-no-puede-serlo", "pesa-mas-la-simpatia", "heridas-invisibles",
+  "no-se-que-hacer-con-mi-vida", "cuando-el-miedo-te-encerro", "sensacion-de-ir-en-automatico", "mi-amigo-fiel"];
+const TEXTOS = JSON.parse(fs.readFileSync(new URL("../../src/content/fichas.json", import.meta.url), "utf8"));
 /** Dirección pública: igual que publicSlug en src/lib/bookTitles.ts. */
 export const publicSlug = (s) => String(s ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota" };
+const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota", "sensacion-de-ir-en-automatico": "Sensación de ir en automático", "heridas-invisibles": "Heridas invisibles" };
 const httpsUrl = (s) => (/^https:\/\/[^\s"<>]+$/i.test(String(s ?? "").trim()) ? String(s).trim() : "");
 
 /** Portada con URL absoluta: la provisional si la original tiene erratas; si no, la de la tabla (que suele ser relativa). */
@@ -88,11 +90,14 @@ export function discardReason(b) {
   return "slug duplicado en ese idioma";
 }
 
+/** La descripción editorial del repositorio sustituye a la de la tabla. */
+const conTexto = (b) => ({ ...b, description: TEXTOS[b.slug.toLowerCase()]?.descripcion?.[b.language] ?? b.description });
+
 export function selectBooks(rows) {
   const seen = new Set();
   const out = [];
   for (const row of rows || []) {
-    const b = row && typeof row === "object" ? { ...row, slug: publicSlug(row.slug) } : row;
+    const b = row && typeof row === "object" ? conTexto({ ...row, slug: publicSlug(row.slug) }) : row;
     if (!isEligible(b)) continue;
     const key = `${b.language}/${b.slug}`;
     if (seen.has(key)) continue; // una sola página canónica por idioma+slug

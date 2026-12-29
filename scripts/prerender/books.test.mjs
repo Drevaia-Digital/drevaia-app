@@ -99,3 +99,12 @@ test("un salto de línea o una ñ en el identificador no dejan al libro sin pág
   assert.deepEqual(out.map((b) => b.slug), ["lidiar-contra-la-derrota", "nunca-pares-de-sonar"]);
   assert.equal(out[0].title, "Liderar contra la derrota");
 });
+
+test("los textos editoriales están en los cuatro idiomas y sin promesas", () => {
+  const T = JSON.parse(fs.readFileSync(new URL("../../src/content/fichas.json", import.meta.url), "utf8"));
+  assert.ok(Object.keys(T).length >= 21);
+  for (const [slug, f] of Object.entries(T)) {
+    for (const l of ["es", "en", "fr", "pt"]) assert.ok(f.descripcion[l]?.length >= 40, `${slug}/${l}`);
+    assert.doesNotMatch(JSON.stringify(f), /sanar|sanaci|heal|guéri|curar|cura |garanti|guarant|diagn|transform|bestseller/i, slug);
+  }
+});

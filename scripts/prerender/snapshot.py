@@ -62,6 +62,8 @@ try:
         ctx = b.new_context(viewport={"width": 1280, "height": 900}, locale="es-CO")
         # sin red externa (analítica, Supabase, fuentes): el contenido no debe depender de ellas
         ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
+        # tabla de libros vacía: si la petición fallase, la biblioteca guardaría su aviso de error
+        ctx.route("**/rest/v1/books*", lambda r: r.fulfill(json=[], headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"}))
         ctx.add_init_script("try{localStorage.setItem('cookie-consent','denied')}catch(e){}")
         for u in urls:
             pg = ctx.new_page()

@@ -11,9 +11,10 @@ type Titles = Partial<Record<Lang, string>>;
 const TITLES: Record<string, Titles> = {
   // heridas-invisibles
   "ff640d97-3130-4220-9178-966a83f1a1e2": {
-    en: "Discover How Your Invisible Wounds Are Shaping Your Reality… and How to Free Yourself",
-    fr: "Découvrez comment vos blessures invisibles façonnent votre réalité… et comment vous en libérer",
-    pt: "Descubra como suas feridas invisíveis estão moldando sua realidade… e como se libertar delas",
+    es: "Heridas invisibles",
+    en: "Invisible Wounds",
+    fr: "Blessures invisibles",
+    pt: "Feridas invisíveis",
   },
   // sabia-a-donde-queria-llegar
   "756dd666-0e7e-4df4-85c1-54fea5b4722e": {
@@ -213,6 +214,10 @@ const TYPO_COVERS = new Set([
   "tu-marca-no-puede-serlo",
   "pesa-mas-la-simpatia",
   "heridas-invisibles",
+  "no-se-que-hacer-con-mi-vida",
+  "cuando-el-miedo-te-encerro",
+  "sensacion-de-ir-en-automatico",
+  "mi-amigo-fiel",
 ]);
 
 /** Dirección pública del libro: sin espacios ni saltos de línea sobrantes y sin tildes (ñ → n). Igual en scripts/prerender/books.mjs. */

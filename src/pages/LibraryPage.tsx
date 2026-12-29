@@ -1,567 +1,161 @@
-﻿import { trackSilentEvent } from "@/lib/mpfTelemetry";
-import { EbookCard } from '@/components/EbookCard';
-import { withLocalizedTitles, getBookPrice, getBookCover, publicSlug } from '@/lib/bookTitles';
-import { Helmet } from 'react-helmet-async';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import { Navigation } from '@/sections/Navigation';
+import { Footer } from '@/sections/Footer';
+import { SEO } from '@/partials/SEO';
 import { supabase } from '@/lib/supabase';
-import { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { searchBooks } from "@/engines/searchEngine";
-import { useDebounce } from "@/hooks/useDebounce";
-import { useLanguage } from "@/context/LanguageContext";
-import { trackEvent } from "@/lib/analytics";
-import { addToHistory } from "@/lib/userHistory";
-import { ArrowLeft, ArrowUp } from 'lucide-react';
-import type { Book } from "@/types/book";
-import { getAIRecommendations } from "@/lib/aiBackend";
-import { pickModalByAiContext } from "@/utils/aiGentleModal";
+import { trackEvent } from '@/lib/analytics';
+import { addToHistory } from '@/lib/userHistory';
+import { getBookCover, getBookPrice, getBookTitle, publicSlug } from '@/lib/bookTitles';
+import { getFicha, type Momento } from '@/content/fichas';
+import type { Language } from '@/i18n';
 
-function getLocalizedCoverCandidates(src: string, lang: string): string[] {
-  const clean = (src || "").trim();
-  if (!clean) return [];
-  const normalizedLang = (lang || "es").toLowerCase();
-  if (normalizedLang === "es") return [clean];
+type Row = Record<string, unknown> & { id: string; title: string; slug: string; language?: string };
+type Grupo = Momento | 'otros';
 
-  const match = clean.match(/^(.*?)(\.(?:webp|jpg|jpeg|png))(\?.*)?$/i);
-  if (!match) return [clean];
+const ORDEN: Grupo[] = ['lejos', 'duele', 'limites', 'camino', 'trabajo', 'otros'];
 
-  const [, basePath, ext, query = ""] = match;
-  if (basePath.toLowerCase().endsWith(`-${normalizedLang}`)) {
-    return [clean];
-  }
-  const localizedCandidate = `${basePath}-${normalizedLang}${ext}${query}`;
-  return [localizedCandidate, clean];
-}
-
-function LocalizedBookImg({
-  src,
-  lang,
-  alt,
-  className,
-}: {
-  src: string;
-  lang: string;
-  alt: string;
-  className?: string;
-}) {
-  const candidates = getLocalizedCoverCandidates(src, lang);
-  const [idx, setIdx] = useState(0);
-
-  useEffect(() => {
-    setIdx(0);
-  }, [src, lang]);
-
-  const activeSrc = candidates[Math.min(idx, Math.max(0, candidates.length - 1))] || "";
-
-  return (
-    <img
-      src={activeSrc}
-      alt={alt}
-      className={className}
-      onError={() => {
-        setIdx((prev) => (prev + 1 < candidates.length ? prev + 1 : prev));
-      }}
-    />
-  );
-}
-
-const LIBRARY_DESCRIPTIONS = {
-  es: "Biblioteca de ebooks de Drevaia: guías prácticas de sanación emocional, autoestima, relaciones y crecimiento personal.",
-  en: "Drevaia ebook library: practical guides on emotional healing, self-esteem, relationships and personal growth.",
-  fr: "Bibliothèque d'ebooks Drevaia : guides pratiques de guérison émotionnelle, d'estime de soi, de relations et de développement personnel.",
-  pt: "Biblioteca de ebooks da Drevaia: guias práticos de cura emocional, autoestima, relacionamentos e crescimento pessoal.",
-} as const;
+const TXT: Record<Language, {
+  title: string; description: string; h1: string; intro: string; nav: string; loading: string; failed: string; retry: string;
+  free: string; freeTitle: string; freeText: string; freeCta: string; groups: Record<Grupo, string>;
+}> = {
+  es: {
+    title: 'Biblioteca', description: 'Libros de Drevaia para poner palabras a lo que estás viviendo: vacío, límites, duelos, dirección y trabajo propio. Elige por lo que te pasa.',
+    h1: 'Un libro para lo que estás viviendo', intro: 'No hace falta saber qué título buscas. Empieza por lo que más se parece a tu momento.',
+    nav: 'Elegir por momento', loading: 'Cargando los libros…', failed: 'No pudimos cargar los libros.', retry: 'Intentar de nuevo', free: 'Gratis',
+    freeTitle: '¿Prefieres conocernos antes?', freeText: 'Empieza por la lectura gratuita, a tu ritmo.', freeCta: 'Leer gratis primero',
+    groups: { lejos: 'Me siento lejos de mí', duele: 'Algo todavía me duele', limites: 'Sostener todo me agota', camino: 'No veo el siguiente paso', trabajo: 'Quiero que mi trabajo se vea', otros: 'Más lecturas' },
+  },
+  en: {
+    title: 'Library', description: 'Drevaia books that put words to what you are living: emptiness, limits, grief, direction and your own work. Choose by what is happening to you.',
+    h1: 'A book for what you are living', intro: 'You don’t need to know which title you want. Start with whatever feels closest to this moment.',
+    nav: 'Choose by moment', loading: 'Loading the books…', failed: 'We couldn’t load the books.', retry: 'Try again', free: 'Free',
+    freeTitle: 'Would you rather get to know us first?', freeText: 'Start with the free reading, at your own pace.', freeCta: 'Read for free first',
+    groups: { lejos: 'I feel far from myself', duele: 'Something still hurts', limites: 'I’m worn out from holding on', camino: 'I can’t see the next step', trabajo: 'I want my work to be seen', otros: 'More to read' },
+  },
+  fr: {
+    title: 'Bibliothèque', description: 'Des livres Drevaia pour mettre des mots sur ce que tu vis : vide, limites, deuil, direction et travail personnel. Choisis selon ce que tu traverses.',
+    h1: 'Un livre pour ce que tu vis', intro: 'Pas besoin de savoir quel titre tu cherches. Commence par ce qui ressemble le plus à ton moment.',
+    nav: 'Choisir selon le moment', loading: 'Chargement des livres…', failed: 'Impossible de charger les livres.', retry: 'Réessayer', free: 'Gratuit',
+    freeTitle: 'Tu préfères nous découvrir d’abord ?', freeText: 'Commence par la lecture gratuite, à ton rythme.', freeCta: 'Lire d’abord gratuitement',
+    groups: { lejos: 'Je me sens loin de moi', duele: 'Quelque chose me fait encore mal', limites: 'Je n’en peux plus de tout porter', camino: 'Je ne vois pas le prochain pas', trabajo: 'Je veux que mon travail soit vu', otros: 'Autres lectures' },
+  },
+  pt: {
+    title: 'Biblioteca', description: 'Livros da Drevaia para dar palavras ao que você está vivendo: vazio, limites, luto, direção e trabalho próprio. Escolha pelo que acontece com você.',
+    h1: 'Um livro para o que você está vivendo', intro: 'Não é preciso saber qual título você procura. Comece pelo que mais se parece com o seu momento.',
+    nav: 'Escolher por momento', loading: 'Carregando os livros…', failed: 'Não foi possível carregar os livros.', retry: 'Tentar de novo', free: 'Grátis',
+    freeTitle: 'Prefere nos conhecer antes?', freeText: 'Comece pela leitura gratuita, no seu ritmo.', freeCta: 'Ler grátis primeiro',
+    groups: { lejos: 'Eu me sinto longe de mim', duele: 'Algo ainda me dói', limites: 'Sustentar tudo me esgota', camino: 'Não vejo o próximo passo', trabajo: 'Quero que meu trabalho seja visto', otros: 'Mais leituras' },
+  },
+};
 
 export default function LibraryPage() {
-  const [showTop, setShowTop] = useState(false);
-  const [showOffer, setShowOffer] = useState(false);
-  const [gentlePick, setGentlePick] = useState<any>(null);
-
-  const navigate = useNavigate();
   const { language } = useLanguage();
+  const lang = (language in TXT ? language : 'es') as Language;
+  const t = TXT[lang];
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const [rows, setRows] = useState<Row[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
-  const [books, setBooks] = useState<Book[]>([]);
-  const [aiBooks, setAiBooks] = useState<any[]>([]);
-  const [aiCache, setAiCache] = useState<Record<string, any[]>>({});
-
-  const [searchQuery] = useState('');
-  const debouncedQuery = useDebounce(searchQuery, 200);
-
-  // 🌍 MULTI IDIOMA PREMIUM
-  const translations = {
-    es: {
-      back: "Volver",
-      recommended: "✨ Recomendado para ti",
-      based: "IA basada en tu comportamiento",
-      all: "📚 Todos los ebooks",
-
-      heroBadge: "Nuevo ebook",
-      heroTitle: "No sé qué hacer con mi vida",
-      heroDesc:
-        "Una guía profunda para salir del bloqueo interno, recuperar claridad emocional y encontrar dirección real.",
-      buyNow: "Comprar Ahora — $9",
-      viewLibrary: "Ver Biblioteca",
-
-      popupTitle: "¿Te sientes perdido?",
-      popupDesc:
-        "Descubre la guía creada para recuperar claridad, dirección y calma interior.",
-      popupBuy: "Comprar Ahora — $9",
-    },
-
-    en: {
-      back: "Back",
-      recommended: "✨ Recommended for you",
-      based: "AI based on your behavior",
-      all: "📚 All ebooks",
-
-      heroBadge: "New ebook",
-      heroTitle: "I Don't Know What To Do With My Life",
-      heroDesc:
-        "A deep guide to overcome inner blocks, regain clarity, and find real direction.",
-      buyNow: "Buy Now — $9",
-      viewLibrary: "View Library",
-
-      popupTitle: "Feeling Lost?",
-      popupDesc:
-        "Discover the guide created to restore clarity, direction, and inner calm.",
-      popupBuy: "Buy Now — $9",
-    },
-
-    fr: {
-      back: "Retour",
-      recommended: "✨ Recommandé pour toi",
-      based: "IA basée sur ton comportement",
-      all: "📚 Tous les ebooks",
-
-      heroBadge: "Nouvel ebook",
-      heroTitle: "Je ne sais pas quoi faire de ma vie",
-      heroDesc:
-        "Un guide profond pour sortir du blocage intérieur, retrouver de la clarté et une vraie direction.",
-      buyNow: "Acheter — $9",
-      viewLibrary: "Voir Bibliothèque",
-
-      popupTitle: "Tu te sens perdu ?",
-      popupDesc:
-        "Découvre le guide créé pour retrouver clarté, direction et paix intérieure.",
-      popupBuy: "Acheter — $9",
-    },
-
-    pt: {
-      back: "Voltar",
-      recommended: "✨ Recomendado para você",
-      based: "IA baseada no seu comportamento",
-      all: "📚 Todos os ebooks",
-
-      heroBadge: "Novo ebook",
-      heroTitle: "Não sei o que fazer com a minha vida",
-      heroDesc:
-        "Um guia profundo para sair do bloqueio interno, recuperar clareza e encontrar direção real.",
-      buyNow: "Comprar Agora — $9",
-      viewLibrary: "Ver Biblioteca",
-
-      popupTitle: "Sentindo-se perdido?",
-      popupDesc:
-        "Descubra o guia criado para recuperar clareza, direção e paz interior.",
-      popupBuy: "Comprar Agora — $9",
-    },
-  };
-
-  const lang =
-    (language in translations ? language : "es") as keyof typeof translations;
-
-  const t = translations[lang];
-
-  // 🧠 PERFIL USUARIO
-  const getUserProfile = () => {
-    const raw = localStorage.getItem("drevaia_history");
-    const history = raw ? JSON.parse(raw) : {};
-
-    return Object.entries(history)
-      .map(([id, data]: any) => ({
-        id,
-        score: data.views * 2 + data.clicks * 5,
-      }))
-      .sort((a, b) => b.score - a.score);
-  };
-  // 🌿 MODAL SUAVE POR IA (ENFOCADO EN DESCARGA GRATUITA Y NO INVASIVO)
-  useEffect(() => {
-    const dismissed = sessionStorage.getItem("drevaia_gentle_modal_dismissed") === "1";
-    const claimed = sessionStorage.getItem("drevaia_freebie_claimed") === "1";
-
-    if (dismissed || claimed) return;
-
-    const timer = setTimeout(() => {
-      const sourceParam =
-        searchParams.get("utm_source") ||
-        searchParams.get("source") ||
-        "";
-      const pick = pickModalByAiContext({
-        intent: searchParams.get("intent") || language || "",
-        source: sourceParam,
-        dismissedInSession: false,
-        alreadyClaimedFreebie: false,
-      });
-
-      if (pick) {
-        setGentlePick(pick);
-        setShowOffer(true);
-      }
-    }, 25000);
-
-    return () => clearTimeout(timer);
-  }, [language, searchParams]);
-
-  // 🔥 CARGAR LIBROS
-  useEffect(() => {
-    
-    const loadBooks = async () => {
-      const { data: booksData, error } = await supabase
-        .from("books")
-        .select("*");
-
-      if (error) {
-        console.error("Library books error:", error.message);
-        setBooks([]);
-        return;
-      }
-
-      const mapped = withLocalizedTitles(booksData || []).map((book: Book) => ({
-        ...book,
-        coverImage: book.image || "",
-        score: 0,
-      }));
-
-      
-      setBooks(mapped);
-    };
-
-    loadBooks();
-    trackEvent({ type: "open_library" });
-  }, []);
-
-  // 🎯 ABRIR DESDE URL
+  useEffect(() => { trackEvent({ type: 'open_library' }); }, []);
 
   useEffect(() => {
-    if (!books.length) return;
+    let alive = true;
+    supabase.from('books').select('*').then(({ data, error }) => {
+      if (!alive) return;
+      if (error) setFailed(true);
+      else setRows(((data ?? []) as Row[]).filter((b) => b.slug).map((b) => ({ ...b, slug: publicSlug(b.slug) })));
+    });
+    return () => { alive = false; };
+  }, [attempt]);
 
-    const targetId = searchParams.get("book");
-    if (!targetId) return;
+  // Entrada desde el portal con ?book=<id>: abre la ficha de ese libro.
+  const target = searchParams.get('book');
+  useEffect(() => {
+    const found = target && rows?.find((b) => String(b.id) === target);
+    if (!found) return;
+    trackEvent({ type: 'open_book_from_portal', meta: { id: found.id } });
+    navigate(`/${lang}/books/${found.slug}`, { replace: true });
+  }, [rows, target, lang, navigate]);
 
-    const found = books.find(
-      (b: any) => String(b.id) === String(targetId)
-    );
-
-    if (found) {
-      openBookDirect(found, "open_book_from_portal");
+  const groups = useMemo(() => {
+    const by = new Map<Grupo, Row[]>();
+    for (const b of rows ?? []) {
+      const g = getFicha(b.slug).momento ?? 'otros';
+      by.set(g, [...(by.get(g) ?? []), b]);
     }
-  }, [books, searchParams]);
+    return ORDEN.filter((g) => by.has(g)).map((g) => [g, by.get(g)!] as const);
+  }, [rows]);
 
-  // 🔝 BOTÓN TOP
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowTop(window.scrollY > 500);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () =>
-      window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // 🤖 IA PROACTIVA
-  useEffect(() => {
-    if (!books.length) return;
-
-    const profile = getUserProfile();
-
-    const baseBook = profile.length
-      ? books.find((b) => b.id === profile[0].id)
-      : books[0];
-
-    if (!baseBook) return;
-
-    if (aiCache[baseBook.id]) {
-      setAiBooks(aiCache[baseBook.id]);
-      return;
-    }
-
-    getAIRecommendations(baseBook)
-      .then((data) => {
-        const mapped = data
-          .map((b) => {
-            const original = books.find(
-              (bk) => bk.id === b.id
-            );
-
-            return original ? { ...original } : null;
-          })
-          .filter(Boolean);
-
-        setAiBooks(mapped);
-
-        setAiCache((prev) => ({
-          ...prev,
-          [baseBook.id]: mapped,
-        }));
-      })
-      .catch(() => setAiBooks([]));
-  }, [books]);
-
-    const resolvePayhipUrl = (book: any) => {
-    const langKey = String(language || "es").toLowerCase();
-    return (
-      book?.[`buy_url_${langKey}`] ||
-      book?.[`payhip_${langKey}`] ||
-      book?.[`payhip_url_${langKey}`] ||
-      book?.[`url_${langKey}`] ||
-      book?.link ||
-      book?.buy_url_es ||
-      book?.buy_url_en ||
-      book?.payhip_url ||
-      ""
-    );
+  const priceOf = (b: Row) => {
+    const p = getBookPrice(b as Parameters<typeof getBookPrice>[0], lang);
+    if (p === undefined || p === null || p === '' || !Number.isFinite(Number(p))) return '';
+    return Number(p) === 0 ? t.free : `$${p} ${String(b.currency ?? '').trim() || 'USD'}`;
   };
-
-  const openBookDirect = (book: any, eventType = "open_book") => {
-    if (!book) return;
-    addToHistory({
-      id: book.id,
-      title: book.title,
-    });
-    trackEvent({
-      type: eventType,
-      meta: { id: book.id },
-    });
-    const payhipUrl = resolvePayhipUrl(book);
-    if (payhipUrl) {
-      window.open(payhipUrl, "_blank", "noopener,noreferrer");
-    } else if (book.slug) {
-      const langKey = String(language || "es").toLowerCase();
-      navigate(`/${langKey}/books/${publicSlug(book.slug)}`);
-    }
-  };
-  const openPreview = (book: any) => openBookDirect(book, "open_book");
-
-  const goTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  const computedBooks = useMemo(() => {
-    return searchBooks(books || [], {
-      query: debouncedQuery,
-      category: "all",
-    });
-  }, [books, debouncedQuery]);
-
-  const getTitle = (book: any) =>
-    book[`title_${language}`] || book.title;
-
-  const pageTitle =
-    ({
-      es: "Biblioteca | Drevaia Digital",
-      en: "Library | Drevaia Digital",
-      fr: "Bibliothèque | Drevaia Digital",
-      pt: "Biblioteca | Drevaia Digital",
-    } as Record<string, string>)[language] || "Biblioteca | Drevaia Digital";
 
   return (
-    <div className="min-h-screen bg-[#0f0f1a] text-white">
-      <Helmet>
-        <html lang={language} />
-        <title>{pageTitle}</title>
-        <meta
-          name="description"
-          content={LIBRARY_DESCRIPTIONS[language as keyof typeof LIBRARY_DESCRIPTIONS] ?? LIBRARY_DESCRIPTIONS.es}
-        />
-        <link rel="canonical" href={`https://drevaia.com/${language}/library`} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Drevaia Digital" />
-        <meta property="og:title" content={pageTitle} />
-        <meta
-          property="og:description"
-          content={LIBRARY_DESCRIPTIONS[language as keyof typeof LIBRARY_DESCRIPTIONS] ?? LIBRARY_DESCRIPTIONS.es}
-        />
-        <meta property="og:url" content={`https://drevaia.com/${language}/library`} />
-        <meta property="og:image" content="https://drevaia.com/logo.png" />
-      </Helmet>
+    <div className="min-h-screen bg-[#f6efe0] text-[#3c2f2f]">
+      <SEO title={`${t.title} | Drevaia Digital`} description={t.description} language={lang} canonicalUrl={`https://drevaia.com/${lang}/library`} />
+      <Navigation />
+      <main className="mx-auto max-w-6xl px-5 pb-20 pt-28 sm:px-8 md:pt-36">
+        <h1 className="max-w-3xl text-balance font-serif text-4xl font-semibold leading-[1.1] md:text-6xl">{t.h1}</h1>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#6b5a52]">{t.intro}</p>
 
-      {/* TOP */}
-      <div className="max-w-7xl mx-auto px-6 pt-6">
-        <button
-          onClick={() => navigate(`/${language}`)}
-          className="text-gray-400 hover:text-white flex items-center gap-2 transition"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {t.back}
-        </button>
-      </div>
+        {groups.length > 0 && (
+          <nav aria-label={t.nav} className="mt-9 flex flex-wrap gap-x-3 gap-y-3">
+            {groups.filter(([g]) => g !== 'otros').map(([g]) => (
+              <a key={g} href={`#${g}`} className="inline-flex min-h-[48px] items-center rounded-md border-2 border-[#3c2f2f] px-4 font-semibold transition-colors hover:bg-[#3c2f2f] hover:text-[#fffaf0]">{t.groups[g]}</a>
+            ))}
+          </nav>
+        )}
 
-      {/* HERO VENTAS PREMIUM */}
-      <div className="max-w-7xl mx-auto px-6 pt-8">
-        <div className="grid md:grid-cols-2 gap-10 items-center bg-gradient-to-br from-[#151526] to-[#0f0f1a] rounded-3xl p-8 md:p-12 border border-white/10 shadow-2xl">
-
-          {/* TEXTO */}
-          <div>
-            <p className="text-purple-400 text-sm mb-3 uppercase tracking-[0.25em]">
-              {t.heroBadge}
-            </p>
-
-            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-5">
-              {t.heroTitle}
-            </h1>
-
-            <p className="text-gray-300 text-lg leading-relaxed mb-8 max-w-xl">
-              {t.heroDesc}
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="https://payhip.com/b/EkKRT"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-xl font-semibold transition shadow-lg"
-              >
-                {t.buyNow}
-              </a>
-
-              <a
-                href="#catalogo"
-                className="border border-white/20 hover:border-white/40 px-6 py-3 rounded-xl font-semibold transition"
-              >
-                {t.viewLibrary}
-              </a>
-            </div>
-          </div>
-
-          {/* MOCKUP */}
-          <div className="flex justify-center">
-            <LocalizedBookImg src="/images/books/no-se-que-hacer-con-mi-vida.webp" lang={language} alt={t.heroTitle} className="w-full max-w-md rounded-2xl shadow-2xl hover:scale-[1.02] transition duration-500" />
-          </div>
-        </div>
-      </div>
-
-      {/* CONTENT */}
-      <div
-        id="catalogo"
-        className="max-w-7xl mx-auto px-6 py-10"
-      >
-
-        {/* IA */}
-        {aiBooks.length > 0 && (
-          <div className="mb-12">
-            <h3 className="mb-2 text-xl font-semibold">
-              {t.recommended}
-            </h3>
-
-            <p className="text-xs text-gray-400 mb-5">
-              {t.based}
-            </p>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-              {aiBooks.map((book: any) => (
-                <EbookCard
-                  key={book.id}
-                  id={book.id}
-                  title={getTitle(book)}
-                  cover={getBookCover(book, language)}
-                  price={getBookPrice(book, language)}
-                  onClick={() => openPreview(book)}
-                />
-              ))}
-            </div>
+        {!rows && (
+          <div className="mt-14 min-h-[50vh]">
+            <p role="status" className="text-lg">{failed ? t.failed : t.loading}</p>
+            {failed && (
+              <button type="button" onClick={() => { setFailed(false); setAttempt((n) => n + 1); }}
+                className="mt-5 min-h-[48px] rounded-md border-2 border-[#3c2f2f] px-6 font-semibold">{t.retry}</button>
+            )}
           </div>
         )}
 
-        {/* CATÁLOGO */}
-        <div>
-          <h3 className="mb-6 text-xl font-semibold">
-            {t.all}
-          </h3>
+        {groups.map(([g, books], gi) => (
+          <section key={g} id={g} aria-labelledby={`${g}-t`} className="mt-16 scroll-mt-28 md:mt-20">
+            <h2 id={`${g}-t`} className="font-serif text-2xl font-semibold md:text-3xl">{t.groups[g]}</h2>
+            <ul className="mt-7 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4 md:gap-x-8">
+              {books.map((b, i) => {
+                const title = getBookTitle(b, lang);
+                return (
+                  <li key={b.id}>
+                    <Link to={`/${lang}/books/${b.slug}`} onClick={() => addToHistory({ id: b.id, title })} className="group block">
+                      <img src={getBookCover(b, lang)} alt="" width={400} height={600} loading={gi === 0 && i < 4 ? 'eager' : 'lazy'} decoding="async"
+                        className="aspect-[2/3] w-full rounded-sm bg-[#eadfca] object-contain shadow-[0_14px_28px_-14px_rgba(90,60,30,.55)] transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transform-none" />
+                      <h3 className="mt-4 line-clamp-3 font-serif text-lg font-semibold leading-snug group-hover:underline">{title}</h3>
+                      <p className="mt-1.5 text-[15px] leading-snug text-[#6b5a52]">{getFicha(b.slug).vive?.[lang] ?? ''}</p>
+                      <p className="mt-2 font-semibold">{priceOf(b)}</p>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            {computedBooks.map((book: any) => (
-              <EbookCard
-                key={book.id}
-                id={book.id}
-                title={getTitle(book)}
-                cover={getBookCover(book, language)}
-                price={getBookPrice(book, language)}
-                onClick={() => openPreview(book)}
-              />
-            ))}
+        <section className="mt-20 flex flex-col gap-5 bg-[#fffaf0] p-7 sm:flex-row sm:items-center sm:justify-between md:p-9">
+          <div>
+            <h2 className="font-serif text-2xl font-semibold">{t.freeTitle}</h2>
+            <p className="mt-2 text-[#6b5a52]">{t.freeText}</p>
           </div>
-        </div>
-      </div>
-      {/* MODAL SUAVE DE DESCARGA GRATUITA */}
-      {showOffer && gentlePick && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center px-4"
-          onClick={() => {
-            sessionStorage.setItem("drevaia_gentle_modal_dismissed", "1");
-            setShowOffer(false);
-          }}
-        >
-          <div
-            className="bg-[#141424] rounded-3xl p-8 max-w-md w-full border border-white/10 shadow-2xl text-center relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => {
-                sessionStorage.setItem("drevaia_gentle_modal_dismissed", "1");
-                setShowOffer(false);
-              }}
-              aria-label="Cerrar"
-              className="absolute top-4 right-4 text-gray-400 hover:text-white text-xl"
-            >
-              ✕
-            </button>
-
-            <LocalizedBookImg src={gentlePick.image || ""} lang={language} alt={gentlePick.question} className="w-40 mx-auto mb-5 rounded-xl" />
-
-            <h3 className="text-2xl font-bold mb-3">
-              {gentlePick.question}
-            </h3>
-
-            <p className="text-gray-300 mb-6">
-              {gentlePick.description}
-            </p>
-
-            <button
-              type="button"
-              onClick={() => {
-                setShowOffer(false);
-                trackSilentEvent({
-                  event: "gentle_offer_accepted",
-                  language,
-                  path: `/${language}/library`,
-                  meta: { target: "lead_magnet_bzn24" },
-                });
-                navigate(`/${language}/empieza`);
-              }}
-              className="w-full block bg-purple-600 hover:bg-purple-700 py-3 rounded-xl font-semibold transition"
-            >
-              {gentlePick.ctaLabel}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* BOTÓN TOP */}
-      {showTop && (
-        <button
-          onClick={goTop}
-          className="fixed bottom-6 right-6 z-40 bg-purple-600 hover:bg-purple-700 text-white p-3 rounded-full shadow-2xl transition"
-        >
-          <ArrowUp size={20} />
-        </button>
-      )}
+          <Link to={`/${lang}/empieza`} className="inline-flex min-h-[48px] shrink-0 items-center gap-2 self-start rounded-md border-2 border-[#3c2f2f] px-5 font-semibold sm:self-auto">
+            {t.freeCta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </section>
+      </main>
+      <Footer />
     </div>
   );
 }
-
-
-
-

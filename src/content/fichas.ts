@@ -1,10 +1,16 @@
 // Presentación editorial de cada ficha (/{idioma}/books/{slug}).
 // `vive`: la situación con la que la persona se reconoce. Describe lo que vive; no promete resultados.
+// `descripcion` y `momento` (grupo de la biblioteca) están en fichas.json, que también usa scripts/prerender/books.mjs.
 // `sigue`: lecturas que continúan la conversación, en orden. Solo slugs que existen en la tabla `books`.
 import type { Language } from '@/i18n';
 import { publicSlug } from '@/lib/bookTitles';
+import TEXTOS from './fichas.json';
+
+export type Momento = 'lejos' | 'duele' | 'limites' | 'camino' | 'trabajo';
 
 interface Ficha {
+  momento?: Momento;
+  descripcion?: Record<Language, string>;
   vive?: Record<Language, string>;
   sigue?: string[];
 }
@@ -147,4 +153,7 @@ const FICHAS: Record<string, Ficha> = {
   },
 };
 
-export const getFicha = (slug?: string): Ficha => FICHAS[publicSlug(slug).toLowerCase()] ?? {};
+export const getFicha = (slug?: string): Ficha => {
+  const key = publicSlug(slug).toLowerCase();
+  return { ...FICHAS[key], ...(TEXTOS as Record<string, Ficha>)[key] };
+};
