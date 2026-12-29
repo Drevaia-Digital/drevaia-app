@@ -40,8 +40,8 @@ export function DrevaiaButton({
             border
             border-primary/20
 
-            bg-primary
-            text-black
+            bg-[#d6a45c]
+            text-[#1a140d]
 
             shadow-[0_0_40px_rgba(214,164,92,0.18)]
 

@@ -204,9 +204,9 @@ setOpen(false);
           z-[9999]
           border-b
           border-white/[0.06]
-          bg-black/30
+          bg-[#2b221d]/95
           backdrop-blur-3xl
-          supports-[backdrop-filter]:bg-black/20
+          supports-[backdrop-filter]:bg-[#2b221d]/90
           transition-all
           duration-500
           drevaia-transition
