@@ -31,6 +31,8 @@ export const esc = (s) =>
 const plain = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 // Mantener igual que TYPO_COVERS y getBookCover en src/lib/bookTitles.ts (hay una prueba que lo comprueba).
 export const TYPO_COVERS = ["lidiar-contra-la-derrota", "tu-marca-no-puede-serlo", "pesa-mas-la-simpatia", "heridas-invisibles"];
+/** Dirección pública: igual que publicSlug en src/lib/bookTitles.ts. */
+export const publicSlug = (s) => String(s ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota" };
 const httpsUrl = (s) => (/^https:\/\/[^\s"<>]+$/i.test(String(s ?? "").trim()) ? String(s).trim() : "");
 
@@ -89,7 +91,8 @@ export function discardReason(b) {
 export function selectBooks(rows) {
   const seen = new Set();
   const out = [];
-  for (const b of rows || []) {
+  for (const row of rows || []) {
+    const b = row && typeof row === "object" ? { ...row, slug: publicSlug(row.slug) } : row;
     if (!isEligible(b)) continue;
     const key = `${b.language}/${b.slug}`;
     if (seen.has(key)) continue; // una sola página canónica por idioma+slug
@@ -338,7 +341,7 @@ async function main() {
   const smPath = path.join(dist, "sitemap.xml");
   if (fs.existsSync(smPath)) fs.writeFileSync(smPath, injectIntoSitemap(fs.readFileSync(smPath, "utf8"), books));
   const kept = new Set(books.map((b) => b.id ?? b));
-  for (const r of rows) if (!kept.has(r?.id ?? r)) console.log(`[books] descartado: ${r?.language ?? "?"}/${r?.slug ?? "?"} — ${discardReason(r)}`);
+  for (const r of rows) if (!kept.has(r?.id ?? r)) console.log(`[books] descartado: ${r?.language ?? "?"}/${JSON.stringify(r?.slug ?? "?")} — ${discardReason(r)}`);
   const per = Object.fromEntries(LANGS.map((l) => [l, books.filter((b) => b.language === l).length]));
   console.log(`[books] ${books.length} páginas de libros prerenderizadas y añadidas al sitemap (fuente: ${source}; ${JSON.stringify(per)}; descartadas: ${rows.length - books.length}; bibliotecas con enlaces: ${linked})`);
 }

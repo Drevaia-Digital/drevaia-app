@@ -215,9 +215,13 @@ const TYPO_COVERS = new Set([
   "heridas-invisibles",
 ]);
 
+/** Dirección pública del libro: sin espacios ni saltos de línea sobrantes y sin tildes (ñ → n). Igual en scripts/prerender/books.mjs. */
+export const publicSlug = (slug: unknown): string =>
+  String(slug ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 export function getBookCover(book: Record<string, unknown> | null | undefined, language?: string): string {
   if (!book) return "";
-  const slug = String(book.slug ?? "").toLowerCase();
+  const slug = publicSlug(book.slug).toLowerCase();
   if (TYPO_COVERS.has(slug)) return `/images/books/tipo/${slug}-${normalizeLang(language)}.webp`;
   return String(book.image ?? "").trim();
 }

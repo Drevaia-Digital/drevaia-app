@@ -9,7 +9,7 @@ import { supabase } from '@/lib/supabase';
 import { trackEvent } from '@/lib/analytics';
 import { FavoriteButtonSupabase } from '@/components/FavoriteButtonSupabase';
 import { usePageTracking } from '@/hooks/useAnalytics';
-import { getBookCover, getBookPrice, getBookTitle, getBuyUrl } from '@/lib/bookTitles';
+import { getBookCover, getBookPrice, getBookTitle, getBuyUrl, publicSlug } from '@/lib/bookTitles';
 import { getFicha } from '@/content/fichas';
 import type { Language } from '@/i18n';
 
@@ -77,7 +77,7 @@ export function BookDetailPage() {
       .then(({ data, error }) => {
         if (!alive) return;
         if (error) setFailed(true);
-        else setRows((data ?? []) as Row[]);
+        else setRows(((data ?? []) as Row[]).map((r) => ({ ...r, slug: publicSlug(r.slug) })));
       });
     return () => { alive = false; };
   }, [attempt]);
@@ -85,7 +85,7 @@ export function BookDetailPage() {
   // Cada libro es una sola fila (en español) con un enlace de compra por idioma.
   // Si algún día hay una fila propia del idioma, tiene prioridad.
   const find = useMemo(() => {
-    const key = (s: unknown) => String(s ?? '').normalize('NFC').toLowerCase();
+    const key = (s: unknown) => publicSlug(s).toLowerCase();
     return (wanted?: string) => {
       const same = (rows ?? []).filter((r) => key(r.slug) === key(wanted));
       return same.find((r) => r.language === lang) ?? same.find((r) => r.language === 'es') ?? same[0];

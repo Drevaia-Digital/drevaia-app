@@ -1,6 +1,6 @@
 ﻿import { trackSilentEvent } from "@/lib/mpfTelemetry";
 import { EbookCard } from '@/components/EbookCard';
-import { withLocalizedTitles, getBookPrice, getBookCover } from '@/lib/bookTitles';
+import { withLocalizedTitles, getBookPrice, getBookCover, publicSlug } from '@/lib/bookTitles';
 import { Helmet } from 'react-helmet-async';
 import { supabase } from '@/lib/supabase';
 import { useState, useEffect, useMemo } from 'react';
@@ -337,7 +337,7 @@ export default function LibraryPage() {
       window.open(payhipUrl, "_blank", "noopener,noreferrer");
     } else if (book.slug) {
       const langKey = String(language || "es").toLowerCase();
-      navigate(`/${langKey}/books/${book.slug}`);
+      navigate(`/${langKey}/books/${publicSlug(book.slug)}`);
     }
   };
   const openPreview = (book: any) => openBookDirect(book, "open_book");

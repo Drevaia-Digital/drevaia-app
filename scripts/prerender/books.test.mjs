@@ -92,3 +92,10 @@ test("la portada relativa se publica con URL absoluta y las que tienen erratas u
     for (const l of ["es", "en", "fr", "pt"]) assert.ok(fs.existsSync(path.join(dir, `../../public/images/books/tipo/${s}-${l}.webp`)));
   }
 });
+
+test("un salto de línea o una ñ en el identificador no dejan al libro sin página", () => {
+  const base = { language: "es", title: "T", description: "Una descripción suficientemente larga para publicarse." };
+  const out = selectBooks([{ ...base, id: 1, slug: "lidiar-contra-la-derrota\n" }, { ...base, id: 2, slug: "nunca-pares-de-soñar" }, { ...base, id: 3, slug: "con espacios/../x" }]);
+  assert.deepEqual(out.map((b) => b.slug), ["lidiar-contra-la-derrota", "nunca-pares-de-sonar"]);
+  assert.equal(out[0].title, "Liderar contra la derrota");
+});

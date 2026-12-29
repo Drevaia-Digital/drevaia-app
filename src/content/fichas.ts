@@ -2,6 +2,7 @@
 // `vive`: la situación con la que la persona se reconoce. Describe lo que vive; no promete resultados.
 // `sigue`: lecturas que continúan la conversación, en orden. Solo slugs que existen en la tabla `books`.
 import type { Language } from '@/i18n';
+import { publicSlug } from '@/lib/bookTitles';
 
 interface Ficha {
   vive?: Record<Language, string>;
@@ -88,9 +89,9 @@ const FICHAS: Record<string, Ficha> = {
       fr: 'Te sentir sans cap alors que tout semble aller bien.',
       pt: 'Sentir-se sem rumo mesmo que tudo pareça bem.',
     },
-    sigue: ['sabia-a-donde-queria-llegar', 'sensacion-de-ir-en-automatico', 'nunca-pares-de-soñar'],
+    sigue: ['sabia-a-donde-queria-llegar', 'sensacion-de-ir-en-automatico', 'nunca-pares-de-sonar'],
   },
-  'nunca-pares-de-soñar': {
+  'nunca-pares-de-sonar': {
     vive: {
       es: 'Lo bueno no siempre es suficiente cuando sabes que puedes más.',
       en: 'Good is not always enough when you know you have more in you.',
@@ -124,7 +125,7 @@ const FICHAS: Record<string, Ficha> = {
       fr: 'Connaître la destination et ne pas voir le chemin.',
       pt: 'Ter claro o destino e não ver o caminho.',
     },
-    sigue: ['no-se-que-hacer-con-mi-vida', 'nunca-pares-de-soñar', 'lidiar-contra-la-derrota'],
+    sigue: ['no-se-que-hacer-con-mi-vida', 'nunca-pares-de-sonar', 'lidiar-contra-la-derrota'],
   },
   'sensacion-de-ir-en-automatico': {
     vive: {
@@ -146,4 +147,4 @@ const FICHAS: Record<string, Ficha> = {
   },
 };
 
-export const getFicha = (slug?: string): Ficha => FICHAS[String(slug ?? '').normalize('NFC').toLowerCase()] ?? {};
+export const getFicha = (slug?: string): Ficha => FICHAS[publicSlug(slug).toLowerCase()] ?? {};
