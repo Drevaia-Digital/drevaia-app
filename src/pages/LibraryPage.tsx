@@ -91,6 +91,11 @@ export default function LibraryPage() {
     return ORDEN.filter((g) => by.has(g)).map((g) => [g, by.get(g)!] as const);
   }, [rows]);
 
+  // Enlace directo a una situación (/library#duele): las secciones aparecen después de cargar los libros.
+  useEffect(() => {
+    if (rows && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [rows]);
+
   const priceOf = (b: Row) => {
     const p = getBookPrice(b as Parameters<typeof getBookPrice>[0], lang);
     if (p === undefined || p === null || p === '' || !Number.isFinite(Number(p))) return '';
