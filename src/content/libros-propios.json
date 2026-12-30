@@ -19,7 +19,8 @@
         "pages": 50,
         "image": "/images/books/porque-lo-escribi-en.webp",
         "buy_url_en": "https://payhip.com/b/CzOgc",
-        "sample_url": "/muestras/porque-lo-escribi-en.pdf"
+        "sample_url": "/muestras/porque-lo-escribi-en.pdf",
+        "price": 4.99
       },
       "fr": {
         "title": "Parce que je l’ai écrit",
@@ -27,7 +28,8 @@
         "pages": 52,
         "image": "/images/books/porque-lo-escribi-fr.webp",
         "buy_url_fr": "https://payhip.com/b/A3d6u",
-        "sample_url": "/muestras/porque-lo-escribi-fr.pdf"
+        "sample_url": "/muestras/porque-lo-escribi-fr.pdf",
+        "price": 4.99
       },
       "pt": {
         "title": "Porque eu escrevi",
@@ -35,7 +37,8 @@
         "pages": 49,
         "image": "/images/books/porque-lo-escribi-pt.webp",
         "buy_url_pt": "https://payhip.com/b/1c9nU",
-        "sample_url": "/muestras/porque-lo-escribi-pt.pdf"
+        "sample_url": "/muestras/porque-lo-escribi-pt.pdf",
+        "price": 4.99
       }
     }
   },

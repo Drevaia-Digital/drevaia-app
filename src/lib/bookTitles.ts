@@ -177,6 +177,9 @@ const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   "6d96fbf2-dc0c-4479-9f17-6f397f391e79": { en: 0 },
   // reflexiones-para-reconectar-contigo-mismo: gratuito (confirmado por la autora, 29-12-2026)
   "6181bebc-c42b-43cb-a877-536266677880": { es: 0, en: 0, fr: 0, pt: 0 },
+  // En Payhip, las ediciones en/fr/pt de estos dos cuestan 5 USD (visto el 30-12-2026).
+  "d9cbe218-a4e2-462f-9e0b-6634974fe00b": { en: 5, fr: 5, pt: 5 }, // tu-marca-no-puede-serlo
+  "e9773917-254f-41b9-84cf-7bda5de2c28b": { en: 5, fr: 5, pt: 5 }, // pesa-mas-la-simpatia
 };
 
 // Devuelve el precio del libro en el idioma pedido (con respaldo en el de la BD).
@@ -209,7 +212,7 @@ export function getBuyUrl(
   return general ? { url: general, edition: base } : null;
 }
 
-// Libros cuya portada original tiene erratas visibles: se muestra la versión tipográfica provisional
+// Libros cuya portada original tiene erratas visibles o está en otro idioma: se muestra la versión tipográfica provisional
 // (scripts/portadas/portadas.cjs) hasta que exista la definitiva. Al sustituirla, quitar el slug.
 const TYPO_COVERS = new Set([
   "lidiar-contra-la-derrota",
@@ -220,6 +223,11 @@ const TYPO_COVERS = new Set([
   "cuando-el-miedo-te-encerro",
   "sensacion-de-ir-en-automatico",
   "mi-amigo-fiel",
+  "nunca-pares-de-sonar",
+  "reflexiones-para-reconectar-contigo-mismo",
+  "de-invisible-a-referente",
+  "sabia-a-donde-queria-llegar",
+  "el-tiempo-no-pudo-borrar",
 ]);
 
 /** Dirección pública del libro: sin espacios ni saltos de línea sobrantes y sin tildes (ñ → n). Igual en scripts/prerender/books.mjs. */
