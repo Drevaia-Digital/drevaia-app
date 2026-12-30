@@ -95,7 +95,7 @@ const LIBROS = {
   'heridas-invisibles': {
     es: ['Heridas invisibles', 'Cómo están moldeando tu realidad'],
     en: ['Invisible Wounds', 'How they are shaping your reality'],
-    fr: ['Blessures invisibles', 'Comment elles façonnent votre réalité'],
+    fr: ['Blessures invisibles', 'Comment elles façonnent ta réalité'],
     pt: ['Feridas invisíveis', 'Como estão moldando sua realidade'],
   },
   'no-se-que-hacer-con-mi-vida': {

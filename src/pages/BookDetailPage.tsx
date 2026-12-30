@@ -115,7 +115,7 @@ export function BookDetailPage() {
   const description = ficha.descripcion?.[lang] || text(book[`description_${lang}`]) || (rowLang === lang ? text(book.description) : '');
   const subtitle = rowLang === lang ? text(book.subtitle) : '';
   const cover = getBookCover(book, lang);
-  const pages = Number(book.pages) > 0 ? Number(book.pages) : 0;
+  const pages = ficha.paginas ?? (Number(book.pages) > 0 ? Number(book.pages) : 0);
   const buy = getBuyUrl(book, lang);
   const price = getBookPrice(book as Parameters<typeof getBookPrice>[0], lang);
   const hasPrice = price !== undefined && price !== '' && Number.isFinite(Number(price));
@@ -127,7 +127,7 @@ export function BookDetailPage() {
   const editions = (rows ?? []).filter((r) => publicSlug(r.slug).toLowerCase() === publicSlug(book.slug).toLowerCase()).map((r) => text(r.language) || 'es');
   const canonical = `https://drevaia.com/${rowLang}/books/${book.slug}`;
 
-  const sample = text(book.sample_url);
+  const sample = ficha.muestra?.[lang] ?? text(book.sample_url);
 
   const buyButton = (extra = '') =>
     buy && (
