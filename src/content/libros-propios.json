@@ -52,5 +52,45 @@
         "sample_url": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras-pt.pdf"
       }
     }
+  },
+  {
+    "id": "c4a86f13-5d27-4b90-8e6a-93b1f07d2c58",
+    "slug": "no-te-muevas-por-mi",
+    "language": "es",
+    "title": "No te muevas por mí",
+    "subtitle": "Muévete por lo que puedes perder",
+    "author": "Noa Drevaia",
+    "pages": 75,
+    "price": 5,
+    "image": "/images/books/no-te-muevas-por-mi.webp",
+    "currency": "USD",
+    "buy_url_es": "https://payhip.com/b/VXf8N",
+    "sample_url": "/muestras/no-te-muevas-por-mi.pdf",
+    "editions": {
+      "en": {
+        "title": "Don’t Do It for Me",
+        "subtitle": "Do it for what you could lose",
+        "pages": 73,
+        "image": "/images/books/no-te-muevas-por-mi-en.webp",
+        "buy_url_en": "https://payhip.com/b/35VBP",
+        "sample_url": "/muestras/no-te-muevas-por-mi-en.pdf"
+      },
+      "fr": {
+        "title": "Ne le fais pas pour moi",
+        "subtitle": "Fais-le pour ce que tu peux perdre",
+        "pages": 76,
+        "image": "/images/books/no-te-muevas-por-mi-fr.webp",
+        "buy_url_fr": "https://payhip.com/b/VIacL",
+        "sample_url": "/muestras/no-te-muevas-por-mi-fr.pdf"
+      },
+      "pt": {
+        "title": "Não faça isso por mim",
+        "subtitle": "Faça pelo que você pode perder",
+        "pages": 72,
+        "image": "/images/books/no-te-muevas-por-mi-pt.webp",
+        "buy_url_pt": "https://payhip.com/b/2kE0v",
+        "sample_url": "/muestras/no-te-muevas-por-mi-pt.pdf"
+      }
+    }
   }
 ]
