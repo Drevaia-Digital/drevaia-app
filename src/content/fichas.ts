@@ -13,6 +13,9 @@ interface Ficha {
   descripcion?: Record<Language, string>;
   vive?: Record<Language, string>;
   sigue?: string[];
+  /** Páginas y comienzo gratuito por idioma, para libros de la tabla con edición nueva (los propios los llevan en libros-propios.json). */
+  paginas?: number;
+  muestra?: Record<Language, string>;
 }
 
 const FICHAS: Record<string, Ficha> = {

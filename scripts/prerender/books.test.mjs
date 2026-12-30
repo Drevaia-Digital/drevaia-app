@@ -119,7 +119,7 @@ test("los libros del repositorio se suman a la tabla, sin duplicar y nunca solos
   assert.deepEqual(withOwn([]), []);
   const all = selectBooks(withOwn(rows));
   const own = all.find((b) => b.slug === "porque-lo-escribi");
-  const propios = all.filter((b) => b.sample_url);
+  const propios = all.filter((b) => !rows.some((r) => r.slug === b.slug));
   assert.equal(all.length, 3 + propios.length);
   assert.ok(propios.length >= 2);
   const html = renderBookPage(template, own, all);
@@ -129,6 +129,13 @@ test("los libros del repositorio se suman a la tabla, sin duplicar y nunca solos
   const row = { ...own, id: "tabla" };
   assert.equal(withOwn([row]).filter((b) => b.slug === row.slug).length, 1);
   assert.ok(withOwn([row]).includes(row));
+});
+
+test("un libro de la tabla con edición nueva enseña su muestra y sus páginas", () => {
+  const all = selectBooks(["es", "fr"].map((language) => ({ language, slug: "heridas-invisibles", title: "Heridas invisibles", description: "Texto de la tabla.", pages: 35 })));
+  assert.deepEqual(all.map((b) => [b.pages, b.sample_url]), [[55, "/muestras/heridas-invisibles.pdf"], [55, "/muestras/heridas-invisibles-fr.pdf"]]);
+  for (const b of all) assert.ok(fs.existsSync(path.join(dir, "../../public", b.sample_url)));
+  assert.match(renderBookPage(template, all[0], all), /href="\/muestras\/heridas-invisibles\.pdf"/);
 });
 
 test("cada edición de un libro del repositorio tiene página propia en su idioma", () => {

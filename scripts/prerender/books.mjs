@@ -103,6 +103,8 @@ const PROMESA = /sanar|sanaci|curaci|heal|gu[ée]ri|cura\b/i;
 const conTexto = (b) => ({
   ...b,
   description: TEXTOS[b.slug.toLowerCase()]?.descripcion?.[b.language] ?? b.description,
+  pages: TEXTOS[b.slug.toLowerCase()]?.paginas ?? b.pages,
+  sample_url: TEXTOS[b.slug.toLowerCase()]?.muestra?.[b.language] ?? b.sample_url,
   tags: Array.isArray(b.tags) ? b.tags.filter((t) => !PROMESA.test(String(t))) : b.tags,
   category: PROMESA.test(String(b.category ?? "")) ? "" : b.category,
 });

@@ -41,10 +41,17 @@
  "heridas-invisibles": {
   "momento": "duele",
   "descripcion": {
-   "es": "Hay cosas que viviste hace años y que todavía deciden por ti. Este libro acompaña a mirar cómo esas heridas que nadie ve influyen en lo que eliges, callas o repites.",
-   "en": "There are things you lived years ago that still decide for you. This book helps you look at how the wounds no one sees shape what you choose, silence or repeat.",
-   "fr": "Il y a des choses vécues il y a des années qui décident encore à ta place. Ce livre t’accompagne pour regarder comment ces blessures que personne ne voit influencent ce que tu choisis, tais ou répètes.",
-   "pt": "Há coisas que você viveu anos atrás e que ainda decidem por você. Este livro acompanha você a olhar como essas feridas que ninguém vê influenciam o que você escolhe, cala ou repete."
+   "es": "Un mensaje que tarda tres horas y el estómago ya cerrado. La relación que siempre acaba igual. El trabajo que dejas justo cuando iba bien.\nEste libro recorre cinco heridas, el abandono, el rechazo, la humillación, la traición y la injusticia. En cada una hay una escena de un día cualquiera, cómo reconocerla en ti y qué puede ayudar. Después, el cuerpo, el sabotaje y los días corrientes, con nueve ejercicios y espacio para escribir.\nIncluye PDF y EPUB. Las escenas son inventadas.",
+   "en": "A message that takes three hours, and your stomach already in a knot. The relationship that always ends the same way. The job you quit just when it was going well.\nThis book walks through five wounds: abandonment, rejection, humiliation, betrayal and injustice. For each one there is a scene from an ordinary day, how to recognize it in yourself and what can help. Then come the body, sabotage and everyday life, with nine exercises and space to write.\nIncludes PDF and EPUB. The scenes are invented.",
+   "fr": "Un message qui met trois heures à arriver, et déjà le ventre noué. La relation qui finit toujours pareil. Le travail que tu quittes juste quand tout allait bien.\nCe livre parcourt cinq blessures : l’abandon, le rejet, l’humiliation, la trahison et l’injustice. Pour chacune, une scène d’un jour ordinaire, comment la reconnaître en toi et ce qui peut aider. Ensuite, le corps, le sabotage et les jours ordinaires, avec neuf exercices et de l’espace pour écrire.\nComprend le PDF et l’EPUB. Les scènes sont inventées.",
+   "pt": "Uma mensagem que demora três horas e o estômago já com um nó. A relação que sempre acaba igual. O trabalho que você larga justo quando ia bem.\nEste livro percorre cinco feridas: o abandono, a rejeição, a humilhação, a traição e a injustiça. Em cada uma há uma cena de um dia comum, como reconhecê-la em si e o que pode ajudar. Depois, o corpo, a sabotagem e os dias comuns, com nove exercícios e espaço para escrever.\nInclui PDF e EPUB. As cenas são inventadas."
+  },
+  "paginas": 55,
+  "muestra": {
+   "es": "/muestras/heridas-invisibles.pdf",
+   "en": "/muestras/heridas-invisibles-en.pdf",
+   "fr": "/muestras/heridas-invisibles-fr.pdf",
+   "pt": "/muestras/heridas-invisibles-pt.pdf"
   }
  },
  "el-tiempo-no-pudo-borrar": {
