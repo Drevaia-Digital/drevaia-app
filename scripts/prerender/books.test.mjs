@@ -119,11 +119,14 @@ test("los libros del repositorio se suman a la tabla, sin duplicar y nunca solos
   assert.deepEqual(withOwn([]), []);
   const all = selectBooks(withOwn(rows));
   const own = all.find((b) => b.slug === "porque-lo-escribi");
-  assert.equal(all.length, 4);
+  const propios = all.filter((b) => b.sample_url);
+  assert.equal(all.length, 3 + propios.length);
+  assert.ok(propios.length >= 2);
   const html = renderBookPage(template, own, all);
   assert.match(html, /href="https:\/\/payhip\.com\/b\/7Tfiu"/);
   assert.match(html, /href="\/muestras\/porque-lo-escribi\.pdf"/);
-  for (const f of [own.image, own.sample_url]) assert.ok(fs.existsSync(path.join(dir, "../../public", f)), f);
+  for (const f of propios.flatMap((b) => [b.image, b.sample_url])) assert.ok(fs.existsSync(path.join(dir, "../../public", f)), f);
   const row = { ...own, id: "tabla" };
-  assert.deepEqual(withOwn([row]), [row]);
+  assert.equal(withOwn([row]).filter((b) => b.slug === row.slug).length, 1);
+  assert.ok(withOwn([row]).includes(row));
 });

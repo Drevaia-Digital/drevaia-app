@@ -106,6 +106,15 @@ const FICHAS: Record<string, Ficha> = {
     },
     sigue: ['sabia-a-donde-queria-llegar', 'lidiar-contra-la-derrota', 'no-se-que-hacer-con-mi-vida'],
   },
+  'la-verdadera-pregunta-debajo-de-las-palabras': {
+    vive: {
+      es: 'Hablar veinte minutos con alguien y sentir que no se encontraron.',
+      en: 'Talking with someone for twenty minutes and feeling you never met.',
+      fr: 'Parler vingt minutes avec quelqu’un et sentir que vous ne vous êtes pas rencontrés.',
+      pt: 'Conversar vinte minutos com alguém e sentir que vocês não se encontraram.',
+    },
+    sigue: ['porque-lo-escribi', 'mas-alla-de-la-pantalla', 'como-decir-no-sin-culpa'],
+  },
   'lidiar-contra-la-derrota': {
     vive: {
       es: 'Después de un golpe fuerte, cómo volver a decidir con claridad.',
@@ -131,7 +140,7 @@ const FICHAS: Record<string, Ficha> = {
       fr: 'Ce message que tu écris, effaces et recommences.',
       pt: 'Aquela mensagem que você escreve, apaga e recomeça.',
     },
-    sigue: ['heridas-invisibles', 'el-tiempo-no-pudo-borrar', 'susurros'],
+    sigue: ['la-verdadera-pregunta-debajo-de-las-palabras', 'heridas-invisibles', 'el-tiempo-no-pudo-borrar'],
   },
   'sabia-a-donde-queria-llegar': {
     vive: {

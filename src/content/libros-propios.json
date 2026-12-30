@@ -12,5 +12,19 @@
     "currency": "USD",
     "buy_url_es": "https://payhip.com/b/7Tfiu",
     "sample_url": "/muestras/porque-lo-escribi.pdf"
+  },
+  {
+    "id": "2e9d4b70-81c6-4f35-a7de-5c0b3f6a9d14",
+    "slug": "la-verdadera-pregunta-debajo-de-las-palabras",
+    "language": "es",
+    "title": "La verdadera pregunta debajo de las palabras",
+    "subtitle": "Escuchar lo que alguien intenta decirte cuando dice otra cosa",
+    "author": "Noa Drevaia",
+    "pages": 37,
+    "price": 4.99,
+    "image": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras.webp",
+    "currency": "USD",
+    "buy_url_es": "https://payhip.com/b/lgBkR",
+    "sample_url": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras.pdf"
   }
 ]
