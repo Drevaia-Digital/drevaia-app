@@ -15,6 +15,16 @@ const rings = Array.from({ length: 9 }, (_, i) => {
   return `<path d="M${p(a)}A${r} ${(r * 1.16).toFixed(1)} 0 1 1 ${p(a - g)}" ${i === 5 ? oro + ' stroke-width="9"' : tinta + ' stroke-width="4.5"'}/>`;
 }).join('');
 const ARTE = {
+  // una cumbre y, encima, otra luz: siempre hay un poco más
+  'nunca-pares-de-sonar': `<circle cx="470" cy="150" r="74" fill="url(#o)"/><path d="M40 600L250 300 340 420 470 250 690 600Z" fill="#efe2cb" stroke="#5a4438" stroke-width="6" stroke-linejoin="round"/><path d="M130 640C220 610 200 540 290 520S330 440 400 420 430 320 470 262" ${oro} stroke-width="9" stroke-dasharray="2 24"/><path d="M20 600H700" ${tinta} stroke-width="5"/>`,
+  // la luna y su reflejo en calma
+  'reflexiones-para-reconectar-contigo-mismo': `<path d="M418 92A128 128 0 1 0 470 300 104 104 0 1 1 418 92Z" fill="url(#o)" stroke="#5a4438" stroke-width="5" stroke-linejoin="round"/><path d="M70 420H650M150 474H570M225 528H495M290 582H430" ${tinta} stroke-width="5"/><path d="M300 420H430M320 474H410M335 528H392" ${oro} stroke-width="12"/>`,
+  // entre muchos círculos apenas dibujados, uno se ve
+  'de-invisible-a-referente': Array.from({ length: 25 }, (_, i) => { const x = 120 + (i % 5) * 120, y = 90 + Math.floor(i / 5) * 120; return i === 13 ? `<circle cx="${x}" cy="${y}" r="52" fill="url(#o)" stroke="#5a4438" stroke-width="5"/>` : `<circle cx="${x}" cy="${y}" r="36" ${tinta} stroke-width="3.5" stroke-dasharray="${3 + (i % 3) * 4} 13" opacity="${(0.45 + (i % 4) * 0.13).toFixed(2)}"/>`; }).join(''),
+  // el camino aparece a medida que se anda hacia la estrella
+  'sabia-a-donde-queria-llegar': `<path d="M500 60L520 118 580 138 520 158 500 216 480 158 420 138 480 118Z" fill="url(#o)" stroke="#5a4438" stroke-width="4" stroke-linejoin="round"/><path d="M170 650C330 620 90 520 230 460S420 430 400 372" ${oro} stroke-width="14"/><path d="M392 330C380 296 440 286 472 250" ${tinta} stroke-width="8" stroke-dasharray="1 25"/><circle cx="400" cy="372" r="17" fill="#5a4438"/><path d="M40 650H680" ${tinta} stroke-width="5"/>`,
+  // una pluma que sigue escribiendo sobre lo borrado
+  'el-tiempo-no-pudo-borrar': `<path d="M600 40C430 80 330 210 296 420 460 370 600 240 600 40Z" fill="url(#o)" stroke="#5a4438" stroke-width="6" stroke-linejoin="round"/><path d="M552 104C440 210 340 340 262 540M400 262L340 250M452 200L396 180M372 330L470 322M424 256L532 238" ${tinta} stroke-width="5"/><path d="M262 540C330 500 370 580 430 540S540 520 610 548" ${oro} stroke-width="8"/><path d="M110 600H500M110 648H400" ${tinta} stroke-width="5" stroke-dasharray="3 17" opacity=".6"/>`,
   // el camino roto que sigue hasta la luz
   'lidiar-contra-la-derrota': `<circle cx="360" cy="235" r="118" fill="url(#o)" opacity=".9"/><path d="M20 352H700" ${tinta} stroke-width="4"/><path d="M318 352L120 660M402 352L600 660" ${tinta} stroke-width="4"/><path d="M360 352l-10 40 26 34-40 48 58 44-74 56 40 86" ${oro} stroke-width="10"/>`,
   // una huella: identidad que no se copia
@@ -34,6 +44,36 @@ const ARTE = {
 const FOTO = { 'mi-amigo-fiel': 'mi-amigo-fiel.webp' };
 const foto = (slug) => `data:image/webp;base64,${fs.readFileSync(path.join(OUT, '..', FOTO[slug])).toString('base64')}`;
 const LIBROS = {
+  'nunca-pares-de-sonar': {
+    es: ['Nunca pares de soñar', 'Hasta que lo bueno sea mejor, y lo mejor, excelente'],
+    en: ['Never Stop Dreaming', 'Until good becomes better, and better becomes excellent'],
+    fr: ['N’arrêtez jamais de rêver', 'Jusqu’à ce que le bon devienne meilleur, et le meilleur, excellent'],
+    pt: ['Nunca pare de sonhar', 'Até que o bom seja melhor, e o melhor, excelente'],
+  },
+  'reflexiones-para-reconectar-contigo-mismo': {
+    es: ['Reflexiones para reconectar contigo mismo', 'Un regalo para leer a tu ritmo'],
+    en: ['Reflections to Reconnect with Yourself', 'A gift to read at your own pace'],
+    fr: ['Réflexions pour se reconnecter à soi-même', 'Un cadeau à lire à ton rythme'],
+    pt: ['Reflexões para se reconectar consigo mesmo', 'Um presente para ler no seu ritmo'],
+  },
+  'de-invisible-a-referente': {
+    es: ['De invisible a referente', 'Arquitectura estratégica para tu identidad digital'],
+    en: ['From Invisible to Authority', 'Strategic architecture for your digital identity'],
+    fr: ['De l’invisible à la référence', 'Architecture stratégique pour ton identité numérique'],
+    pt: ['De invisível a referência', 'Arquitetura estratégica para a sua identidade digital'],
+  },
+  'sabia-a-donde-queria-llegar': {
+    es: ['Sabía a dónde quería llegar…', 'pero no había caminos'],
+    en: ['I Knew Where I Wanted to Go…', 'but there were no paths'],
+    fr: ['Je savais où je voulais aller…', 'mais il n’y avait aucun chemin'],
+    pt: ['Eu sabia onde queria chegar…', 'mas não havia caminhos'],
+  },
+  'el-tiempo-no-pudo-borrar': {
+    es: ['Las cosas que el tiempo no pudo borrar', 'Crónicas del alma humana a través de la historia'],
+    en: ['The Things That Time Could Not Erase', 'Chronicles of the human soul through history'],
+    fr: ['Les choses que le temps n’a pas pu effacer', 'Chroniques de l’âme humaine à travers l’histoire'],
+    pt: ['Coisas que o tempo não pôde apagar', 'Crônicas da alma humana através da história'],
+  },
   'lidiar-contra-la-derrota': {
     es: ['Liderar contra la derrota', 'Manual de arquitectura mental para tiempos de colapso'],
     en: ['Leading Against Defeat', 'A manual of mental architecture for times of collapse'],
