@@ -9,44 +9,44 @@ import { fetchBooks, isOwnBook, type BookRow as Row } from '@/lib/books';
 import { trackEvent } from '@/lib/analytics';
 import { addToHistory } from '@/lib/userHistory';
 import { getBookCover, getBookPrice, getBookTitle } from '@/lib/bookTitles';
-import { getFicha, type Momento } from '@/content/fichas';
+import { getFicha } from '@/content/fichas';
+import COMIENZOS from '@/content/comienzos.json';
+import { MOMENTOS, ORDEN, type Grupo } from '@/content/momentos';
 import type { Language } from '@/i18n';
 
-type Grupo = Momento | 'otros';
-
-const ORDEN: Grupo[] = ['lejos', 'duele', 'limites', 'camino', 'trabajo', 'otros'];
+const CON_COMIENZO = new Set(COMIENZOS.map((c) => c.slug));
 
 const TXT: Record<Language, {
   title: string; description: string; h1: string; intro: string; nav: string; loading: string; failed: string; retry: string;
-  free: string; freeTitle: string; freeText: string; freeCta: string; groups: Record<Grupo, string>;
+  free: string; freeTitle: string; freeText: string; freeCta: string; opening: string;
 }> = {
   es: {
     title: 'Biblioteca', description: 'Libros de Drevaia para poner palabras a lo que estás viviendo: vacío, límites, duelos, dirección y trabajo propio. Elige por lo que te pasa.',
     h1: 'Un libro para lo que estás viviendo', intro: 'No hace falta saber qué título buscas. Empieza por lo que más se parece a tu momento.',
     nav: 'Elegir por momento', loading: 'Cargando los libros…', failed: 'No pudimos cargar los libros.', retry: 'Intentar de nuevo', free: 'Gratis',
     freeTitle: '¿Prefieres conocernos antes?', freeText: 'Empieza por la lectura gratuita, a tu ritmo.', freeCta: 'Leer gratis primero',
-    groups: { lejos: 'Me siento lejos de mí', duele: 'Algo todavía me duele', limites: 'Sostener todo me agota', camino: 'No veo el siguiente paso', trabajo: 'Quiero que mi trabajo se vea', otros: 'Más lecturas' },
+    opening: 'Comienzo gratis',
   },
   en: {
     title: 'Library', description: 'Drevaia books that put words to what you are living: emptiness, limits, grief, direction and your own work. Choose by what is happening to you.',
     h1: 'A book for what you are living', intro: 'You don’t need to know which title you want. Start with whatever feels closest to this moment.',
     nav: 'Choose by moment', loading: 'Loading the books…', failed: 'We couldn’t load the books.', retry: 'Try again', free: 'Free',
     freeTitle: 'Would you rather get to know us first?', freeText: 'Start with the free reading, at your own pace.', freeCta: 'Read for free first',
-    groups: { lejos: 'I feel far from myself', duele: 'Something still hurts', limites: 'I’m worn out from holding on', camino: 'I can’t see the next step', trabajo: 'I want my work to be seen', otros: 'More to read' },
+    opening: 'Free opening',
   },
   fr: {
     title: 'Bibliothèque', description: 'Des livres Drevaia pour mettre des mots sur ce que tu vis : vide, limites, deuil, direction et travail personnel. Choisis selon ce que tu traverses.',
     h1: 'Un livre pour ce que tu vis', intro: 'Pas besoin de savoir quel titre tu cherches. Commence par ce qui ressemble le plus à ton moment.',
     nav: 'Choisir selon le moment', loading: 'Chargement des livres…', failed: 'Impossible de charger les livres.', retry: 'Réessayer', free: 'Gratuit',
     freeTitle: 'Tu préfères nous découvrir d’abord ?', freeText: 'Commence par la lecture gratuite, à ton rythme.', freeCta: 'Lire d’abord gratuitement',
-    groups: { lejos: 'Je me sens loin de moi', duele: 'Quelque chose me fait encore mal', limites: 'Je n’en peux plus de tout porter', camino: 'Je ne vois pas le prochain pas', trabajo: 'Je veux que mon travail soit vu', otros: 'Autres lectures' },
+    opening: 'Début gratuit',
   },
   pt: {
     title: 'Biblioteca', description: 'Livros da Drevaia para dar palavras ao que você está vivendo: vazio, limites, luto, direção e trabalho próprio. Escolha pelo que acontece com você.',
     h1: 'Um livro para o que você está vivendo', intro: 'Não é preciso saber qual título você procura. Comece pelo que mais se parece com o seu momento.',
     nav: 'Escolher por momento', loading: 'Carregando os livros…', failed: 'Não foi possível carregar os livros.', retry: 'Tentar de novo', free: 'Grátis',
     freeTitle: 'Prefere nos conhecer antes?', freeText: 'Comece pela leitura gratuita, no seu ritmo.', freeCta: 'Ler grátis primeiro',
-    groups: { lejos: 'Eu me sinto longe de mim', duele: 'Algo ainda me dói', limites: 'Sustentar tudo me esgota', camino: 'Não vejo o próximo passo', trabajo: 'Quero que meu trabalho seja visto', otros: 'Mais leituras' },
+    opening: 'Começo grátis',
   },
 };
 
@@ -113,7 +113,7 @@ export default function LibraryPage() {
         {groups.length > 0 && (
           <nav aria-label={t.nav} className="mt-9 flex flex-wrap gap-x-3 gap-y-3">
             {groups.filter(([g]) => g !== 'otros').map(([g]) => (
-              <a key={g} href={`#${g}`} className="inline-flex min-h-[48px] items-center rounded-md border-2 border-[#3c2f2f] px-4 font-semibold transition-colors hover:bg-[#3c2f2f] hover:text-[#fffaf0]">{t.groups[g]}</a>
+              <a key={g} href={`#${g}`} className="inline-flex min-h-[48px] items-center rounded-md border-2 border-[#3c2f2f] px-4 font-semibold transition-colors hover:bg-[#3c2f2f] hover:text-[#fffaf0]">{MOMENTOS[lang][g]}</a>
             ))}
           </nav>
         )}
@@ -130,7 +130,7 @@ export default function LibraryPage() {
 
         {groups.map(([g, books], gi) => (
           <section key={g} id={g} aria-labelledby={`${g}-t`} className="mt-16 scroll-mt-28 md:mt-20">
-            <h2 id={`${g}-t`} className="font-serif text-2xl font-semibold md:text-3xl">{t.groups[g]}</h2>
+            <h2 id={`${g}-t`} className="font-serif text-2xl font-semibold md:text-3xl">{MOMENTOS[lang][g]}</h2>
             <ul className="mt-7 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4 md:gap-x-8">
               {books.map((b, i) => {
                 const title = getBookTitle(b, lang);
@@ -142,6 +142,7 @@ export default function LibraryPage() {
                       <h3 className="mt-4 line-clamp-3 font-serif text-lg font-semibold leading-snug group-hover:underline">{title}</h3>
                       <p className="mt-1.5 text-[15px] leading-snug text-[#6b5a52]">{getFicha(b.slug).vive?.[lang] ?? ''}</p>
                       <p className="mt-2 font-semibold">{priceOf(b)}</p>
+                      {CON_COMIENZO.has(b.slug) && <p className="mt-1 text-[15px] font-semibold text-[#7a5a1c]">{t.opening}</p>}
                     </Link>
                   </li>
                 );

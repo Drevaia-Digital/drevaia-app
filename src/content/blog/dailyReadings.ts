@@ -17,7 +17,7 @@ export const dailyReadings = {
     "Tu n’es pas perdu. Tu es déconnecté de l’essentiel.",
     "Guérir, ce n’est pas toujours avancer… parfois c’est s’arrêter.",
     "Tout ce qui fait mal n’est pas mauvais.",
-    "Tu n’as pas besoin de todas las respuestas.",
+    "Tu n’as pas besoin de toutes les réponses.",
     "Revenir à soi, c’est du courage.",
   ],
   pt: [

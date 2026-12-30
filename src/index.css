@@ -23,3 +23,8 @@ body {
     system-ui,
     sans-serif;
 }
+
+/* Portada: la página pasa al elegir otro libro. */
+.hero-pagina { transform-origin: left center; animation: pasar-pagina .5s cubic-bezier(.2, .7, .2, 1); }
+@keyframes pasar-pagina { from { transform: rotateY(-28deg); opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .hero-pagina { animation: none; } }

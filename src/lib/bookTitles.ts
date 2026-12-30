@@ -266,6 +266,7 @@ const TYPO_COVERS = new Set([
   "de-invisible-a-referente",
   "sabia-a-donde-queria-llegar",
   "el-tiempo-no-pudo-borrar",
+  "como-decir-no-sin-culpa",
 ]);
 
 /** Dirección pública del libro: sin espacios ni saltos de línea sobrantes y sin tildes (ñ → n). Igual en scripts/prerender/books.mjs. */

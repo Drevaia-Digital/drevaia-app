@@ -5,10 +5,10 @@ import { getBookCover } from '@/lib/bookTitles';
 import { getFicha } from '@/content/fichas';
 
 // Una lectura por momento de la biblioteca. Cada portada abre su ficha, no Payhip.
-const LIBROS: { slug: string; image?: string; title: Record<Language, string> }[] = [
+const LIBROS: { slug: string; title: Record<Language, string> }[] = [
   { slug: 'sensacion-de-ir-en-automatico', title: { es: 'Sensación de ir en automático', en: 'Feeling on Autopilot', fr: 'La sensation de vivre en pilote automatique', pt: 'Sensação de viver no automático' } },
   { slug: 'heridas-invisibles', title: { es: 'Heridas invisibles', en: 'Invisible Wounds', fr: 'Blessures invisibles', pt: 'Feridas invisíveis' } },
-  { slug: 'Como-decir-no-sin-culpa', image: '/images/books/how-to-say-no.webp', title: { es: 'Cómo decir «no» sin culpa', en: 'How to Say “No” Without Guilt', fr: 'Comment dire « non » sans culpabilité', pt: 'Como dizer “não” sem culpa' } },
+  { slug: 'Como-decir-no-sin-culpa', title: { es: 'Decir no sin culpa', en: 'How to Say “No” Without Guilt', fr: 'Comment dire « non » sans culpabilité', pt: 'Como dizer “não” sem culpa' } },
   { slug: 'cuando-el-miedo-te-encerro', title: { es: 'Cuando el miedo te encerró', en: 'Locked In by Fear', fr: 'Quand la peur t’a enfermé', pt: 'Quando o medo te aprisionou' } },
   { slug: 'no-se-que-hacer-con-mi-vida', title: { es: 'No sé qué hacer con mi vida', en: 'I Don’t Know What to Do with My Life', fr: 'Je ne sais pas quoi faire de ma vie', pt: 'Não sei o que fazer com a minha vida' } },
   { slug: 'pesa-mas-la-simpatia', title: { es: 'Pesa más la simpatía', en: 'Sympathy Weighs More', fr: 'La sympathie pèse davantage', pt: 'A simpatia pesa mais' } },
