@@ -43,7 +43,7 @@ export const MOVED = [
 // Solo los 4 idiomas reales: /xx/portal debe ser 404.
 const expand = (r) => (r.startsWith("/:lang/") ? LANGS.map((l) => r.replace("/:lang", `/${l}`)) : [r]);
 
-export function buildRedirects({ booksPrerendered, bookSlugs = [] }) {
+export function buildRedirects({ booksPrerendered, bookSlugs = [], editions = [] }) {
   const lines = ["# Generado por scripts/prerender/routes.mjs: no editar a mano"];
   for (const [from, to] of MOVED) {
     const targets = to.startsWith("/:lang/") ? expand(to) : [to];
@@ -56,7 +56,7 @@ export function buildRedirects({ booksPrerendered, bookSlugs = [] }) {
   if (!booksPrerendered) for (const r of expand("/:lang/books/:slug")) lines.push(`${r} /spa 200`);
   // La ficha en en/fr/pt sale de la misma fila que la española (título y compra por idioma) y su
   // canonical apunta a ella: se sirve como SPA, solo para los libros que existen.
-  else for (const s of bookSlugs) for (const l of LANGS) if (l !== "es") lines.push(`/${l}/books/${encodeURI(s)} /spa 200`);
+  else for (const s of bookSlugs) for (const l of LANGS) if (l !== "es" && !editions.includes(`${l}/${s}`)) lines.push(`/${l}/books/${encodeURI(s)} /spa 200`);
   // Cloudflare admite 2000 reglas fijas y 100 con comodín, y desde la primera con comodín cuenta
   // todas como tales: las fijas van delante o las últimas se ignoran en silencio.
   const [head, ...rules] = lines;
@@ -83,11 +83,13 @@ function main() {
   const esBooks = path.join(dist, "es", "books");
   const bookSlugs = (fs.existsSync(esBooks) ? fs.readdirSync(esBooks) : [])
     .filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)).sort();
+  // Ediciones con página propia: sin regla, para que Cloudflare sirva su HTML y no la SPA.
+  const editions = LANGS.filter((l) => l !== "es").flatMap((l) => bookSlugs.filter((s) => fs.existsSync(path.join(dist, l, "books", `${s}.html`))).map((s) => `${l}/${s}`));
   const write = (f, s) => fs.writeFileSync(path.join(dist, f), s);
   write("spa.html", shell);
   write("app.html", withNoindex(shell));
   write("404.html", withNoindex(shell));
-  write("_redirects", buildRedirects({ booksPrerendered, bookSlugs }));
+  write("_redirects", buildRedirects({ booksPrerendered, bookSlugs, editions }));
   write("index.html", withRootCanonical(shell));
   if (!booksPrerendered) {
     console.warn("[routes] AVISO: sin fichas de libros; el sitemap se publica sin ellas. Revisa la conexión con Supabase y vuelve a desplegar.");

@@ -122,8 +122,9 @@ export function BookDetailPage() {
   const isFree = hasPrice && Number(price) === 0;
   const priceLabel = !hasPrice ? '' : isFree ? t.free : `$${price} ${text(book.currency) || 'USD'}`;
 
-  const next = (ficha.sigue ?? []).map((s) => find(s)).filter((b): b is Row => !!b && b.id !== book.id).slice(0, 3);
+  const next = (ficha.sigue ?? []).filter((s) => !isOwnBook(s) || find(s)?.language === lang).map((s) => find(s)).filter((b): b is Row => !!b && b.id !== book.id).slice(0, 3);
   // Solo la edición del idioma de la fila es una página propia; las demás apuntan a ella.
+  const editions = (rows ?? []).filter((r) => publicSlug(r.slug).toLowerCase() === publicSlug(book.slug).toLowerCase()).map((r) => text(r.language) || 'es');
   const canonical = `https://drevaia.com/${rowLang}/books/${book.slug}`;
 
   const sample = text(book.sample_url);
@@ -150,7 +151,7 @@ export function BookDetailPage() {
         ogImage={cover ? absolute(cover) : undefined}
         language={lang}
         canonicalUrl={canonical}
-        alternateLanguages={[rowLang]}
+        alternateLanguages={editions}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'Book',

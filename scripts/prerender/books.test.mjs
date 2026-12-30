@@ -130,3 +130,15 @@ test("los libros del repositorio se suman a la tabla, sin duplicar y nunca solos
   assert.equal(withOwn([row]).filter((b) => b.slug === row.slug).length, 1);
   assert.ok(withOwn([row]).includes(row));
 });
+
+test("cada edición de un libro del repositorio tiene página propia en su idioma", () => {
+  const all = selectBooks(withOwn(rows));
+  const eds = all.filter((b) => b.slug === "la-verdadera-pregunta-debajo-de-las-palabras");
+  assert.deepEqual(eds.map((b) => b.language).sort(), ["en", "es", "fr", "pt"]);
+  assert.equal(new Set(eds.map(buyUrlOf)).size, 4);
+  const html = renderBookPage(template, eds.find((b) => b.language === "en"), all);
+  assert.match(html, /<h1>The Real Question Beneath the Words<\/h1>/);
+  assert.match(html, /hreflang="fr"/);
+  assert.match(html, /payhip\.com\/b\/ozdqY/);
+  assert.doesNotMatch(html, /lgBkR/);
+});

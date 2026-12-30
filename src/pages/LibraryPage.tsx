@@ -84,7 +84,7 @@ export default function LibraryPage() {
   const groups = useMemo(() => {
     const by = new Map<Grupo, Row[]>();
     for (const b of rows ?? []) {
-      if (isOwnBook(b.slug) && !b[`buy_url_${lang}`]) continue; // sin edición en este idioma
+      if (isOwnBook(b.slug) && (b.language ?? 'es') !== lang) continue; // sin edición en este idioma
       const g = getFicha(b.slug).momento ?? 'otros';
       by.set(g, [...(by.get(g) ?? []), b]);
     }

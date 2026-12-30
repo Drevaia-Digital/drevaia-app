@@ -34,9 +34,10 @@ export const TYPO_COVERS = ["lidiar-contra-la-derrota", "tu-marca-no-puede-serlo
   "no-se-que-hacer-con-mi-vida", "cuando-el-miedo-te-encerro", "sensacion-de-ir-en-automatico", "mi-amigo-fiel"];
 const TEXTOS = JSON.parse(fs.readFileSync(new URL("../../src/content/fichas.json", import.meta.url), "utf8"));
 const PROPIOS = JSON.parse(fs.readFileSync(new URL("../../src/content/libros-propios.json", import.meta.url), "utf8"));
+const OWN = PROPIOS.flatMap(({ editions = {}, ...b }) => [b, ...Object.entries(editions).map(([language, e]) => ({ ...b, buy_url_es: undefined, ...e, language }))]);
 /** Suma los libros del repositorio, como src/lib/books.ts. Sin tabla no se suman: publicar solo esos dejaría en 404 al resto. */
 export const withOwn = (rows) => rows.length
-  ? [...PROPIOS.filter((p) => !rows.some((b) => publicSlug(b?.slug).toLowerCase() === p.slug)), ...rows]
+  ? [...OWN.filter((p) => !rows.some((b) => publicSlug(b?.slug).toLowerCase() === p.slug)), ...rows]
   : rows;
 /** Dirección pública: igual que publicSlug en src/lib/bookTitles.ts. */
 export const publicSlug = (s) => String(s ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
