@@ -5,11 +5,10 @@ import { useLocation } from 'react-router-dom';
 
 import { Navigation } from '@/sections/Navigation';
 import { Hero } from '@/sections/Hero';
-import { EmotionalPaths } from '@/sections/EmotionalPaths';
+import { Momentos } from '@/sections/Momentos';
 import { Ebooks } from '@/sections/Ebooks';
 import { DailyReading } from '@/sections/DailyReading';
 import { Footer } from '@/sections/Footer';
-import { RealityCheck } from '@/sections/RealityCheck';
 import { EditorialPromise } from '@/sections/EditorialPromise';
 
 import { useLanguage } from '@/context/LanguageContext';
@@ -21,9 +20,9 @@ export default function HomePage() {
 const location = useLocation();
 
 useEffect(() => {
-  if (location.hash === '#ebooks') {
+  if (location.hash === '#ebooks' || location.hash === '#daily') {
     const timer = window.setTimeout(() => {
-      document.getElementById('ebooks')?.scrollIntoView({
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({
         behavior: 'instant',
         block: 'start',
       });
@@ -178,38 +177,26 @@ useEffect(() => {
         id="top"
         className="
           min-h-screen
-          bg-background
-          text-foreground
+          bg-[#f6efe0]
+          text-[#3c2f2f]
           pt-20
         "
         onMouseEnter={handlePrefetch}
         onTouchStart={handlePrefetch}
       >
-      <div aria-hidden="true" className="drevaia-warm-halo pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b0908]">
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[28rem] w-[42rem] rounded-full bg-[#d6a45c]/10 blur-3xl" />
-        <div className="absolute top-1/3 right-[-10%] h-[24rem] w-[28rem] rounded-full bg-[#9a6328]/10 blur-3xl" />
-      </div>
-
         <Navigation />
 
         <Hero language={language} />
 
-        <RealityCheck />
-
-        <EmotionalPaths />
+        <Momentos language={language} />
 
         <div onMouseEnter={handlePrefetch}>
           <Ebooks language={language} />
         </div>
 
-        <section
-          id="daily"
-          className="scroll-mt-24"
-        >
-          <DailyReading />
-        </section>
-
         <EditorialPromise />
+
+        <DailyReading />
 
         <Footer />
 

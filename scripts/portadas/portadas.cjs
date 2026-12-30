@@ -15,6 +15,8 @@ const rings = Array.from({ length: 9 }, (_, i) => {
   return `<path d="M${p(a)}A${r} ${(r * 1.16).toFixed(1)} 0 1 1 ${p(a - g)}" ${i === 5 ? oro + ' stroke-width="9"' : tinta + ' stroke-width="4.5"'}/>`;
 }).join('');
 const ARTE = {
+  // todo lo que llega se detiene en un borde: detrás queda sitio para ti
+  'como-decir-no-sin-culpa': `<path d="M20 120C150 110 240 160 362 172M10 236C120 250 210 226 312 252M30 341C130 331 200 351 292 341M10 446C120 432 210 456 312 430M20 562C150 572 240 520 362 510" ${tinta} stroke-width="5"/><path d="M532 96A250 250 0 0 0 532 586" ${oro} stroke-width="15"/><circle cx="590" cy="341" r="42" fill="url(#o)" stroke="#5a4438" stroke-width="4.5"/>`,
   // una cumbre y, encima, otra luz: siempre hay un poco más
   'nunca-pares-de-sonar': `<circle cx="470" cy="150" r="74" fill="url(#o)"/><path d="M40 600L250 300 340 420 470 250 690 600Z" fill="#efe2cb" stroke="#5a4438" stroke-width="6" stroke-linejoin="round"/><path d="M130 640C220 610 200 540 290 520S330 440 400 420 430 320 470 262" ${oro} stroke-width="9" stroke-dasharray="2 24"/><path d="M20 600H700" ${tinta} stroke-width="5"/>`,
   // la luna y su reflejo en calma
@@ -44,6 +46,7 @@ const ARTE = {
 const FOTO = { 'mi-amigo-fiel': 'mi-amigo-fiel.webp' };
 const foto = (slug) => `data:image/webp;base64,${fs.readFileSync(path.join(OUT, '..', FOTO[slug])).toString('base64')}`;
 const LIBROS = {
+  'como-decir-no-sin-culpa': { es: ['Decir no sin culpa', 'El poder de elegirte'], en: ['How to Say No Without Guilt', 'The power of choosing yourself'], fr: ['Comment dire non sans culpabilité', 'Le pouvoir de te choisir'], pt: ['Como dizer não sem culpa', 'O poder de escolher você'] },
   'nunca-pares-de-sonar': {
     es: ['Nunca pares de soñar', 'Hasta que lo bueno sea mejor, y lo mejor, excelente'],
     en: ['Never Stop Dreaming', 'Until good becomes better, and better becomes excellent'],

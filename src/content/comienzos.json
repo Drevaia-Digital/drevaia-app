@@ -1,0 +1,223 @@
+[
+ {
+  "slug": "porque-lo-escribi",
+  "ediciones": {
+   "es": {
+    "titulo": "Porque lo escribí",
+    "portada": "/images/books/porque-lo-escribi.webp",
+    "muestra": "/muestras/porque-lo-escribi.pdf",
+    "texto": [
+     "Inés escribe: «Hola».",
+     "Lo borra.",
+     "Escribe: «¿Cómo estás?». También lo borra. Quien pregunta eso después de tres años merece que le contesten «bien, gracias».",
+     "Escribe: «Todavía me acuerdo de esa noche».",
+     "Esa no la borra. Tampoco la envía."
+    ]
+   },
+   "en": {
+    "titulo": "Because I Wrote It",
+    "portada": "/images/books/porque-lo-escribi-en.webp",
+    "muestra": "/muestras/porque-lo-escribi-en.pdf",
+    "texto": [
+     "Inés writes: “Hi.”",
+     "She deletes it.",
+     "She writes: “How are you?” She deletes that, too. Anyone who asks that after three years deserves to be told “fine, thanks.”",
+     "She writes: “I still remember that night.”",
+     "That one she doesn’t delete. She doesn’t send it, either."
+    ]
+   },
+   "fr": {
+    "titulo": "Parce que je l’ai écrit",
+    "portada": "/images/books/porque-lo-escribi-fr.webp",
+    "muestra": "/muestras/porque-lo-escribi-fr.pdf",
+    "texto": [
+     "Inés écrit : « Salut ».",
+     "Elle l’efface.",
+     "Elle écrit : « Comment vas-tu ? » Elle l’efface aussi. Qui demande cela après trois ans mérite qu’on lui réponde « bien, merci ». Elle écrit : « Je me souviens encore de cette nuit-là ».",
+     "Celui-là, elle ne l’efface pas. Elle ne l’envoie pas non plus."
+    ]
+   },
+   "pt": {
+    "titulo": "Porque eu escrevi",
+    "portada": "/images/books/porque-lo-escribi-pt.webp",
+    "muestra": "/muestras/porque-lo-escribi-pt.pdf",
+    "texto": [
+     "Inés escreve: “Oi”.",
+     "Apaga.",
+     "Escreve: “Como você está?”. Também apaga. Quem pergunta isso depois de três anos merece ouvir “bem, obrigada”.",
+     "Escreve: “Ainda me lembro daquela noite”.",
+     "Essa ela não apaga. Também não envia."
+    ]
+   }
+  }
+ },
+ {
+  "slug": "heridas-invisibles",
+  "ediciones": {
+   "es": {
+    "titulo": "Heridas invisibles",
+    "portada": "/images/books/tipo/heridas-invisibles-es.webp",
+    "muestra": "/muestras/heridas-invisibles.pdf",
+    "texto": [
+     "Son las once de la noche. Has escrito un mensaje, lo has borrado y lo has vuelto a escribir. Es una frase corta: «¿Estás bien conmigo?». La otra persona solo ha tardado tres horas en contestar. Lo sabes. Y aun así tienes el estómago cerrado, como si ya se hubiera ido."
+    ]
+   },
+   "en": {
+    "titulo": "Invisible Wounds",
+    "portada": "/images/books/tipo/heridas-invisibles-en.webp",
+    "muestra": "/muestras/heridas-invisibles-en.pdf",
+    "texto": [
+     "It’s eleven at night. You’ve written a message, deleted it and written it again. It’s a short one: “Are we okay?” The other person has only taken three hours to reply. You know that. And still your stomach is in a knot, as if they had already left."
+    ]
+   },
+   "fr": {
+    "titulo": "Blessures invisibles",
+    "portada": "/images/books/tipo/heridas-invisibles-fr.webp",
+    "muestra": "/muestras/heridas-invisibles-fr.pdf",
+    "texto": [
+     "Il est onze heures du soir. Tu as écrit un message, tu l’as effacé, tu l’as réécrit. C’est une phrase courte : « Tout va bien entre nous ? ». L’autre a seulement mis trois heures à répondre. Tu le sais. Et pourtant tu as le ventre noué, comme si cette personne était déjà partie."
+    ]
+   },
+   "pt": {
+    "titulo": "Feridas invisíveis",
+    "portada": "/images/books/tipo/heridas-invisibles-pt.webp",
+    "muestra": "/muestras/heridas-invisibles-pt.pdf",
+    "texto": [
+     "São onze da noite. Você escreveu uma mensagem, apagou e escreveu de novo. É uma frase curta: “Está tudo bem entre a gente?”. A outra pessoa só demorou três horas para responder. Você sabe disso. E mesmo assim está com um nó no estômago, como se ela já tivesse ido embora."
+    ]
+   }
+  }
+ },
+ {
+  "slug": "fracases-o-no",
+  "ediciones": {
+   "es": {
+    "titulo": "Fracases o no… sigue tu camino",
+    "portada": "/images/books/fracases-o-no-es.webp",
+    "muestra": "/muestras/fracases-o-no.pdf",
+    "texto": [
+     "El correo llegó un martes a las 9:14. «Agradecemos su interés, pero…». No leyó el resto. Cerró el computador, lavó la taza del café y contestó «todo bien» a la primera persona que le preguntó. A las seis de la tarde seguía con la misma frase en la cabeza. No era la del correo. Era otra: «Ya sabía yo»."
+    ]
+   },
+   "en": {
+    "titulo": "Fail or Not… Follow Your Path",
+    "portada": "/images/books/fracases-o-no-en.webp",
+    "muestra": "/muestras/fracases-o-no-en.pdf",
+    "texto": [
+     "The email arrived on a Tuesday at 9:14. “Thank you for your interest, but…” The rest went unread. The laptop closed, the coffee cup got washed, and the first person to ask heard “all good.” At six that evening the same sentence was still going around. Not the one in the email. Another one: “I knew it.”"
+    ]
+   },
+   "fr": {
+    "titulo": "Que tu échoues ou non… suis ton chemin",
+    "portada": "/images/books/fracases-o-no-fr.webp",
+    "muestra": "/muestras/fracases-o-no-fr.pdf",
+    "texto": [
+     "Le mail est arrivé un mardi à 9 h 14. « Nous vous remercions de votre intérêt, mais… » La suite n’a pas été lue. L’ordinateur s’est refermé, la tasse de café a été lavée, et la première personne qui a posé la question a entendu « tout va bien ». À six heures du soir, la même phrase tournait encore. Pas celle du mail. Une autre : « Je le savais bien »."
+    ]
+   },
+   "pt": {
+    "titulo": "Fracassando ou não… siga o seu caminho",
+    "portada": "/images/books/fracases-o-no-pt.webp",
+    "muestra": "/muestras/fracases-o-no-pt.pdf",
+    "texto": [
+     "O e-mail chegou numa terça-feira às 9h14. “Agradecemos o seu interesse, mas…” O resto ficou sem ler. O computador foi fechado, a xícara de café foi lavada, e a primeira pessoa que perguntou ouviu “tudo bem”. Às seis da tarde, a mesma frase continuava rodando. Não era a do e-mail. Era outra: “Eu já sabia”."
+    ]
+   }
+  }
+ },
+ {
+  "slug": "la-verdadera-pregunta-debajo-de-las-palabras",
+  "ediciones": {
+   "es": {
+    "titulo": "La verdadera pregunta debajo de las palabras",
+    "portada": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras.webp",
+    "muestra": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras.pdf",
+    "texto": [
+     "Todos hemos estado ahí. En una mesa donde el café ya se enfrió, frente a una pantalla que brilla demasiado tarde en la noche, o caminando al lado de alguien a quien queremos mucho mientras hablamos del clima, del trabajo o de lo caro que está todo. Las palabras salen con facilidad. Son educadas, correctas, incluso amables. Pero cuando la conversación termina y cada quien vuelve a su silencio, queda una sensación extraña en el pecho. Como si hubiéramos estado hablando durante veinte minutos sin habernos encontrado ni un solo segundo."
+    ]
+   },
+   "en": {
+    "titulo": "The Real Question Beneath the Words",
+    "portada": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras-en.webp",
+    "muestra": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras-en.pdf",
+    "texto": [
+     "We’ve all been there. At a table where the coffee has gone cold, in front of a screen glowing far too late at night, or walking beside someone we love very much while we talk about the weather, work or how expensive everything has become. The words come easily. They’re polite, correct, even kind. But when the conversation ends and each of us goes back to our own silence, a strange feeling stays in the chest. As if we’d been talking for twenty minutes without having met for a single second."
+    ]
+   },
+   "fr": {
+    "titulo": "La vraie question sous les mots",
+    "portada": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras-fr.webp",
+    "muestra": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras-fr.pdf",
+    "texto": [
+     "Nous avons tous connu cela. À une table où le café a refroidi, devant un écran qui brille trop tard dans la nuit, ou en marchant à côté de quelqu’un que nous aimons beaucoup, à parler du temps, du travail ou de tout ce qui coûte trop cher. Les mots sortent facilement. Ils sont polis, corrects, aimables même. Mais quand la conversation se termine et que chacun retourne à son silence, il reste une sensation étrange dans la poitrine. Comme si nous avions parlé pendant vingt minutes sans nous être rencontrés une seule seconde."
+    ]
+   },
+   "pt": {
+    "titulo": "A verdadeira pergunta por baixo das palavras",
+    "portada": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras-pt.webp",
+    "muestra": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras-pt.pdf",
+    "texto": [
+     "Todos nós já estivemos ali. Numa mesa onde o café já esfriou, diante de uma tela que brilha tarde demais na noite, ou caminhando ao lado de alguém que amamos muito enquanto falamos do tempo, do trabalho ou de como tudo está caro. As palavras saem com facilidade. São educadas, corretas, até gentis. Mas, quando a conversa termina e cada um volta ao seu silêncio, fica uma sensação estranha no peito. Como se tivéssemos falado durante vinte minutos sem nos encontrar nem por um segundo."
+    ]
+   }
+  }
+ },
+ {
+  "slug": "no-te-muevas-por-mi",
+  "ediciones": {
+   "es": {
+    "titulo": "No te muevas por mí",
+    "portada": "/images/books/no-te-muevas-por-mi.webp",
+    "muestra": "/muestras/no-te-muevas-por-mi.pdf",
+    "texto": [
+     "Imagina dos situaciones. En la primera, una persona te dice:",
+     "«Necesito que compres mi producto porque he invertido mucho tiempo en crearlo y todavía no consigo suficientes clientes».",
+     "En la segunda, esa misma persona te dice:",
+     "«Cada día que continúas utilizando un sistema que te hace perder tiempo, sigues pagando un costo que podrías evitar. Mi solución está diseñada para ayudarte a recuperar ese tiempo y aprovechar mejor tus recursos».",
+     "Ambas personas pueden estar hablando del mismo producto.",
+     "Pero no están comunicando lo mismo."
+    ]
+   },
+   "en": {
+    "titulo": "Don’t Do It for Me",
+    "portada": "/images/books/no-te-muevas-por-mi-en.webp",
+    "muestra": "/muestras/no-te-muevas-por-mi-en.pdf",
+    "texto": [
+     "Imagine two situations.",
+     "In the first, a person tells you:",
+     "“I need you to buy my product because I’ve invested a lot of time in creating it and I still don’t have enough customers.”",
+     "In the second, that same person tells you:",
+     "“Every day you keep using a system that wastes your time, you go on paying a cost you could avoid. My solution is designed to help you get that time back and make better use of your resources.”",
+     "Both may be talking about the same product.",
+     "But they aren’t communicating the same thing."
+    ]
+   },
+   "fr": {
+    "titulo": "Ne le fais pas pour moi",
+    "portada": "/images/books/no-te-muevas-por-mi-fr.webp",
+    "muestra": "/muestras/no-te-muevas-por-mi-fr.pdf",
+    "texto": [
+     "Imagine deux situations.",
+     "Dans la première, une personne te dit :",
+     "« J’ai besoin que tu achètes mon produit parce que j’ai mis beaucoup de temps à le créer et que je n’ai pas encore assez de clients ».",
+     "Dans la seconde, cette même personne te dit :",
+     "« Chaque jour où tu continues d’utiliser un système qui te fait perdre du temps, tu continues de payer un coût que tu pourrais éviter. Ma solution est conçue pour t’aider à récupérer ce temps et à mieux utiliser tes ressources ».",
+     "Les deux parlent peut-être du même produit.",
+     "Mais elles ne communiquent pas la même chose."
+    ]
+   },
+   "pt": {
+    "titulo": "Não faça isso por mim",
+    "portada": "/images/books/no-te-muevas-por-mi-pt.webp",
+    "muestra": "/muestras/no-te-muevas-por-mi-pt.pdf",
+    "texto": [
+     "Imagine duas situações. Na primeira, uma pessoa diz a você:",
+     "“Preciso que você compre o meu produto porque investi muito tempo em criá-lo e ainda não consigo clientes suficientes”.",
+     "Na segunda, essa mesma pessoa diz: “Cada dia que você continua usando um sistema que faz você perder tempo, continua pagando um custo que poderia evitar. A minha solução foi pensada para ajudar você a recuperar esse tempo e aproveitar melhor os seus recursos”.",
+     "As duas podem estar falando do mesmo produto.",
+     "Mas não estão comunicando a mesma coisa."
+    ]
+   }
+  }
+ }
+]

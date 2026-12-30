@@ -1,61 +1,18 @@
 import { dailyReadings } from '@/content/blog/dailyReadings';
+import type { Language } from '@/i18n';
 import { useLanguage } from '@/context/LanguageContext';
-import { useEffect, useState } from 'react';
+
+const TITULO: Record<Language, string> = { es: 'Palabra del día', en: 'Word of the day', fr: 'Mot du jour', pt: 'Palavra do dia' };
 
 export function DailyReading() {
   const { language } = useLanguage();
-
-  const readings = dailyReadings[language as 'es' | 'en' | 'fr' | 'pt'];
-
-  const today = new Date().getDate();
-  const index = today % readings.length;
-
-  const text = readings[index];
-
-  const [displayText, setDisplayText] = useState(text);
-
-  useEffect(() => {
-    setDisplayText('');
-    const timeout = setTimeout(() => {
-      setDisplayText(text);
-    }, 200);
-
-    return () => clearTimeout(timeout);
-  }, [text]);
-
+  const lang = (language in TITULO ? language : 'es') as Language;
+  const readings = dailyReadings[lang];
   return (
-    <section
-      id="daily"
-      className="py-20 md:py-28 text-center bg-gradient-to-b from-gray-900 via-gray-900 to-gray-800 text-white"
-    >
-      <div className="max-w-3xl mx-auto px-6">
-
-        {/* TÍTULO */}
-        <h2 className="text-2xl md:text-3xl font-semibold mb-6 bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
-          {language === 'es' && 'Lectura del día'}
-          {language === 'en' && 'Daily reading'}
-          {language === 'fr' && 'Lecture du jour'}
-          {language === 'pt' && 'Leitura do dia'}
-        </h2>
-
-        {/* TEXTO */}
-        <p className="text-xl md:text-2xl text-gray-300 italic leading-relaxed transition-opacity duration-500">
-          "{displayText}"
-        </p>
-
-        {/* BOTÓN VOLVER */}
-<a
-  href="#top"
-  className="inline-block mt-10 text-sm text-white/60 hover:text-white transition"
->
-  <span>
-  ↑ {language === 'es' && 'Volver arriba'}
-  {language === 'en' && 'Back to top'}
-  {language === 'fr' && 'Retour en haut'}
-  {language === 'pt' && 'Voltar ao topo'}
-</span>
-</a>
-
+    <section id="daily" className="scroll-mt-20 px-5 py-16 text-[#3c2f2f] sm:px-8 md:py-24">
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 className="font-semibold">{TITULO[lang]}</h2>
+        <p className="mt-5 text-balance font-serif text-2xl leading-snug md:text-4xl">{readings[new Date().getDate() % readings.length]}</p>
       </div>
     </section>
   );

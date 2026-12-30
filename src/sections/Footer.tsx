@@ -90,7 +90,7 @@ const footerTranslations = {
 
   fr: {
     description:
-      "Une bibliothèque émotionnelle pour comprendre ce que vous ressentez et revenir à vous, à votre rythme.",
+      "Une bibliothèque émotionnelle pour comprendre ce que tu ressens et revenir à toi, à ton rythme.",
     explore: "Explorer",
     ebooks: "Ebooks",
     blog: "Blog",
@@ -100,7 +100,7 @@ const footerTranslations = {
     cookies: "Cookies",
     refunds: "Remboursements",
     store: "Boutique Payhip",
-    connect: "Connectez-vous avec Drevaia",
+    connect: "Suis Drevaia",
     cta: "Télécharger l'ebook gratuit",
     made: "Fait avec ♥ par Noa Drevaia",
   },
@@ -134,10 +134,8 @@ export function Footer({ t: _t }: FooterProps) {
     <footer
       className="
         relative
-        bg-gradient-to-b
-        from-purple-900
-        to-purple-950
-        text-white
+        bg-[#2b221d]
+        text-[#fffaf0]
         overflow-hidden
       "
     >
@@ -172,7 +170,7 @@ export function Footer({ t: _t }: FooterProps) {
                 className="
                   w-6
                   h-6
-                  text-amber-400
+                  text-[#e2b872]
                 "
               />
 
@@ -188,19 +186,19 @@ export function Footer({ t: _t }: FooterProps) {
 
             <p
               className="
-                text-purple-200
+                text-[#e6d8c3]
                 text-sm
               "
             >
               {t.description}
             </p>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap">
               <a
                 href="https://www.tiktok.com/@drevaia.digital"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-btn"
+                className="-ml-2.5 inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-white/10"
                 aria-label="TikTok"
               >
                 <TikTokIcon />
@@ -210,7 +208,7 @@ export function Footer({ t: _t }: FooterProps) {
                 href="https://www.instagram.com/drevaia.digital/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-btn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-white/10"
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" />
@@ -220,7 +218,7 @@ export function Footer({ t: _t }: FooterProps) {
                 href="https://www.youtube.com/@Drevaia"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-btn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-white/10"
                 aria-label="YouTube"
               >
                 <YouTubeIcon />
@@ -230,7 +228,7 @@ export function Footer({ t: _t }: FooterProps) {
                 href="https://www.facebook.com/profile.php?id=61578074633618"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-btn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-white/10"
                 aria-label="Facebook"
               >
                 <FacebookIcon />
@@ -238,7 +236,7 @@ export function Footer({ t: _t }: FooterProps) {
 
               <a
                 href="mailto:noadrevaia@gmail.com"
-                className="social-btn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-white/10"
                 aria-label="Email"
               >
                 <Mail className="w-5 h-5" />
@@ -262,14 +260,14 @@ export function Footer({ t: _t }: FooterProps) {
             <ul
               className="
                 space-y-2
-                text-purple-200
+                text-[#e6d8c3]
                 text-sm
               "
             >
               <li>
                 <Link
                   to={`/${language}/library`}
-                  className="footer-link"
+                  className="inline-flex min-h-[36px] items-center gap-2 hover:underline"
                 >
                   <BookOpen className="w-4 h-4" />
                   {t.ebooks}
@@ -279,7 +277,7 @@ export function Footer({ t: _t }: FooterProps) {
               <li>
                 <Link
                   to={`/${language}/blog`}
-                  className="footer-link"
+                  className="inline-flex min-h-[36px] items-center gap-2 hover:underline"
                 >
                   <FileText className="w-4 h-4" />
                   {t.blog}
@@ -289,7 +287,7 @@ export function Footer({ t: _t }: FooterProps) {
               <li>
                 <Link
                   to={`/${language}/portal`}
-                  className="footer-link"
+                  className="inline-flex min-h-[36px] items-center gap-2 hover:underline"
                 >
                   <Users className="w-4 h-4" />
                   {t.portal}
@@ -309,7 +307,7 @@ export function Footer({ t: _t }: FooterProps) {
               <li>
                 <Link
                   to={`/${language}/legal/privacy`}
-                  className="footer-link"
+                  className="inline-flex min-h-[36px] items-center gap-2 hover:underline"
                 >
                   <Shield className="w-4 h-4" />
                   {t.privacy}
@@ -319,7 +317,7 @@ export function Footer({ t: _t }: FooterProps) {
               <li>
                 <Link
                   to={`/${language}/legal/cookies`}
-                  className="footer-link"
+                  className="inline-flex min-h-[36px] items-center gap-2 hover:underline"
                 >
                   <Shield className="w-4 h-4" />
                   {t.cookies}
@@ -329,7 +327,7 @@ export function Footer({ t: _t }: FooterProps) {
               <li>
                 <Link
                   to={`/${language}/legal/refunds`}
-                  className="footer-link"
+                  className="inline-flex min-h-[36px] items-center gap-2 hover:underline"
                 >
                   <Shield className="w-4 h-4" />
                   {t.refunds}
@@ -341,7 +339,7 @@ export function Footer({ t: _t }: FooterProps) {
                   href="https://payhip.com/DrevaiaDigital"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="footer-link"
+                  className="inline-flex min-h-[36px] items-center gap-2 hover:underline"
                 >
                   {t.store}
                 </a>
@@ -362,15 +360,6 @@ export function Footer({ t: _t }: FooterProps) {
               {t.connect}
             </h3>
 
-            <p
-              className="
-                text-purple-200
-                text-sm
-                mb-4
-              "
-            >
-              {t.cta}
-            </p>
 
             <a
   href={`/${language}/empieza`}
@@ -380,14 +369,12 @@ export function Footer({ t: _t }: FooterProps) {
                 gap-2
                 px-4
                 py-2
-                bg-gradient-to-r
-                from-amber-500
-                to-orange-500
-                rounded-full
-                text-sm
-                font-medium
-                hover:opacity-90
-                transition-all
+                min-h-[48px]
+                rounded-md
+                bg-[#e2b872]
+                font-semibold
+                text-[#2b221d]
+                hover:bg-[#ecc98d]
               "
             >
               <Heart className="w-4 h-4" />
@@ -406,9 +393,12 @@ export function Footer({ t: _t }: FooterProps) {
             border-t
             border-white/10
             flex
+            flex-wrap
             justify-between
+            gap-x-6
+            gap-y-2
             text-sm
-            text-purple-300
+            text-[#cdbba2]
           "
         >
           <p>© {currentYear} Drevaia Digital</p>
