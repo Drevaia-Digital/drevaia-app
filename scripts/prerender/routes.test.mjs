@@ -46,6 +46,9 @@ test("noindex sustituye al index y la raíz apunta a /es", () => {
 
 test("las fichas en otros idiomas responden solo para libros que existen", () => {
   const out = buildRedirects({ booksPrerendered: true, bookSlugs: ["susurros"] });
+  const own = buildRedirects({ booksPrerendered: true, bookSlugs: ["susurros"], editions: ["en/susurros"] });
+  assert.doesNotMatch(own, /^\/en\/books\/susurros/m); // edición con HTML propio
+  assert.match(own, /^\/fr\/books\/susurros \/spa 200$/m);
   for (const l of ["en", "fr", "pt"]) assert.match(out, new RegExp(`^/${l}/books/susurros /spa 200$`, "m"));
   assert.doesNotMatch(out, /^\/es\/books/m);
   assert.doesNotMatch(out, /books\/:slug \/spa/);

@@ -25,6 +25,32 @@
     "image": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras.webp",
     "currency": "USD",
     "buy_url_es": "https://payhip.com/b/lgBkR",
-    "sample_url": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras.pdf"
+    "sample_url": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras.pdf",
+    "editions": {
+      "en": {
+        "title": "The Real Question Beneath the Words",
+        "subtitle": "Hearing what someone is trying to tell you when they say something else",
+        "pages": 37,
+        "image": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras-en.webp",
+        "buy_url_en": "https://payhip.com/b/ozdqY",
+        "sample_url": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras-en.pdf"
+      },
+      "fr": {
+        "title": "La vraie question sous les mots",
+        "subtitle": "Écouter ce que quelqu’un essaie de te dire quand il dit autre chose",
+        "pages": 38,
+        "image": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras-fr.webp",
+        "buy_url_fr": "https://payhip.com/b/1ZBoY",
+        "sample_url": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras-fr.pdf"
+      },
+      "pt": {
+        "title": "A verdadeira pergunta por baixo das palavras",
+        "subtitle": "Escutar o que alguém tenta te dizer quando diz outra coisa",
+        "pages": 37,
+        "image": "/images/books/la-verdadera-pregunta-debajo-de-las-palabras-pt.webp",
+        "buy_url_pt": "https://payhip.com/b/SLAai",
+        "sample_url": "/muestras/la-verdadera-pregunta-debajo-de-las-palabras-pt.pdf"
+      }
+    }
   }
 ]
