@@ -121,5 +121,45 @@
         "sample_url": "/muestras/no-te-muevas-por-mi-pt.pdf"
       }
     }
+  },
+  {
+    "id": "7d2b6e90-41c8-4f3a-9a57-2e8c05b9f614",
+    "slug": "fracases-o-no",
+    "language": "es",
+    "title": "Fracases o no… sigue tu camino",
+    "subtitle": "Para el día después de que algo no salió",
+    "author": "Noa Drevaia",
+    "pages": 54,
+    "price": 5,
+    "image": "/images/books/fracases-o-no.webp",
+    "currency": "USD",
+    "buy_url_es": "https://payhip.com/b/Nx0cF",
+    "sample_url": "/muestras/fracases-o-no.pdf",
+    "editions": {
+      "en": {
+        "title": "Fail or Not… Follow Your Path",
+        "subtitle": "For the day after something didn’t work out",
+        "pages": 54,
+        "image": "/images/books/fracases-o-no-en.webp",
+        "buy_url_en": "https://payhip.com/b/0rjX8",
+        "sample_url": "/muestras/fracases-o-no-en.pdf"
+      },
+      "fr": {
+        "title": "Que tu échoues ou non… suis ton chemin",
+        "subtitle": "Pour le lendemain de ce qui n’a pas marché",
+        "pages": 56,
+        "image": "/images/books/fracases-o-no-fr.webp",
+        "buy_url_fr": "https://payhip.com/b/1JISX",
+        "sample_url": "/muestras/fracases-o-no-fr.pdf"
+      },
+      "pt": {
+        "title": "Fracassando ou não… siga o seu caminho",
+        "subtitle": "Para o dia seguinte ao que não deu certo",
+        "pages": 54,
+        "image": "/images/books/fracases-o-no-pt.webp",
+        "buy_url_pt": "https://payhip.com/b/mFMqG",
+        "sample_url": "/muestras/fracases-o-no-pt.pdf"
+      }
+    }
   }
 ]

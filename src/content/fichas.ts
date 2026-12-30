@@ -100,6 +100,15 @@ const FICHAS: Record<string, Ficha> = {
     },
     sigue: ['sabia-a-donde-queria-llegar', 'sensacion-de-ir-en-automatico', 'nunca-pares-de-sonar'],
   },
+  'fracases-o-no': {
+    vive: {
+      es: 'Algo no salió, y contestaste «todo bien».',
+      en: 'Something didn’t work out, and you said “all good.”',
+      fr: 'Quelque chose n’a pas marché, et tu as répondu « tout va bien ».',
+      pt: 'Algo não deu certo, e você respondeu “tudo bem”.',
+    },
+    sigue: ['sabia-a-donde-queria-llegar', 'no-se-que-hacer-con-mi-vida', 'heridas-invisibles'],
+  },
   'no-te-muevas-por-mi': {
     vive: {
       es: 'Explicar lo que te pasa una y otra vez, y que nadie se mueva.',
@@ -134,7 +143,7 @@ const FICHAS: Record<string, Ficha> = {
       fr: 'Après un coup dur, comment décider à nouveau avec clarté.',
       pt: 'Depois de um golpe forte, como voltar a decidir com clareza.',
     },
-    sigue: ['pesa-mas-la-simpatia', 'sabia-a-donde-queria-llegar', 'tu-marca-no-puede-serlo'],
+    sigue: ['fracases-o-no', 'sabia-a-donde-queria-llegar', 'tu-marca-no-puede-serlo'],
   },
   'pesa-mas-la-simpatia': {
     vive: {
@@ -161,7 +170,7 @@ const FICHAS: Record<string, Ficha> = {
       fr: 'Connaître la destination et ne pas voir le chemin.',
       pt: 'Ter claro o destino e não ver o caminho.',
     },
-    sigue: ['no-se-que-hacer-con-mi-vida', 'nunca-pares-de-sonar', 'lidiar-contra-la-derrota'],
+    sigue: ['fracases-o-no', 'no-se-que-hacer-con-mi-vida', 'nunca-pares-de-sonar'],
   },
   'sensacion-de-ir-en-automatico': {
     vive: {
