@@ -11,7 +11,25 @@
     "image": "/images/books/porque-lo-escribi.webp",
     "currency": "USD",
     "buy_url_es": "https://payhip.com/b/7Tfiu",
-    "sample_url": "/muestras/porque-lo-escribi.pdf"
+    "sample_url": "/muestras/porque-lo-escribi.pdf",
+    "editions": {
+      "en": {
+        "title": "Because I Wrote It",
+        "subtitle": "There are things I didn’t know how to tell you, but that I needed to let out",
+        "pages": 50,
+        "image": "/images/books/porque-lo-escribi-en.webp",
+        "buy_url_en": "https://payhip.com/b/CzOgc",
+        "sample_url": "/muestras/porque-lo-escribi-en.pdf"
+      },
+      "pt": {
+        "title": "Porque eu escrevi",
+        "subtitle": "Há coisas que eu não soube te dizer, mas que precisava tirar de mim",
+        "pages": 49,
+        "image": "/images/books/porque-lo-escribi-pt.webp",
+        "buy_url_pt": "https://payhip.com/b/1c9nU",
+        "sample_url": "/muestras/porque-lo-escribi-pt.pdf"
+      }
+    }
   },
   {
     "id": "2e9d4b70-81c6-4f35-a7de-5c0b3f6a9d14",
