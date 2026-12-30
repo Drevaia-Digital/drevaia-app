@@ -23,7 +23,7 @@ const FICHAS: Record<string, Ficha> = {
       fr: 'Dire oui à tout t’épuise. Dire non te fait culpabiliser.',
       pt: 'Dizer sim a tudo está te esgotando. Dizer não te faz sentir culpa.',
     },
-    sigue: ['cuidar-tu-mente', 'heridas-invisibles', 'espejos'],
+    sigue: ['no-te-muevas-por-mi', 'cuidar-tu-mente', 'heridas-invisibles'],
   },
   'cuando-el-miedo-te-encerro': {
     vive: {
@@ -97,6 +97,15 @@ const FICHAS: Record<string, Ficha> = {
     },
     sigue: ['sabia-a-donde-queria-llegar', 'sensacion-de-ir-en-automatico', 'nunca-pares-de-sonar'],
   },
+  'no-te-muevas-por-mi': {
+    vive: {
+      es: 'Explicar lo que te pasa una y otra vez, y que nadie se mueva.',
+      en: 'Explaining what you’re going through again and again, and no one moving.',
+      fr: 'Expliquer ce qui t’arrive encore et encore, et que personne ne bouge.',
+      pt: 'Explicar o que acontece com você várias vezes, e ninguém se mexer.',
+    },
+    sigue: ['como-decir-no-sin-culpa', 'la-verdadera-pregunta-debajo-de-las-palabras', 'pesa-mas-la-simpatia'],
+  },
   'nunca-pares-de-sonar': {
     vive: {
       es: 'Lo bueno no siempre es suficiente cuando sabes que puedes más.',
@@ -113,7 +122,7 @@ const FICHAS: Record<string, Ficha> = {
       fr: 'Parler vingt minutes avec quelqu’un et sentir que vous ne vous êtes pas rencontrés.',
       pt: 'Conversar vinte minutos com alguém e sentir que vocês não se encontraram.',
     },
-    sigue: ['porque-lo-escribi', 'mas-alla-de-la-pantalla', 'como-decir-no-sin-culpa'],
+    sigue: ['porque-lo-escribi', 'no-te-muevas-por-mi', 'como-decir-no-sin-culpa'],
   },
   'lidiar-contra-la-derrota': {
     vive: {
