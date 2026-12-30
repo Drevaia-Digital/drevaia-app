@@ -21,6 +21,14 @@
         "buy_url_en": "https://payhip.com/b/CzOgc",
         "sample_url": "/muestras/porque-lo-escribi-en.pdf"
       },
+      "fr": {
+        "title": "Parce que je l’ai écrit",
+        "subtitle": "Il y a des choses que je n’ai pas su te dire, mais que j’avais besoin de laisser sortir",
+        "pages": 52,
+        "image": "/images/books/porque-lo-escribi-fr.webp",
+        "buy_url_fr": "https://payhip.com/b/A3d6u",
+        "sample_url": "/muestras/porque-lo-escribi-fr.pdf"
+      },
       "pt": {
         "title": "Porque eu escrevi",
         "subtitle": "Há coisas que eu não soube te dizer, mas que precisava tirar de mim",
