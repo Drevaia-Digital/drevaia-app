@@ -10,9 +10,10 @@ const SUBSCRIBED_KEY = "drevaia_lead_subscribed";
 
 const texts = {
   es: {
-    title1: "No estás perdido.",
-    title2: "Solo estás desconectado de ti.",
-    subtitle: "Empieza con un libro breve y gratuito, para leer a tu ritmo.",
+    title1: "No te has perdido.",
+    title2: "Solo te has alejado de ti.",
+    book: "3 pasos para volver a ti",
+    subtitle: "Un libro breve y gratuito de Noa Drevaia, para leer a tu ritmo.",
     label: "¿A qué correo te lo enviamos?",
     placeholder: "tu@correo.com",
     button: "Recibir el libro gratuito",
@@ -34,8 +35,9 @@ const texts = {
   },
   en: {
     title1: "You are not lost.",
-    title2: "You are just disconnected from yourself.",
-    subtitle: "Start with a short, free book you can read at your own pace.",
+    title2: "You have only drifted from yourself.",
+    book: "3 Steps to Return to Yourself",
+    subtitle: "A short, free book by Noa Drevaia, to read at your own pace.",
     label: "Where should we send it?",
     placeholder: "you@email.com",
     button: "Send me the free book",
@@ -56,9 +58,10 @@ const texts = {
     seoDesc: "Get a short, free book from Drevaia to listen to yourself again, at your own pace.",
   },
   pt: {
-    title1: "Você não está perdido.",
-    title2: "Você só está desconectado de si.",
-    subtitle: "Comece com um livro breve e gratuito, para ler no seu ritmo.",
+    title1: "Você não se perdeu.",
+    title2: "Só se afastou de si.",
+    book: "3 passos para voltar a você",
+    subtitle: "Um livro breve e gratuito de Noa Drevaia, para ler no seu ritmo.",
     label: "Para qual e-mail enviamos?",
     placeholder: "voce@email.com",
     button: "Receber o livro gratuito",
@@ -79,9 +82,10 @@ const texts = {
     seoDesc: "Receba um livro breve e gratuito da Drevaia para se escutar e voltar a você, no seu ritmo.",
   },
   fr: {
-    title1: "Tu n'es pas perdu.",
-    title2: "Tu es juste déconnecté de toi-même.",
-    subtitle: "Commence par un livre court et gratuit, à lire à ton rythme.",
+    title1: "Rien n’est perdu.",
+    title2: "Tu as juste cessé de t’écouter.",
+    book: "3 pas pour retourner à vous",
+    subtitle: "Un livre court et gratuit de Noa Drevaia, à lire à ton rythme.",
     label: "À quelle adresse te l’envoyer ?",
     placeholder: "toi@email.com",
     button: "Recevoir le livre gratuit",
@@ -171,8 +175,8 @@ export default function LeadMagnetPage() {
   };
 
   const primary =
-    "block w-full p-4 rounded-2xl bg-[#d6a45c] text-black font-semibold hover:bg-[#e3b878] transition disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-  const inline = "underline underline-offset-4 text-gray-200 hover:text-white";
+    "block min-h-[56px] w-full rounded-md bg-[#3c2f2f] px-6 py-4 text-center text-lg font-semibold text-[#fffaf0] transition-colors hover:bg-[#5a4438] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3c2f2f]";
+  const inline = "font-semibold underline underline-offset-4 hover:text-[#8a6a31]";
 
   return (
     <>
@@ -182,25 +186,22 @@ export default function LeadMagnetPage() {
         <link rel="canonical" href={canonical} />
       </Helmet>
 
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-black via-gray-900 to-black text-white px-6 py-16">
-        <div aria-hidden="true" className="drevaia-warm-halo pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b0908]">
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[28rem] w-[42rem] rounded-full bg-[#d6a45c]/10 blur-3xl" />
-          <div className="absolute top-1/3 right-[-10%] h-[24rem] w-[28rem] rounded-full bg-[#9a6328]/10 blur-3xl" />
-        </div>
-
-        <div className="max-w-xl w-full text-center">
-          <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
-            {t.title1}
-            <br />
-            <span className="text-gray-300">{t.title2}</span>
+      <div className="min-h-screen bg-[#f5eddc] px-5 pb-44 pt-3 text-[#3c2f2f] md:flex md:items-center md:justify-center md:py-20">
+        <main className="mx-auto w-full max-w-xl">
+          <a href={`/${language}`} className="inline-flex min-h-[44px] items-center text-sm font-semibold tracking-[0.3em]">
+            DREVAIA
+          </a>
+          <h1 className="mt-1 text-balance font-serif text-[1.85rem] font-semibold leading-[1.12] md:text-5xl">
+            {t.title1} <span className="block">{t.title2}</span>
           </h1>
 
-          {!sent ? (
-            <>
-              <p className="text-gray-300 mb-8 text-lg">{t.subtitle}</p>
+          <section className="mt-4 rounded-md bg-[#fffaf0] p-5 shadow-[0_18px_40px_-24px_rgba(60,47,47,0.45)] md:mt-10 md:p-9">
+            <h2 className="text-balance font-serif text-xl font-semibold leading-snug md:text-2xl">{t.book}</h2>
+            <p className="mt-1 leading-relaxed text-[#5f4d42]">{t.subtitle}</p>
 
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
-                <label htmlFor="lead-email" className="text-gray-200">
+            {!sent ? (
+              <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3">
+                <label htmlFor="lead-email" className="font-semibold">
                   {t.label}
                 </label>
                 <input
@@ -213,63 +214,65 @@ export default function LeadMagnetPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   aria-describedby="lead-promise"
-                  className="p-4 rounded-2xl bg-white/10 border border-white/40 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
+                  className="min-h-[56px] rounded-md border border-[#8f7a63] bg-white px-4 text-lg text-[#3c2f2f] placeholder:text-[#7a6757] focus:outline-none focus:ring-2 focus:ring-[#3c2f2f]"
                 />
                 <button type="submit" disabled={loading} className={primary}>
                   {loading ? t.loading : t.button}
                 </button>
                 {failed && (
-                  <p role="alert" className="text-red-300">
+                  <p role="alert" className="font-semibold text-[#9b2c1f]">
                     {t.error}
                   </p>
                 )}
-                <p id="lead-promise" className="text-gray-400 text-sm leading-relaxed">
+                <p id="lead-promise" className="text-sm leading-relaxed text-[#5f4d42]">
                   {t.promise}{" "}
                   <a href={`/${language}/legal/privacy`} className={inline}>
                     {t.privacy}
                   </a>
                 </p>
               </form>
-
-              {/* Salida sin correo: el libro sigue siendo gratuito, y el correo de bienvenida
-                  de Brevo enlaza a esta página, así que quien ya se suscribió la necesita. */}
-              <p className="text-gray-400 text-sm mt-8 border-t border-white/15 pt-6">
-                {t.direct}{" "}
+            ) : (
+              <div className="mt-6 flex flex-col gap-4">
+                <h3 ref={doneRef} tabIndex={-1} className="font-serif text-xl font-semibold focus:outline-none">
+                  {t.success}
+                </h3>
+                {justSent && <p className="leading-relaxed">{t.successNote}</p>}
                 <a
                   href={PAYHIP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={markFreebieClaimed}
-                  className={inline}
+                  className={primary}
                 >
-                  {t.directLink}
+                  {t.download}
                 </a>
-              </p>
-            </>
-          ) : (
-            <div className="flex flex-col gap-4">
-              <h2 ref={doneRef} tabIndex={-1} className="text-xl text-[#e3b878] focus:outline-none">
-                {t.success}
-              </h2>
-              {justSent && <p className="text-gray-300">{t.successNote}</p>}
+                <p className="text-sm text-[#5f4d42]">{t.payhip}</p>
+                <a href={`/${language}/library`} onClick={markFreebieClaimed} className={inline}>
+                  {t.next}
+                </a>
+              </div>
+            )}
+          </section>
+
+          {/* Salida sin correo: el libro sigue siendo gratuito, y el correo de bienvenida
+              de Brevo enlaza a esta página, así que quien ya se suscribió la necesita. */}
+          {!sent && (
+            <p className="mt-6 text-sm leading-relaxed text-[#5f4d42]">
+              {t.direct}{" "}
               <a
                 href={PAYHIP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={markFreebieClaimed}
-                className={primary}
+                className={inline}
               >
-                {t.download}
+                {t.directLink}
               </a>
-              <p className="text-gray-400 text-sm">{t.payhip}</p>
-              <a href={`/${language}/library`} onClick={markFreebieClaimed} className={inline}>
-                {t.next}
-              </a>
-            </div>
+            </p>
           )}
 
-          <p className="text-xs text-gray-400 mt-10 leading-relaxed">{t.notice}</p>
-        </div>
+          <p className="mt-6 text-sm leading-relaxed text-[#5f4d42]">{t.notice}</p>
+        </main>
       </div>
     </>
   );
