@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import COMIENZOS from "@/content/comienzos.json";
 import { trackSilentEvent } from "@/lib/mpfTelemetry";
 
 type Lang = "es" | "en" | "fr" | "pt";
@@ -29,6 +30,8 @@ const texts = {
     download: "Descargar el libro",
     payhip: "En Payhip puedes elegir tu idioma.",
     next: "Ver la biblioteca",
+    also: "Mientras tanto, lee cómo empieza este otro",
+    alsoRead: "Leer el comienzo gratis",
     notice: "Contenido informativo, no sustituye la atención de un profesional.",
     seoTitle: "Libro gratuito para volver a ti | Drevaia",
     seoDesc: "Recibe un libro breve y gratuito de Drevaia para escucharte y volver a ti, a tu ritmo.",
@@ -53,6 +56,8 @@ const texts = {
     download: "Download the book",
     payhip: "You can choose your language on Payhip.",
     next: "See the library",
+    also: "In the meantime, read how this one begins",
+    alsoRead: "Read the opening for free",
     notice: "Informational content; it does not replace professional care.",
     seoTitle: "A free book to return to yourself | Drevaia",
     seoDesc: "Get a short, free book from Drevaia to listen to yourself again, at your own pace.",
@@ -77,6 +82,8 @@ const texts = {
     download: "Baixar o livro",
     payhip: "No Payhip você pode escolher seu idioma.",
     next: "Ver a biblioteca",
+    also: "Enquanto isso, leia como este outro começa",
+    alsoRead: "Ler o começo grátis",
     notice: "Conteúdo informativo, não substitui o atendimento de um profissional.",
     seoTitle: "Livro gratuito para voltar a você | Drevaia",
     seoDesc: "Receba um livro breve e gratuito da Drevaia para se escutar e voltar a você, no seu ritmo.",
@@ -101,6 +108,8 @@ const texts = {
     download: "Télécharger le livre",
     payhip: "Sur Payhip, tu peux choisir ta langue.",
     next: "Voir la bibliothèque",
+    also: "En attendant, lis comment commence celui-ci",
+    alsoRead: "Lire le début gratuitement",
     notice: "Contenu informatif, ne remplace pas l’accompagnement d’un professionnel.",
     seoTitle: "Un livre gratuit pour te retrouver | Drevaia",
     seoDesc: "Reçois un livre court et gratuit de Drevaia pour t’écouter et te retrouver, à ton rythme.",
@@ -173,6 +182,8 @@ export default function LeadMagnetPage() {
       setLoading(false);
     }
   };
+
+  const otro = COMIENZOS[0].ediciones[language];
 
   const primary =
     "block min-h-[56px] w-full rounded-md bg-[#3c2f2f] px-6 py-4 text-center text-lg font-semibold text-[#fffaf0] transition-colors hover:bg-[#5a4438] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3c2f2f]";
@@ -258,6 +269,18 @@ export default function LeadMagnetPage() {
                   {t.download}
                 </a>
                 <p className="text-sm text-[#5f4d42]">{t.payhip}</p>
+                <div className="mt-2 border-t border-[#d8cbb4] pt-5">
+                  <p className="font-semibold">{t.also}</p>
+                  <div className="mt-4 flex items-center gap-4">
+                    <img src={otro.portada} alt="" width={400} height={600} className="w-[76px] shrink-0 shadow-md" />
+                    <div>
+                      <p className="font-serif text-lg font-semibold leading-snug">{otro.titulo}</p>
+                      <a href={otro.muestra} target="_blank" rel="noopener" className={`${inline} inline-flex min-h-[44px] items-center`}>
+                        {t.alsoRead}
+                      </a>
+                    </div>
+                  </div>
+                </div>
                 <a href={`/${language}/library`} onClick={markFreebieClaimed} className={inline}>
                   {t.next}
                 </a>

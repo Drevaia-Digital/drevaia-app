@@ -5,7 +5,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { Navigation } from '@/sections/Navigation';
 import { Footer } from '@/sections/Footer';
 import { SEO } from '@/partials/SEO';
-import { fetchBooks, isOwnBook, type BookRow as Row } from '@/lib/books';
+import { watchBooks, isOwnBook, type BookRow as Row } from '@/lib/books';
 import { trackEvent } from '@/lib/analytics';
 import { addToHistory } from '@/lib/userHistory';
 import { getBookCover, getBookPrice, getBookTitle } from '@/lib/bookTitles';
@@ -63,13 +63,10 @@ export default function LibraryPage() {
   useEffect(() => { trackEvent({ type: 'open_library' }); }, []);
 
   useEffect(() => {
-    let alive = true;
-    fetchBooks().then(({ books, failed }) => {
-      if (!alive) return;
+    return watchBooks(({ books, failed }) => {
       if (failed) setFailed(true);
       else setRows(books);
     });
-    return () => { alive = false; };
   }, [attempt]);
 
   // Entrada desde el portal con ?book=<id>: abre la ficha de ese libro.
@@ -92,9 +89,10 @@ export default function LibraryPage() {
   }, [rows, lang]);
 
   // Enlace directo a una situación (/library#duele): las secciones aparecen después de cargar los libros.
+  const ready = !!rows;
   useEffect(() => {
-    if (rows && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, [rows]);
+    if (ready && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [ready]);
 
   const priceOf = (b: Row) => {
     const p = getBookPrice(b as Parameters<typeof getBookPrice>[0], lang);
