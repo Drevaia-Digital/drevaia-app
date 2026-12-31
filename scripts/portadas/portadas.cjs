@@ -51,7 +51,7 @@ const LIBROS = {
   '3-pasos-para-volver-a-ti': {
     es: ['3 pasos para volver a ti', 'Después del dolor'],
     en: ['3 Steps to Return to Yourself', 'After the pain'],
-    fr: ['3 pas pour retourner à vous', 'Après la douleur'],
+    fr: ['3 pas pour revenir à toi', 'Après la douleur'],
     pt: ['3 passos para voltar a você', 'Depois da dor'],
   },
   'como-decir-no-sin-culpa': { es: ['Decir no sin culpa', 'El poder de elegirte'], en: ['How to Say No Without Guilt', 'The power of choosing yourself'], fr: ['Comment dire non sans culpabilité', 'Le pouvoir de te choisir'], pt: ['Como dizer não sem culpa', 'O poder de escolher você'] },
