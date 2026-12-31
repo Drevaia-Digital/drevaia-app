@@ -26,7 +26,7 @@ const FICHAS: Record<string, Ficha> = {
       fr: 'Dire oui à tout t’épuise. Dire non te fait culpabiliser.',
       pt: 'Dizer sim a tudo está te esgotando. Dizer não te faz sentir culpa.',
     },
-    sigue: ['no-te-muevas-por-mi', 'cuidar-tu-mente', 'heridas-invisibles'],
+    sigue: ['cosas-que-no-sabias', 'no-te-muevas-por-mi', 'heridas-invisibles'],
   },
   'cuando-el-miedo-te-encerro': {
     vive: {
@@ -99,6 +99,15 @@ const FICHAS: Record<string, Ficha> = {
       pt: 'Sentir-se sem rumo mesmo que tudo pareça bem.',
     },
     sigue: ['sabia-a-donde-queria-llegar', 'sensacion-de-ir-en-automatico', 'nunca-pares-de-sonar'],
+  },
+  'cosas-que-no-sabias': {
+    vive: {
+      es: 'Estás pendiente de que todos estén bien, y ya no recuerdas qué quieres tú.',
+      en: 'You make sure everyone else is all right, and you no longer remember what you want.',
+      fr: 'Tu veilles à ce que tout le monde aille bien, et tu ne sais plus ce que tu veux, toi.',
+      pt: 'Você cuida para que todos estejam bem, e já não lembra o que você quer.',
+    },
+    sigue: ['como-decir-no-sin-culpa', 'heridas-invisibles', 'porque-lo-escribi'],
   },
   'fracases-o-no': {
     vive: {

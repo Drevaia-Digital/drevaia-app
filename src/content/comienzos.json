@@ -52,6 +52,47 @@
   }
  },
  {
+  "slug": "cosas-que-no-sabias",
+  "ediciones": {
+   "es": {
+    "titulo": "Cosas que no sabías que te hacían libre",
+    "portada": "/images/books/cosas-que-no-sabias-es.webp",
+    "muestra": "/muestras/cosas-que-no-sabias.pdf",
+    "texto": [
+     "Lucía tiene treinta y nueve años y está doblando ropa. Del bolsillo de un pantalón de su hija saca una hoja húmeda, plegada en cuatro. «Autorización. Yo, ______, doy permiso a ______ para asistir a la salida de fin de mes». Venían dos copias, grapadas por error.",
+     "Firma la primera sin sentarse. Ha firmado decenas: excursiones, vacunas, fotos, la piscina. La segunda se le queda en la mano. Y piensa una tontería: nunca he firmado una para mí."
+    ]
+   },
+   "en": {
+    "titulo": "Things You Didn’t Know Set You Free",
+    "portada": "/images/books/cosas-que-no-sabias-en.webp",
+    "muestra": "/muestras/cosas-que-no-sabias-en.pdf",
+    "texto": [
+     "Lucía is thirty-nine and she’s folding laundry. From the pocket of her daughter’s pants she pulls a damp sheet of paper, folded in four. “Permission slip. I, ______, give ______ permission to attend the end-of-month field trip.” There were two copies, stapled together by mistake.",
+     "She signs the first one standing up. She has signed dozens: field trips, vaccines, photos, the pool. The second one stays in her hand. And a silly thought comes to her: I’ve never signed one for myself."
+    ]
+   },
+   "fr": {
+    "titulo": "Ces choses que tu ignorais et qui te rendaient libre",
+    "portada": "/images/books/cosas-que-no-sabias-fr.webp",
+    "muestra": "/muestras/cosas-que-no-sabias-fr.pdf",
+    "texto": [
+     "Lucía a trente-neuf ans et elle plie du linge. De la poche d’un pantalon de sa fille, elle sort une feuille humide, pliée en quatre. « Autorisation. Je soussignée, ______, autorise ______ à participer à la sortie de fin de mois ». Il y en avait deux exemplaires, agrafés par erreur.",
+     "Elle signe le premier sans s’asseoir. Elle en a signé des dizaines : sorties, vaccins, photos, piscine. Le deuxième lui reste dans la main. Et une idée bête lui vient : je n’en ai jamais signé une pour moi."
+    ]
+   },
+   "pt": {
+    "titulo": "Coisas que você não sabia que te libertavam",
+    "portada": "/images/books/cosas-que-no-sabias-pt.webp",
+    "muestra": "/muestras/cosas-que-no-sabias-pt.pdf",
+    "texto": [
+     "Lucía tem trinta e nove anos e está dobrando roupa. Do bolso de uma calça da filha, tira uma folha úmida, dobrada em quatro. “Autorização. Eu, ______, autorizo ______ a participar do passeio do fim do mês.” Vinham duas vias, grampeadas por engano.",
+     "Assina a primeira sem se sentar. Já assinou dezenas: passeios, vacinas, fotos, a piscina. A segunda fica na mão dela. E lhe vem um pensamento bobo: nunca assinei uma para mim."
+    ]
+   }
+  }
+ },
+ {
   "slug": "heridas-invisibles",
   "ediciones": {
    "es": {
