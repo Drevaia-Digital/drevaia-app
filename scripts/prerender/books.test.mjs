@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { withOwn, TYPO_COVERS, buyUrlOf, coverOf, catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
+import { conEdiciones, withOwn, TYPO_COVERS, buyUrlOf, coverOf, catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const rows = JSON.parse(fs.readFileSync(path.join(dir, "__fixtures__/books.sample.json"), "utf8"));
@@ -148,4 +148,19 @@ test("cada edición de un libro del repositorio tiene página propia en su idiom
   assert.match(html, /hreflang="fr"/);
   assert.match(html, /payhip\.com\/b\/ozdqY/);
   assert.doesNotMatch(html, /lgBkR/);
+});
+
+test("un libro de la tabla tiene página en cada idioma con título, descripción y enlace propios", () => {
+  const fila = { id: "ff640d97-3130-4220-9178-966a83f1a1e2", language: "es", slug: "heridas-invisibles", title: "Heridas invisibles", subtitle: "Solo en español", category: "Emociones", tags: ["calma"],
+    description: "Texto de la tabla.", buy_url_es: "https://payhip.com/b/Wz0IG", buy_url_en: "https://payhip.com/b/BYviE", buy_url_fr: "https://payhip.com/b/6xTwV" };
+  const all = selectBooks(conEdiciones([fila]));
+  assert.deepEqual(all.map((b) => b.language), ["es", "en", "fr"]); // sin enlace en portugués no hay página
+  const html = renderBookPage(template, all[1], all);
+  assert.match(html, /<h1>Invisible Wounds<\/h1>/);
+  assert.match(html, /canonical" href="https:\/\/drevaia\.com\/en\/books\/heridas-invisibles"/);
+  assert.match(html, /payhip\.com\/b\/BYviE/);
+  assert.match(html, /heridas-invisibles-en\.pdf/);
+  assert.doesNotMatch(html, /Solo en español|calma|Emociones|Wz0IG/);
+  const en = { ...fila, language: "en", title: "Fila propia" };
+  assert.deepEqual(conEdiciones([fila, en]).filter((b) => b.language === "en"), [en]);
 });
