@@ -25,6 +25,8 @@ const ARTE = {
   'reflexiones-para-reconectar-contigo-mismo': `<path d="M418 92A128 128 0 1 0 470 300 104 104 0 1 1 418 92Z" fill="url(#o)" stroke="#5a4438" stroke-width="5" stroke-linejoin="round"/><path d="M70 420H650M150 474H570M225 528H495M290 582H430" ${tinta} stroke-width="5"/><path d="M300 420H430M320 474H410M335 528H392" ${oro} stroke-width="12"/>`,
   // entre muchos círculos apenas dibujados, uno se ve
   'de-invisible-a-referente': Array.from({ length: 25 }, (_, i) => { const x = 120 + (i % 5) * 120, y = 90 + Math.floor(i / 5) * 120; return i === 13 ? `<circle cx="${x}" cy="${y}" r="52" fill="url(#o)" stroke="#5a4438" stroke-width="5"/>` : `<circle cx="${x}" cy="${y}" r="36" ${tinta} stroke-width="3.5" stroke-dasharray="${3 + (i % 3) * 4} 13" opacity="${(0.45 + (i % 4) * 0.13).toFixed(2)}"/>`; }).join(''),
+  // una grieta cruza el espejo, y la luz entra igual
+  'espejos': `<path d="M360 40C520 40 596 170 596 330S520 620 360 620 124 490 124 330 200 40 360 40Z" fill="#fffaf0" stroke="url(#o)" stroke-width="20"/><path d="M360 84C488 84 552 196 552 330S488 576 360 576 168 464 168 330 232 84 360 84Z" fill="#f1e3c8" stroke="#5a4438" stroke-width="4"/><path d="M206 440L430 104M250 500L510 170" fill="none" stroke="#fffdf6" stroke-width="26" stroke-linecap="round" opacity=".85"/><path d="M470 122L424 226 458 272 380 356 404 416 330 470 338 574" ${tinta} stroke-width="5"/><path d="M424 226L356 214M380 356L300 330M404 416L484 446" ${tinta} stroke-width="3.5"/><circle cx="380" cy="356" r="19" fill="url(#o)"/>`,
   // el camino aparece a medida que se anda hacia la estrella
   'sabia-a-donde-queria-llegar': `<path d="M500 60L520 118 580 138 520 158 500 216 480 158 420 138 480 118Z" fill="url(#o)" stroke="#5a4438" stroke-width="4" stroke-linejoin="round"/><path d="M170 650C330 620 90 520 230 460S420 430 400 372" ${oro} stroke-width="14"/><path d="M392 330C380 296 440 286 472 250" ${tinta} stroke-width="8" stroke-dasharray="1 25"/><circle cx="400" cy="372" r="17" fill="#5a4438"/><path d="M40 650H680" ${tinta} stroke-width="5"/>`,
   // una pluma que sigue escribiendo sobre lo borrado
@@ -48,6 +50,7 @@ const ARTE = {
 const FOTO = { 'mi-amigo-fiel': 'mi-amigo-fiel.webp' };
 const foto = (slug) => `data:image/webp;base64,${fs.readFileSync(path.join(OUT, '..', FOTO[slug])).toString('base64')}`;
 const LIBROS = {
+  'espejos': { es: ['Espejos', 'Para tu herida'], en: ['Mirrors for Your Wound', 'What others stir in you'], fr: ['Miroirs de l’âme', 'Quand ta blessure te parle'], pt: ['Espelhos', 'Quando sua ferida fala com você'] },
   '3-pasos-para-volver-a-ti': {
     es: ['3 pasos para volver a ti', 'Después del dolor'],
     en: ['3 Steps to Return to Yourself', 'After the pain'],
