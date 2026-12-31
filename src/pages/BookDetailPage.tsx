@@ -5,7 +5,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { Navigation } from '@/sections/Navigation';
 import { Footer } from '@/sections/Footer';
 import { SEO } from '@/partials/SEO';
-import { fetchBooks, isOwnBook, type BookRow as Row } from '@/lib/books';
+import { watchBooks, isOwnBook, type BookRow as Row } from '@/lib/books';
 import { trackEvent } from '@/lib/analytics';
 import { FavoriteButtonSupabase } from '@/components/FavoriteButtonSupabase';
 import { usePageTracking } from '@/hooks/useAnalytics';
@@ -63,19 +63,17 @@ export function BookDetailPage() {
   const t = TXT[lang];
   const { slug } = useParams<{ slug: string }>();
   const [rows, setRows] = useState<Row[] | null>(null);
+  const [done, setDone] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   usePageTracking(`/books/${slug}`);
 
   useEffect(() => {
-    let alive = true;
-    fetchBooks().then(({ books, failed }) => {
-      if (!alive) return;
+    return watchBooks(({ books, done, failed }) => {
       // Un libro del repositorio se puede abrir aunque la tabla no responda.
       if (failed && !isOwnBook(slug)) setFailed(true);
-      else setRows(books);
+      else { setRows(books); setDone(done); }
     });
-    return () => { alive = false; };
   }, [attempt, slug]);
 
   // Cada libro es una sola fila (en español) con un enlace de compra por idioma.
@@ -96,12 +94,12 @@ export function BookDetailPage() {
       <div className={shell}>
         <Navigation />
         <main className="flex min-h-[70vh] flex-col items-center justify-center gap-6 px-6 text-center">
-          <p role="status" className="max-w-md text-lg">{failed ? t.failed : rows ? t.missing : t.loading}</p>
+          <p role="status" className="max-w-md text-lg">{failed ? t.failed : done ? t.missing : t.loading}</p>
           {failed && (
             <button type="button" onClick={() => { setFailed(false); setAttempt((n) => n + 1); }}
               className="min-h-[48px] rounded-md border-2 border-[#3c2f2f] px-6 font-semibold">{t.retry}</button>
           )}
-          {(rows || failed) && <Link to={`/${lang}/library`} className="font-semibold underline underline-offset-4">{t.back}</Link>}
+          {(done || failed) && <Link to={`/${lang}/library`} className="font-semibold underline underline-offset-4">{t.back}</Link>}
         </main>
       </div>
     );

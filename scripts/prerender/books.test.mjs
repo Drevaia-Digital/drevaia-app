@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { conEdiciones, withOwn, TYPO_COVERS, buyUrlOf, coverOf, catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
+import { copiaPublica, conEdiciones, withOwn, TYPO_COVERS, buyUrlOf, coverOf, catalogHtml, relatedHtml, selectBooks, renderBookPage, injectIntoSitemap, metaDescription, alternatesFor, lastmodOf } from "./books.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const rows = JSON.parse(fs.readFileSync(path.join(dir, "__fixtures__/books.sample.json"), "utf8"));
@@ -163,4 +163,14 @@ test("un libro de la tabla tiene página en cada idioma con título, descripció
   assert.doesNotMatch(html, /Solo en español|calma|Emociones|Wz0IG/);
   const en = { ...fila, language: "en", title: "Fila propia" };
   assert.deepEqual(conEdiciones([fila, en]).filter((b) => b.language === "en"), [en]);
+});
+
+test("la copia pública no lleva filas ocultas ni campos que la web no usa", () => {
+  const out = copiaPublica([
+    { id: "1", slug: "a", title: "A", language: "es", buy_url_en: "https://payhip.com/b/x", nota_interna: "no", subtitle: null },
+    { id: "2", slug: "b", title: "B", status: "draft" },
+    { id: "3", slug: "c", title: "C", is_public: false },
+    { id: "4", title: "sin slug" },
+  ]);
+  assert.deepEqual(out, [{ id: "1", slug: "a", title: "A", language: "es", buy_url_en: "https://payhip.com/b/x" }]);
 });

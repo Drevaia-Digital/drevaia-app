@@ -332,6 +332,14 @@ export async function loadBooks() {
   return { rows: [], source: "ninguna" };
 }
 
+/** Copia pública de la tabla para src/lib/books.ts: solo los campos que la web usa y sin filas ocultas. */
+const CAMPO = /^(id|slug|language|title|subtitle|description|author|image|pages|price|currency|category|tags|sample_url|link|payhip|payhip_url|buy_url|url|created_at)(_(es|en|fr|pt))?$/;
+export const copiaPublica = (rows) => rows
+  .filter((b) => b?.slug && !["published", "is_published", "is_public", "visible", "active", "is_active", "available"].some((k) => b[k] === false)
+    && !["status", "visibility"].some((k) => HIDDEN_STATUS.test(String(b[k] ?? "").trim())))
+  .map((b) => Object.fromEntries(Object.entries(b).filter(([k, v]) => CAMPO.test(k) && v !== null && v !== "")));
+const PRECARGA = '<link rel="preload" href="/libros.json" as="fetch" crossorigin="anonymous" />';
+
 async function main() {
   if (process.argv.includes("--refresh")) {
     const rows = await fetchLive();
@@ -351,7 +359,8 @@ async function main() {
     console.warn(`[books] 0 libros publicables (fuente: ${source}): no se genera nada, la web sigue como SPA`);
     return;
   }
-  const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+  fs.writeFileSync(path.join(dist, "libros.json"), JSON.stringify(copiaPublica(table)));
+  const template = fs.readFileSync(path.join(dist, "index.html"), "utf8").replace("</head>", `  ${PRECARGA}\n</head>`);
   for (const b of books) {
     const out = path.join(dist, b.language, "books", `${b.slug}.html`);
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -368,7 +377,7 @@ async function main() {
     const html = fs.readFileSync(lib, "utf8");
     const needle = `<div id="root">${snapBody}</div>`;
     if (!snapBody || !html.includes(needle) || html.includes('data-prerender="catalog"')) continue;
-    fs.writeFileSync(lib, html.replace(needle, () => `<div id="root">${snapBody}${block}</div>`));
+    fs.writeFileSync(lib, html.replace("</head>", `  ${PRECARGA}\n</head>`).replace(needle, () => `<div id="root">${snapBody}${block}</div>`));
     linked++;
   }
   const smPath = path.join(dist, "sitemap.xml");
