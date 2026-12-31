@@ -45,8 +45,8 @@ export function withLocalizedTitles<T extends { id?: string | number; title?: st
 
 // Precio de cada edición en Payhip, revisado en el panel el 30-12-2026. Tiene prioridad sobre el de la tabla.
 // Si cambia un precio en Payhip, hay que cambiarlo aquí. Sin valor = se muestra el de la tabla: falta ver
-// "Cuando el miedo te encerró" y "Liderar contra la derrota" en español, y "Las cosas que el tiempo no pudo
-// borrar" tiene dos productos con precios distintos en francés y en portugués.
+// "Cuando el miedo te encerró" y "Liderar contra la derrota" en español. "Las cosas que el tiempo no pudo borrar"
+// tiene en francés y en portugués otro producto a 5 (KJ7I1 y DZelq); aquí va el precio del que se enlaza.
 const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   // heridas-invisibles
   "ff640d97-3130-4220-9178-966a83f1a1e2": { es: 7, en: 5, fr: 5, pt: 5 },
@@ -79,7 +79,7 @@ const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   // guia-seo-ia
   "137a8ed5-f986-4a34-a7bc-00091219fb4d": { es: 12, en: 5, fr: 5, pt: 5 },
   // el-tiempo-no-pudo-borrar
-  "9aed5a44-fb49-4553-92c1-f19eb440b292": { es: 7, en: 5 },
+  "9aed5a44-fb49-4553-92c1-f19eb440b292": { es: 7, en: 5, fr: 9.99, pt: 9.99 },
   // de-invisible-a-referente
   "5cd08410-a425-45f5-8f0d-164e08f54746": { es: 20, en: 20, fr: 20, pt: 20 },
   // lidiar-contra-la-derrota
@@ -145,6 +145,7 @@ const TYPO_COVERS = new Set([
   "sabia-a-donde-queria-llegar",
   "el-tiempo-no-pudo-borrar",
   "como-decir-no-sin-culpa",
+  "espejos",
 ]);
 
 /** Dirección pública del libro: sin espacios ni saltos de línea sobrantes y sin tildes (ñ → n). Igual en scripts/prerender/books.mjs. */
