@@ -1670,11 +1670,11 @@ sidebar: {
           description: 'Strategic architecture to transform your identity into digital authority. A strategic framework to build digital authority, grow personal branding and position your knowledge online.',
         },
         book2: {
-          title: 'Your Brand Cannot Be',
+          title: 'Your Brand Cannot Be Invisible',
           description: 'For those who once fell, doubted, and chose. A powerful reflection on resilience, identity and the courage to rebuild your path and your brand after adversity.',
         },
         book3: {
-          title: 'Sympathy Weighs More',
+          title: 'Warmth Weighs More',
           description: 'A deep exploration of emotional intelligence, leadership psychology and the real power of human connection.',
         },
         book4: {

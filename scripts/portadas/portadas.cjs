@@ -27,6 +27,18 @@ const ARTE = {
   'de-invisible-a-referente': Array.from({ length: 25 }, (_, i) => { const x = 120 + (i % 5) * 120, y = 90 + Math.floor(i / 5) * 120; return i === 13 ? `<circle cx="${x}" cy="${y}" r="52" fill="url(#o)" stroke="#5a4438" stroke-width="5"/>` : `<circle cx="${x}" cy="${y}" r="36" ${tinta} stroke-width="3.5" stroke-dasharray="${3 + (i % 3) * 4} 13" opacity="${(0.45 + (i % 4) * 0.13).toFixed(2)}"/>`; }).join(''),
   // una grieta cruza el espejo, y la luz entra igual
   'espejos': `<path d="M360 40C520 40 596 170 596 330S520 620 360 620 124 490 124 330 200 40 360 40Z" fill="#fffaf0" stroke="url(#o)" stroke-width="20"/><path d="M360 84C488 84 552 196 552 330S488 576 360 576 168 464 168 330 232 84 360 84Z" fill="#f1e3c8" stroke="#5a4438" stroke-width="4"/><path d="M206 440L430 104M250 500L510 170" fill="none" stroke="#fffdf6" stroke-width="26" stroke-linecap="round" opacity=".85"/><path d="M470 122L424 226 458 272 380 356 404 416 330 470 338 574" ${tinta} stroke-width="5"/><path d="M424 226L356 214M380 356L300 330M404 416L484 446" ${tinta} stroke-width="3.5"/><circle cx="380" cy="356" r="19" fill="url(#o)"/>`,
+  // el desplazamiento sin fin que por fin se detiene en un punto
+  'brainrot': `<path d="M70 90C250 20 470 160 650 90M70 170C250 100 470 240 650 170M70 250C250 180 470 320 650 250M70 330C250 270 470 390 650 330" ${tinta} stroke-width="5"/><path d="M70 410C250 370 470 445 650 410M70 490C250 474 470 506 650 490" ${tinta} stroke-width="4" opacity=".6"/><path d="M70 590H650" ${oro} stroke-width="11"/><circle cx="360" cy="590" r="38" fill="url(#o)" stroke="#5a4438" stroke-width="4.5"/>`,
+  // una taza caliente: descansar también cuenta
+  'cuidar-tu-mente': `<path d="M150 320H530V430Q530 580 340 580T150 430Z" fill="#f1e3c8" stroke="#5a4438" stroke-width="6" stroke-linejoin="round"/><path d="M530 356Q640 350 634 430T514 498" ${tinta} stroke-width="6"/><path d="M90 624H590" ${tinta} stroke-width="5"/><path d="M250 262C210 210 290 180 250 120S290 50 270 30M350 262C310 210 390 180 350 120S390 50 370 30M450 262C410 210 490 180 450 120S490 50 470 30" ${oro} stroke-width="10"/><path d="M150 320H530" ${oro} stroke-width="14"/>`,
+  // la pantalla queda atrás y se abre un horizonte
+  'mas-alla-de-la-pantalla': `<rect x="214" y="40" width="292" height="560" rx="44" fill="#fffaf0" stroke="#5a4438" stroke-width="7"/><circle cx="360" cy="330" r="92" fill="url(#o)"/><path d="M20 372C130 330 240 410 360 372S590 330 700 372" ${oro} stroke-width="10"/><path d="M20 442C130 408 240 472 360 442S590 408 700 442M60 506C160 480 260 530 360 506S560 480 660 506" ${tinta} stroke-width="5"/><path d="M322 72H398" ${tinta} stroke-width="6"/>`,
+  // una voz muy baja que se abre en ondas
+  'susurros': `<circle cx="160" cy="340" r="34" fill="url(#o)" stroke="#5a4438" stroke-width="4.5"/><path d="M236 250Q292 340 236 430" ${oro} stroke-width="12"/><path d="M320 200Q404 340 320 480" ${tinta} stroke-width="6"/><path d="M406 150Q518 340 406 530" ${tinta} stroke-width="5" opacity=".8"/><path d="M494 104Q632 340 494 576" ${tinta} stroke-width="4" stroke-dasharray="3 17" opacity=".75"/>`,
+  // dos círculos que se abrazan: donde se encuentran hay luz
+  'abrazos': `<path d="M360 185A178 178 0 0 1 360 495A178 178 0 0 1 360 185Z" fill="url(#o)"/><circle cx="272" cy="340" r="178" ${tinta} stroke-width="8"/><circle cx="448" cy="340" r="178" ${oro} stroke-width="13"/><path d="M212 340A60 60 0 0 1 240 290M508 340A60 60 0 0 1 480 390" ${tinta} stroke-width="5"/>`,
+  // entre muchas líneas de resultados, la lupa se detiene en una
+  'guia-seo-ia': `<path d="M90 110H560M90 200H480M90 400H440M90 490H520M90 580H400" ${tinta} stroke-width="7" opacity=".55"/><path d="M90 300H370" ${oro} stroke-width="18"/><circle cx="430" cy="300" r="142" fill="#fffaf0" fill-opacity=".45" stroke="#5a4438" stroke-width="9"/><path d="M534 404L650 520" ${tinta} stroke-width="22"/><path d="M430 226L448 282 504 300 448 318 430 374 412 318 356 300 412 282Z" fill="url(#o)" stroke="#5a4438" stroke-width="4" stroke-linejoin="round"/>`,
   // el camino aparece a medida que se anda hacia la estrella
   'sabia-a-donde-queria-llegar': `<path d="M500 60L520 118 580 138 520 158 500 216 480 158 420 138 480 118Z" fill="url(#o)" stroke="#5a4438" stroke-width="4" stroke-linejoin="round"/><path d="M170 650C330 620 90 520 230 460S420 430 400 372" ${oro} stroke-width="14"/><path d="M392 330C380 296 440 286 472 250" ${tinta} stroke-width="8" stroke-dasharray="1 25"/><circle cx="400" cy="372" r="17" fill="#5a4438"/><path d="M40 650H680" ${tinta} stroke-width="5"/>`,
   // una pluma que sigue escribiendo sobre lo borrado
@@ -61,7 +73,7 @@ const LIBROS = {
   'nunca-pares-de-sonar': {
     es: ['Nunca pares de soñar', 'Hasta que lo bueno sea mejor, y lo mejor, excelente'],
     en: ['Never Stop Dreaming', 'Until good becomes better, and better becomes excellent'],
-    fr: ['N’arrêtez jamais de rêver', 'Jusqu’à ce que le bon devienne meilleur, et le meilleur, excellent'],
+    fr: ['N’arrête jamais de rêver', 'Jusqu’à ce que le bon devienne meilleur, et le meilleur, excellent'],
     pt: ['Nunca pare de sonhar', 'Até que o bom seja melhor, e o melhor, excelente'],
   },
   'reflexiones-para-reconectar-contigo-mismo': {
@@ -91,18 +103,54 @@ const LIBROS = {
   'lidiar-contra-la-derrota': {
     es: ['Liderar contra la derrota', 'Manual de arquitectura mental para tiempos de colapso'],
     en: ['Leading Against Defeat', 'A manual of mental architecture for times of collapse'],
-    fr: ['Leader contre la défaite', 'Manuel d’architecture mentale pour temps d’effondrement'],
+    fr: ['Diriger face à la défaite', 'Manuel d’architecture mentale pour temps d’effondrement'],
     pt: ['Liderar contra a derrota', 'Manual de arquitetura mental para tempos de colapso'],
   },
   'tu-marca-no-puede-serlo': {
-    es: ['Tu marca no puede serlo', 'Storytelling, copywriting emocional y estrategia de marketing digital'],
-    en: ['Your Brand Cannot Be', 'Storytelling, emotional copywriting and digital marketing strategy'],
-    fr: ['Votre marque ne peut pas l’être', 'Storytelling, copywriting émotionnel et stratégie de marketing digital'],
-    pt: ['Sua marca não pode ser', 'Storytelling, copywriting emocional e estratégia de marketing digital'],
+    es: ['Tu marca no puede ser invisible', 'Storytelling, copywriting emocional y estrategia digital'],
+    en: ['Your Brand Cannot Be Invisible', 'Storytelling, emotional copywriting and digital strategy'],
+    fr: ['Ta marque ne peut pas être invisible', 'Storytelling, copywriting émotionnel et stratégie digitale'],
+    pt: ['Sua marca não pode ser invisível', 'Storytelling, copywriting emocional e estratégia digital'],
+  },
+  'brainrot': {
+    es: ['Qué es el brainrot y cómo recuperar tu mente', 'Lo que el consumo digital constante hace con tu atención'],
+    en: ['What Is Brainrot and How to Reclaim Your Mind', 'What constant scrolling does to your attention'],
+    fr: ['Le brainrot : comment retrouver ton esprit', 'Ce que le défilement constant fait à ton attention'],
+    pt: ['O que é o brainrot e como recuperar sua mente', 'O que o consumo digital constante faz com a sua atenção'],
+  },
+  'cuidar-tu-mente': {
+    es: ['Cuidar tu mente no es un lujo', 'Para quien sostiene todo lo demás'],
+    en: ['Taking Care of Your Mind Is Not a Luxury', 'For those who hold up everything else'],
+    fr: ['Prendre soin de son esprit n’est pas un luxe', 'Pour qui porte tout le reste'],
+    pt: ['Cuidar da sua mente não é um luxo', 'Para quem sustenta todo o resto'],
+  },
+  'mas-alla-de-la-pantalla': {
+    es: ['Más allá de la pantalla', 'Para recuperar presencia'],
+    en: ['Beyond the Screen', 'Recovering presence'],
+    fr: ['Au-delà de l’écran', 'Pour retrouver de la présence'],
+    pt: ['Além da tela', 'Para recuperar presença'],
+  },
+  'susurros': {
+    es: ['Susurros', 'Lo que tu alma dice cuando todo calla'],
+    en: ['Whispers', 'What your soul says when all else is silent'],
+    fr: ['Murmures de l’âme', 'Ce que ton âme dit quand tout se tait'],
+    pt: ['Sussurros', 'O que a sua alma diz quando tudo se cala'],
+  },
+  'abrazos': {
+    es: ['Abrazos', 'Lecturas que acompañan'],
+    en: ['Hugs for Your Path', 'Readings that keep you company'],
+    fr: ['Des étreintes pour ton chemin', 'Des lectures qui accompagnent'],
+    pt: ['Abraços para o seu caminho', 'Leituras que acompanham'],
+  },
+  'guia-seo-ia': {
+    es: ['Guía SEO + IA', 'Para posicionar tu tienda, blog o marca personal'],
+    en: ['SEO + AI Guide', 'To position your store, blog or personal brand'],
+    fr: ['Guide SEO + IA', 'Pour positionner ta boutique, ton blog ou ta marque'],
+    pt: ['Guia de SEO + IA', 'Para posicionar sua loja, blog ou marca pessoal'],
   },
   'pesa-mas-la-simpatia': {
     es: ['Pesa más la simpatía', 'Magnetismo personal, calor humano y conexión auténtica'],
-    en: ['Sympathy Weighs More', 'Personal magnetism, human warmth and genuine connection'],
+    en: ['Warmth Weighs More', 'Personal magnetism, kindness and genuine connection'],
     fr: ['La sympathie pèse davantage', 'Magnétisme personnel, chaleur humaine et lien authentique'],
     pt: ['A simpatia pesa mais', 'Magnetismo pessoal, calor humano e conexão autêntica'],
   },

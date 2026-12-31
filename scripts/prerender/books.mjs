@@ -32,13 +32,15 @@ const plain = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " 
 // Mantener igual que TYPO_COVERS y getBookCover en src/lib/bookTitles.ts (hay una prueba que lo comprueba).
 export const TYPO_COVERS = ["lidiar-contra-la-derrota", "tu-marca-no-puede-serlo", "pesa-mas-la-simpatia", "heridas-invisibles",
   "no-se-que-hacer-con-mi-vida", "cuando-el-miedo-te-encerro", "sensacion-de-ir-en-automatico", "mi-amigo-fiel",
-  "nunca-pares-de-sonar", "reflexiones-para-reconectar-contigo-mismo", "de-invisible-a-referente", "sabia-a-donde-queria-llegar", "el-tiempo-no-pudo-borrar", "como-decir-no-sin-culpa", "espejos"];
+  "nunca-pares-de-sonar", "reflexiones-para-reconectar-contigo-mismo", "de-invisible-a-referente", "sabia-a-donde-queria-llegar", "el-tiempo-no-pudo-borrar", "como-decir-no-sin-culpa", "espejos",
+  "brainrot", "cuidar-tu-mente", "mas-alla-de-la-pantalla", "susurros", "abrazos", "guia-seo-ia"];
 const TEXTOS = JSON.parse(fs.readFileSync(new URL("../../src/content/fichas.json", import.meta.url), "utf8"));
 const PROPIOS = JSON.parse(fs.readFileSync(new URL("../../src/content/libros-propios.json", import.meta.url), "utf8"));
+const ENLACES = JSON.parse(fs.readFileSync(new URL("../../src/content/enlaces.json", import.meta.url), "utf8"));
 const OWN = PROPIOS.flatMap(({ editions = {}, ...b }) => [b, ...Object.entries(editions).map(([language, e]) => ({ ...b, buy_url_es: undefined, ...e, language }))]);
 /** Suma los libros del repositorio, como src/lib/books.ts. Sin tabla no se suman: publicar solo esos dejaría en 404 al resto. */
 export const withOwn = (rows) => rows.length
-  ? [...OWN.filter((p) => !rows.some((b) => publicSlug(b?.slug).toLowerCase() === p.slug)), ...rows]
+  ? [...OWN.filter((p) => !rows.some((b) => publicSlug(b?.slug).toLowerCase() === p.slug)), ...rows.map((b) => (ENLACES[b?.id] ? { ...b, ...ENLACES[b.id] } : b))]
   : rows;
 const TITULOS = JSON.parse(fs.readFileSync(new URL("../../src/content/titulos.json", import.meta.url), "utf8"));
 /** La tabla tiene una fila por libro, en español. Suma sus ediciones en otros idiomas si tienen título, descripción y enlace de compra propios (igual que hasOwnEdition en src/lib/bookTitles.ts). Lo que la tabla solo tiene en español no se copia. */
@@ -52,7 +54,7 @@ export const conEdiciones = (rows) => rows.flatMap((b) => {
 });
 /** Dirección pública: igual que publicSlug en src/lib/bookTitles.ts. */
 export const publicSlug = (s) => String(s ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota", "sensacion-de-ir-en-automatico": "Sensación de ir en automático", "heridas-invisibles": "Heridas invisibles" };
+const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota", "sensacion-de-ir-en-automatico": "Sensación de ir en automático", "heridas-invisibles": "Heridas invisibles", "tu-marca-no-puede-serlo": "Tu marca no puede ser invisible" };
 const httpsUrl = (s) => (/^https:\/\/[^\s"<>]+$/i.test(String(s ?? "").trim()) ? String(s).trim() : "");
 
 /** Portada con URL absoluta: la provisional si la original tiene erratas; si no, la de la tabla (que suele ser relativa). */

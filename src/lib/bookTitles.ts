@@ -44,9 +44,8 @@ export function withLocalizedTitles<T extends { id?: string | number; title?: st
 }
 
 // Precio de cada edición en Payhip, revisado en el panel el 30-12-2026. Tiene prioridad sobre el de la tabla.
-// Si cambia un precio en Payhip, hay que cambiarlo aquí. Sin valor = se muestra el de la tabla: falta ver
-// "Cuando el miedo te encerró" y "Liderar contra la derrota" en español. "Las cosas que el tiempo no pudo borrar"
-// tiene en francés y en portugués otro producto a 5 (KJ7I1 y DZelq); aquí va el precio del que se enlaza.
+// Si cambia un precio en Payhip, hay que cambiarlo aquí. Sin valor = se muestra el de la tabla.
+// "Liderar contra la derrota" no tiene edición en español.
 const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   // heridas-invisibles
   "ff640d97-3130-4220-9178-966a83f1a1e2": { es: 7, en: 5, fr: 5, pt: 5 },
@@ -67,7 +66,7 @@ const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   // brainrot
   "26cd6b28-0060-4b6d-b715-c41e4449cd38": { es: 7, en: 5, fr: 5, pt: 5 },
   // cuando-el-miedo-te-encerro
-  "e55046af-7640-45d9-86c3-b993affd8256": { en: 9, fr: 9, pt: 9 },
+  "e55046af-7640-45d9-86c3-b993affd8256": { es: 9, en: 9, fr: 9, pt: 9 },
   // abrazos
   "cdd33254-67da-4fa4-a5f2-3a1c886906cf": { es: 7, en: 7, fr: 5, pt: 5 },
   // no-se-que-hacer-con-mi-vida
@@ -79,7 +78,7 @@ const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   // guia-seo-ia
   "137a8ed5-f986-4a34-a7bc-00091219fb4d": { es: 12, en: 5, fr: 5, pt: 5 },
   // el-tiempo-no-pudo-borrar
-  "9aed5a44-fb49-4553-92c1-f19eb440b292": { es: 7, en: 5, fr: 9.99, pt: 9.99 },
+  "9aed5a44-fb49-4553-92c1-f19eb440b292": { es: 7, en: 5, fr: 5, pt: 5 },
   // de-invisible-a-referente
   "5cd08410-a425-45f5-8f0d-164e08f54746": { es: 20, en: 20, fr: 20, pt: 20 },
   // lidiar-contra-la-derrota
@@ -146,6 +145,12 @@ const TYPO_COVERS = new Set([
   "el-tiempo-no-pudo-borrar",
   "como-decir-no-sin-culpa",
   "espejos",
+  "brainrot",
+  "cuidar-tu-mente",
+  "mas-alla-de-la-pantalla",
+  "susurros",
+  "abrazos",
+  "guia-seo-ia",
 ]);
 
 /** Dirección pública del libro: sin espacios ni saltos de línea sobrantes y sin tildes (ñ → n). Igual en scripts/prerender/books.mjs. */

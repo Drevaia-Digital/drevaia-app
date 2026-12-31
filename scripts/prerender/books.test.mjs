@@ -174,3 +174,14 @@ test("la copia pública no lleva filas ocultas ni campos que la web no usa", () 
   ]);
   assert.deepEqual(out, [{ id: "1", slug: "a", title: "A", language: "es", buy_url_en: "https://payhip.com/b/x" }]);
 });
+
+test("los enlaces corregidos mandan sobre la tabla y una edición que no existe no se vende", () => {
+  const rows = withOwn([
+    { id: "9aed5a44-fb49-4553-92c1-f19eb440b292", language: "es", slug: "el-tiempo-no-pudo-borrar", buy_url_es: "https://payhip.com/b/ES", buy_url_fr: "https://payhip.com/b/VIEJO" },
+    { id: "b27147af-22fd-4a85-bb55-f66722e8287d", language: "es", slug: "lidiar-contra-la-derrota", buy_url_es: "https://payhip.com/b/PT", buy_url_pt: "https://payhip.com/b/PT" },
+  ]);
+  const de = (slug) => rows.find((r) => r.slug === slug);
+  assert.equal(buyUrlOf({ ...de("el-tiempo-no-pudo-borrar"), language: "fr" }), "https://payhip.com/b/KJ7I1");
+  assert.equal(buyUrlOf(de("lidiar-contra-la-derrota")), "");
+  assert.equal(buyUrlOf({ ...de("lidiar-contra-la-derrota"), language: "pt" }), "https://payhip.com/b/PT");
+});

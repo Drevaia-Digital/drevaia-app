@@ -3,6 +3,8 @@
 import { supabase } from '@/lib/supabase';
 import { publicSlug } from '@/lib/bookTitles';
 import PROPIOS from '@/content/libros-propios.json';
+// Correcciones de la tabla por id: enlaces de Payhip que cambiaron o edición que no existe (""). Igual en scripts/prerender/books.mjs.
+import ENLACES from '@/content/enlaces.json';
 
 export type BookRow = Record<string, unknown> & { id: string; title: string; slug: string; language?: string };
 
@@ -16,7 +18,7 @@ const OWN = (PROPIOS as (BookRow & { editions?: Record<string, object> })[]).fla
 export const isOwnBook = (slug: unknown) => PROPIOS.some((p) => key(p.slug) === key(slug));
 
 function withOwn(data: unknown): BookRow[] {
-  const table = ((data ?? []) as BookRow[]).filter((b) => b.slug).map((b) => ({ ...b, slug: publicSlug(b.slug) }));
+  const table = ((data ?? []) as BookRow[]).filter((b) => b.slug).map((b) => ({ ...b, ...(ENLACES as Record<string, object>)[b.id], slug: publicSlug(b.slug) }));
   return [...OWN.filter((p) => !table.some((b) => key(b.slug) === key(p.slug))), ...table];
 }
 
