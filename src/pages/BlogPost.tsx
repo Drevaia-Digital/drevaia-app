@@ -109,15 +109,15 @@ const salesMap: Record<
   "como-sanar-heridas-emocionales": {
     es: "https://payhip.com/b/Nx0cF",
     en: "https://payhip.com/b/0rjX8",
-    fr: "https://payhip.com/b/hBRzA",
-    pt: "https://payhip.com/b/kE8hV",
+    fr: "https://payhip.com/b/1JISX",
+    pt: "https://payhip.com/b/mFMqG",
   },
 
   "como-reconectar-contigo-mismo": {
     es: "https://payhip.com/b/Nx0cF",
     en: "https://payhip.com/b/0rjX8",
-    fr: "https://payhip.com/b/hBRzA",
-    pt: "https://payhip.com/b/kE8hV",
+    fr: "https://payhip.com/b/1JISX",
+    pt: "https://payhip.com/b/mFMqG",
   },
 };
 
