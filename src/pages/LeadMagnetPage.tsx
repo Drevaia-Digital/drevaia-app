@@ -5,7 +5,15 @@ import { trackSilentEvent } from "@/lib/mpfTelemetry";
 
 type Lang = "es" | "en" | "fr" | "pt";
 
+// Reserva por si el archivo no se abre en el navegador interno de una red social.
 const PAYHIP_URL = "https://payhip.com/b/Bzn24";
+// El libro se entrega aquí mismo, sin pasar por la tienda.
+const ARCHIVO: Record<Lang, string> = {
+  es: "/libro-gratuito/3-pasos-para-volver-a-ti-Noa-Drevaia",
+  en: "/libro-gratuito/3-Steps-to-Return-to-Yourself-Noa-Drevaia",
+  pt: "/libro-gratuito/3-passos-para-voltar-a-voce-Noa-Drevaia",
+  fr: "/libro-gratuito/3-pas-pour-revenir-a-toi-Noa-Drevaia",
+};
 // Solo recuerda en este dispositivo que ya hubo alta; nunca guarda el correo.
 const SUBSCRIBED_KEY = "drevaia_lead_subscribed";
 
@@ -22,13 +30,14 @@ const texts = {
     promise:
       "Recibirás el libro y unos pocos correos durante dos semanas, cada uno con un ejercicio corto. Después, alguna novedad de Drevaia. Te das de baja cuando quieras.",
     privacy: "Privacidad",
-    error: "No pudimos guardar tu correo. Inténtalo de nuevo o descarga el libro con el enlace de abajo.",
+    error: "No pudimos guardar tu correo. Inténtalo de nuevo o abre el libro con el enlace de abajo.",
     direct: "¿Ya te suscribiste o prefieres no dejar tu correo?",
-    directLink: "Descarga el libro aquí",
+    directLink: "Abre el libro aquí",
     success: "Ya está. Tu libro te espera.",
     successNote: "También te lo enviamos por correo. Si no lo ves en unos minutos, revisa la carpeta de spam.",
-    download: "Descargar el libro",
-    payhip: "En Payhip puedes elegir tu idioma.",
+    download: "Abrir el libro",
+    epub: "Descargar en EPUB, para lector electrónico",
+    payhip: "¿No se abre? Está también en Payhip",
     next: "Ver la biblioteca",
     also: "Mientras tanto, lee cómo empieza este otro",
     alsoRead: "Leer el comienzo gratis",
@@ -48,13 +57,14 @@ const texts = {
     promise:
       "You'll get the book and a few emails over two weeks, each with a short exercise. After that, occasional news from Drevaia. Unsubscribe anytime.",
     privacy: "Privacy",
-    error: "We couldn't save your email. Try again, or download the book with the link below.",
+    error: "We couldn't save your email. Try again, or open the book with the link below.",
     direct: "Already subscribed, or rather not share your email?",
-    directLink: "Download the book here",
+    directLink: "Open the book here",
     success: "All set. Your book is waiting.",
     successNote: "We're emailing it to you too. If it doesn't arrive in a few minutes, check your spam folder.",
-    download: "Download the book",
-    payhip: "You can choose your language on Payhip.",
+    download: "Open the book",
+    epub: "Download as EPUB, for e-readers",
+    payhip: "Won’t open? It’s on Payhip too",
     next: "See the library",
     also: "In the meantime, read how this one begins",
     alsoRead: "Read the opening for free",
@@ -74,13 +84,14 @@ const texts = {
     promise:
       "Você vai receber o livro e alguns e-mails durante duas semanas, cada um com um exercício curto. Depois, uma ou outra novidade da Drevaia. Cancele quando quiser.",
     privacy: "Privacidade",
-    error: "Não conseguimos salvar seu e-mail. Tente de novo ou baixe o livro pelo link abaixo.",
+    error: "Não conseguimos salvar seu e-mail. Tente de novo ou abra o livro pelo link abaixo.",
     direct: "Já se inscreveu ou prefere não deixar seu e-mail?",
-    directLink: "Baixe o livro aqui",
+    directLink: "Abra o livro aqui",
     success: "Pronto. Seu livro está esperando você.",
     successNote: "Também enviamos por e-mail. Se não chegar em alguns minutos, confira a pasta de spam.",
-    download: "Baixar o livro",
-    payhip: "No Payhip você pode escolher seu idioma.",
+    download: "Abrir o livro",
+    epub: "Baixar em EPUB, para leitor digital",
+    payhip: "Não abre? Também está no Payhip",
     next: "Ver a biblioteca",
     also: "Enquanto isso, leia como este outro começa",
     alsoRead: "Ler o começo grátis",
@@ -100,13 +111,14 @@ const texts = {
     promise:
       "Tu recevras le livre et quelques e-mails pendant deux semaines, chacun avec un exercice court. Ensuite, quelques nouvelles de Drevaia. Désinscription à tout moment.",
     privacy: "Confidentialité",
-    error: "Nous n’avons pas pu enregistrer ton e-mail. Réessaie ou télécharge le livre avec le lien ci-dessous.",
+    error: "Nous n’avons pas pu enregistrer ton e-mail. Réessaie ou ouvre le livre avec le lien ci-dessous.",
     direct: "Déjà inscrit, ou tu préfères ne pas laisser ton e-mail ?",
-    directLink: "Télécharge le livre ici",
+    directLink: "Ouvre le livre ici",
     success: "C’est fait. Ton livre t’attend.",
     successNote: "Nous te l’envoyons aussi par e-mail. S’il n’arrive pas dans quelques minutes, regarde tes spams.",
-    download: "Télécharger le livre",
-    payhip: "Sur Payhip, tu peux choisir ta langue.",
+    download: "Ouvrir le livre",
+    epub: "Télécharger en EPUB, pour liseuse",
+    payhip: "Il ne s’ouvre pas ? Il est aussi sur Payhip",
     next: "Voir la bibliothèque",
     also: "En attendant, lis comment commence celui-ci",
     alsoRead: "Lire le début gratuitement",
@@ -142,13 +154,18 @@ export default function LeadMagnetPage() {
     if (justSent) doneRef.current?.focus();
   }, [justSent]);
 
-  // Los clics hacia Payhip (Bzn24) ya los registra el listener global como "freebie_clicked".
+  // Los clics hacia Payhip (Bzn24) los registra el listener global; los del archivo propio, abrirLibro.
   const markFreebieClaimed = () => {
     try {
       sessionStorage.setItem("drevaia_freebie_claimed", "1");
     } catch {
       // Ignorar restricciones de almacenamiento
     }
+  };
+
+  const abrirLibro = (formato: "pdf" | "epub") => {
+    trackSilentEvent({ event: "freebie_clicked", language, meta: { targetUrl: ARCHIVO[language], label: formato } });
+    markFreebieClaimed();
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -260,15 +277,33 @@ export default function LeadMagnetPage() {
                 </h3>
                 {justSent && <p className="leading-relaxed">{t.successNote}</p>}
                 <a
-                  href={PAYHIP_URL}
+                  href={`${ARCHIVO[language]}.pdf`}
                   target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={markFreebieClaimed}
+                  rel="noopener"
+                  onClick={() => abrirLibro("pdf")}
                   className={primary}
                 >
                   {t.download}
                 </a>
-                <p className="text-sm text-[#5f4d42]">{t.payhip}</p>
+                <div className="flex flex-col text-sm text-[#5f4d42]">
+                  <a
+                    href={`${ARCHIVO[language]}.epub`}
+                    download
+                    onClick={() => abrirLibro("epub")}
+                    className="inline-flex min-h-[44px] items-center self-start underline underline-offset-4 hover:text-[#8a6a31]"
+                  >
+                    {t.epub}
+                  </a>
+                  <a
+                    href={PAYHIP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={markFreebieClaimed}
+                    className="inline-flex min-h-[44px] items-center self-start underline underline-offset-4 hover:text-[#8a6a31]"
+                  >
+                    {t.payhip}
+                  </a>
+                </div>
                 <div className="mt-2 border-t border-[#d8cbb4] pt-5">
                   <p className="font-semibold">{t.also}</p>
                   <div className="mt-4 flex items-center gap-4">
@@ -294,10 +329,10 @@ export default function LeadMagnetPage() {
             <p className="mt-6 text-sm leading-relaxed text-[#5f4d42]">
               {t.direct}{" "}
               <a
-                href={PAYHIP_URL}
+                href={`${ARCHIVO[language]}.pdf`}
                 target="_blank"
-                rel="noopener noreferrer"
-                onClick={markFreebieClaimed}
+                rel="noopener"
+                onClick={() => abrirLibro("pdf")}
                 className={inline}
               >
                 {t.directLink}
