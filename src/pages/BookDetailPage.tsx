@@ -9,7 +9,7 @@ import { fetchBooks, isOwnBook, type BookRow as Row } from '@/lib/books';
 import { trackEvent } from '@/lib/analytics';
 import { FavoriteButtonSupabase } from '@/components/FavoriteButtonSupabase';
 import { usePageTracking } from '@/hooks/useAnalytics';
-import { getBookCover, getBookPrice, getBookTitle, getBuyUrl, publicSlug } from '@/lib/bookTitles';
+import { getBookCover, getBookPrice, getBookTitle, getBuyUrl, hasOwnEdition, publicSlug } from '@/lib/bookTitles';
 import { getFicha } from '@/content/fichas';
 import type { Language } from '@/i18n';
 
@@ -123,9 +123,12 @@ export function BookDetailPage() {
   const priceLabel = !hasPrice ? '' : isFree ? t.free : `$${price} ${text(book.currency) || 'USD'}`;
 
   const next = (ficha.sigue ?? []).filter((s) => !isOwnBook(s) || find(s)?.language === lang).map((s) => find(s)).filter((b): b is Row => !!b && b.id !== book.id).slice(0, 3);
-  // Solo la edición del idioma de la fila es una página propia; las demás apuntan a ella.
-  const editions = (rows ?? []).filter((r) => publicSlug(r.slug).toLowerCase() === publicSlug(book.slug).toLowerCase()).map((r) => text(r.language) || 'es');
-  const canonical = `https://drevaia.com/${rowLang}/books/${book.slug}`;
+  // Cada edición con título, descripción y enlace propios es una página propia; si no, apunta a la de su fila.
+  const editions = [...new Set([
+    ...(rows ?? []).filter((r) => publicSlug(r.slug).toLowerCase() === publicSlug(book.slug).toLowerCase()).map((r) => text(r.language) || 'es'),
+    ...(['en', 'fr', 'pt'] as const).filter((l) => hasOwnEdition(book, l, ficha.descripcion?.[l])),
+  ])];
+  const canonical = `https://drevaia.com/${editions.includes(lang) ? lang : rowLang}/books/${book.slug}`;
 
   const sample = ficha.muestra?.[lang] ?? text(book.sample_url);
 

@@ -40,6 +40,16 @@ const OWN = PROPIOS.flatMap(({ editions = {}, ...b }) => [b, ...Object.entries(e
 export const withOwn = (rows) => rows.length
   ? [...OWN.filter((p) => !rows.some((b) => publicSlug(b?.slug).toLowerCase() === p.slug)), ...rows]
   : rows;
+const TITULOS = JSON.parse(fs.readFileSync(new URL("../../src/content/titulos.json", import.meta.url), "utf8"));
+/** La tabla tiene una fila por libro, en español. Suma sus ediciones en otros idiomas si tienen título, descripción y enlace de compra propios (igual que hasOwnEdition en src/lib/bookTitles.ts). Lo que la tabla solo tiene en español no se copia. */
+export const conEdiciones = (rows) => rows.flatMap((b) => {
+  if (b?.language !== "es") return [b];
+  const slug = publicSlug(b.slug).toLowerCase();
+  const nuevas = LANGS.filter((l) => l !== "es"
+    && TITULOS[b.id]?.[l] && TEXTOS[slug]?.descripcion?.[l] && httpsUrl(b[`buy_url_${l}`])
+    && !rows.some((r) => r?.language === l && publicSlug(r.slug).toLowerCase() === slug));
+  return [b, ...nuevas.map((language) => ({ ...b, language, title: TITULOS[b.id][language], subtitle: "", category: "", tags: [], sample_url: "" }))];
+});
 /** Dirección pública: igual que publicSlug en src/lib/bookTitles.ts. */
 export const publicSlug = (s) => String(s ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota", "sensacion-de-ir-en-automatico": "Sensación de ir en automático", "heridas-invisibles": "Heridas invisibles" };
@@ -335,7 +345,7 @@ async function main() {
     return;
   }
   const { rows: table, source } = await loadBooks();
-  const rows = withOwn(table);
+  const rows = conEdiciones(withOwn(table));
   const books = selectBooks(rows);
   if (!books.length) {
     console.warn(`[books] 0 libros publicables (fuente: ${source}): no se genera nada, la web sigue como SPA`);
