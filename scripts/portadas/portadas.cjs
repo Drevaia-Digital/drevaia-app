@@ -15,6 +15,8 @@ const rings = Array.from({ length: 9 }, (_, i) => {
   return `<path d="M${p(a)}A${r} ${(r * 1.16).toFixed(1)} 0 1 1 ${p(a - g)}" ${i === 5 ? oro + ' stroke-width="9"' : tinta + ' stroke-width="4.5"'}/>`;
 }).join('');
 const ARTE = {
+  // tres piedras sobre el agua en calma: la última ya tiene luz
+  '3-pasos-para-volver-a-ti': `<path d="M326 262A144 144 0 0 1 614 262Z" fill="url(#o)"/><path d="M470 84V44M344 136L316 108M596 136L624 108M292 210L254 196M648 210L686 196" ${oro} stroke-width="8"/><path d="M20 262H700" ${tinta} stroke-width="5"/><path d="M400 300H540M426 334H514" ${oro} stroke-width="8"/><g ${tinta} stroke-width="4.5"><path d="M330 412Q440 450 552 412M118 512Q256 558 392 512M196 668Q372 716 552 668" stroke-width="4" opacity=".6"/><path d="M346 392C342 366 392 352 444 352S540 366 536 392 492 416 440 416 350 414 346 392Z" fill="url(#o)"/><path d="M140 484C134 450 196 434 256 434S372 452 368 484 316 516 252 516 146 512 140 484Z" fill="#efe2cb"/><path d="M222 628C214 582 292 562 374 562S530 586 526 628 456 672 370 672 230 664 222 628Z" fill="#efe2cb"/><path d="M270 600Q300 586 340 584M178 460Q200 450 226 449M384 372Q400 366 420 365" stroke-width="4" opacity=".7"/></g>`,
   // todo lo que llega se detiene en un borde: detrás queda sitio para ti
   'como-decir-no-sin-culpa': `<path d="M20 120C150 110 240 160 362 172M10 236C120 250 210 226 312 252M30 341C130 331 200 351 292 341M10 446C120 432 210 456 312 430M20 562C150 572 240 520 362 510" ${tinta} stroke-width="5"/><path d="M532 96A250 250 0 0 0 532 586" ${oro} stroke-width="15"/><circle cx="590" cy="341" r="42" fill="url(#o)" stroke="#5a4438" stroke-width="4.5"/>`,
   // una cumbre y, encima, otra luz: siempre hay un poco más
@@ -46,6 +48,12 @@ const ARTE = {
 const FOTO = { 'mi-amigo-fiel': 'mi-amigo-fiel.webp' };
 const foto = (slug) => `data:image/webp;base64,${fs.readFileSync(path.join(OUT, '..', FOTO[slug])).toString('base64')}`;
 const LIBROS = {
+  '3-pasos-para-volver-a-ti': {
+    es: ['3 pasos para volver a ti', 'Después del dolor'],
+    en: ['3 Steps to Return to Yourself', 'After the pain'],
+    fr: ['3 pas pour retourner à vous', 'Après la douleur'],
+    pt: ['3 passos para voltar a você', 'Depois da dor'],
+  },
   'como-decir-no-sin-culpa': { es: ['Decir no sin culpa', 'El poder de elegirte'], en: ['How to Say No Without Guilt', 'The power of choosing yourself'], fr: ['Comment dire non sans culpabilité', 'Le pouvoir de te choisir'], pt: ['Como dizer não sem culpa', 'O poder de escolher você'] },
   'nunca-pares-de-sonar': {
     es: ['Nunca pares de soñar', 'Hasta que lo bueno sea mejor, y lo mejor, excelente'],
@@ -131,7 +139,7 @@ const html = (slug, [t, s]) => `<style>${css}
 .luz{position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 30%,#fff9 31%,#fffc 43%,transparent 44%,transparent 47%,#fff9 48%,#fffb 60%,transparent 61%);filter:blur(16px)}
 svg.g{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.38}
 main{position:absolute;inset:0;padding:112px 88px 96px;display:flex;flex-direction:column;align-items:center}
-h1{font:600 ${t.length > 36 ? 84 : t.length > 27 ? 94 : t.length > 19 ? 104 : 118}px/1.06 "Playfair Display",serif;text-wrap:balance;letter-spacing:-.01em}
+h1{font:600 ${t.length > 36 ? 84 : t.length > 27 ? 94 : t.length > 19 ? 104 : 118}px/1.06 "Playfair Display",serif;text-wrap:balance;letter-spacing:-.01em;font-variant-numeric:lining-nums}
 p{font-size:33px;line-height:1.4;margin-top:28px;max-width:760px;text-wrap:balance;color:#5a4438}
 .a{flex:1;min-height:0;width:100%;margin:36px 0 30px;filter:drop-shadow(0 10px 12px #7a5a3a30)}b{font-weight:500;font-size:37px;letter-spacing:.24em;padding-left:.24em}</style>
 ${FOTO[slug] ? `<style>.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v{position:absolute;inset:0;background:linear-gradient(#fdf3dc 0 28%,#fdf3dce0 31%,#fdf3dc00 42%,#fdf3dc00 84%,#fdf3dcd0 100%)}main{padding-top:84px!important}p{margin-top:18px!important}</style><img class="f" src="${foto(slug)}"><div class="v"></div>` : '<div class="luz"></div>'}<svg class="g"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .33 0 0 0 .42 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
