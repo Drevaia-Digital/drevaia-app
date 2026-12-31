@@ -12,6 +12,9 @@ const TXT: Record<Language, { h1: string; intro: string; pick: string; read: str
   pt: { h1: 'Onde a palavra acompanha você', intro: 'Livros breves para dar nome ao que você sente e voltar a você, no seu ritmo.', pick: 'Toque em um livro e leia como ele começa', read: 'Continuar lendo grátis', see: 'Ver o livro' },
 };
 
+// La fila admite cinco cubiertas; los demás comienzos se leen en la biblioteca.
+const PORTADA = COMIENZOS.slice(0, 5);
+
 export function Hero({ language }: { language: Language }) {
   const lang = language in TXT ? language : 'es';
   const t = TXT[lang];
@@ -27,7 +30,7 @@ export function Hero({ language }: { language: Language }) {
 
         <p id="hero-elige" className="mt-8 font-semibold md:mt-12">{t.pick}</p>
         <ul aria-labelledby="hero-elige" className="mt-4 grid max-w-lg grid-cols-5 gap-2.5 sm:gap-4">
-          {COMIENZOS.map((c) => {
+          {PORTADA.map((c) => {
             const e = c.ediciones[lang];
             const on = c.slug === libro.slug;
             return (

@@ -161,5 +161,45 @@
         "sample_url": "/muestras/fracases-o-no-pt.pdf"
       }
     }
+  },
+  {
+    "id": "649c8960-9292-4d51-a287-09215eaf8944",
+    "slug": "cosas-que-no-sabias",
+    "language": "es",
+    "title": "Cosas que no sabías que te hacían libre",
+    "subtitle": "Siete permisos para volver a ti",
+    "author": "Noa Drevaia",
+    "pages": 54,
+    "price": 5,
+    "image": "/images/books/cosas-que-no-sabias-es.webp",
+    "currency": "USD",
+    "buy_url_es": "https://payhip.com/b/kNSQa",
+    "sample_url": "/muestras/cosas-que-no-sabias.pdf",
+    "editions": {
+      "en": {
+        "title": "Things You Didn’t Know Set You Free",
+        "subtitle": "Seven permissions to return to yourself",
+        "pages": 54,
+        "image": "/images/books/cosas-que-no-sabias-en.webp",
+        "buy_url_en": "https://payhip.com/b/CdrP5",
+        "sample_url": "/muestras/cosas-que-no-sabias-en.pdf"
+      },
+      "fr": {
+        "title": "Ces choses que tu ignorais et qui te rendaient libre",
+        "subtitle": "Sept permissions pour revenir à toi",
+        "pages": 55,
+        "image": "/images/books/cosas-que-no-sabias-fr.webp",
+        "buy_url_fr": "https://payhip.com/b/MDdsb",
+        "sample_url": "/muestras/cosas-que-no-sabias-fr.pdf"
+      },
+      "pt": {
+        "title": "Coisas que você não sabia que te libertavam",
+        "subtitle": "Sete permissões para voltar a você",
+        "pages": 54,
+        "image": "/images/books/cosas-que-no-sabias-pt.webp",
+        "buy_url_pt": "https://payhip.com/b/KGMWi",
+        "sample_url": "/muestras/cosas-que-no-sabias-pt.pdf"
+      }
+    }
   }
 ]

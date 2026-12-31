@@ -15,6 +15,8 @@ const rings = Array.from({ length: 9 }, (_, i) => {
   return `<path d="M${p(a)}A${r} ${(r * 1.16).toFixed(1)} 0 1 1 ${p(a - g)}" ${i === 5 ? oro + ' stroke-width="9"' : tinta + ' stroke-width="4.5"'}/>`;
 }).join('');
 const ARTE = {
+  // la autorización que se firma a sí misma: la rúbrica dorada se sale del papel
+  'cosas-que-no-sabias': `<path d="M150 40H470L570 140V600H150Z" fill="#fffaf0" stroke="#5a4438" stroke-width="6" stroke-linejoin="round"/><path d="M470 40V140H570Z" fill="#efe2cb" stroke="#5a4438" stroke-width="5" stroke-linejoin="round"/><path d="M206 128H400M206 214H514M206 278H514M206 342H440" ${tinta} stroke-width="5" opacity=".55"/><path d="M206 520H514" ${tinta} stroke-width="4" stroke-dasharray="2 14"/><path d="M212 500C250 380 300 390 284 460S236 540 300 500 350 420 366 462 350 520 398 486 436 440 452 474 500 500 548 430 600 352 668 336 656 386 596 420 604 356 650 262 706 196" ${oro} stroke-width="12"/>`,
   // tres piedras sobre el agua en calma: la última ya tiene luz
   '3-pasos-para-volver-a-ti': `<path d="M326 262A144 144 0 0 1 614 262Z" fill="url(#o)"/><path d="M470 84V44M344 136L316 108M596 136L624 108M292 210L254 196M648 210L686 196" ${oro} stroke-width="8"/><path d="M20 262H700" ${tinta} stroke-width="5"/><path d="M400 300H540M426 334H514" ${oro} stroke-width="8"/><g ${tinta} stroke-width="4.5"><path d="M330 412Q440 450 552 412M118 512Q256 558 392 512M196 668Q372 716 552 668" stroke-width="4" opacity=".6"/><path d="M346 392C342 366 392 352 444 352S540 366 536 392 492 416 440 416 350 414 346 392Z" fill="url(#o)"/><path d="M140 484C134 450 196 434 256 434S372 452 368 484 316 516 252 516 146 512 140 484Z" fill="#efe2cb"/><path d="M222 628C214 582 292 562 374 562S530 586 526 628 456 672 370 672 230 664 222 628Z" fill="#efe2cb"/><path d="M270 600Q300 586 340 584M178 460Q200 450 226 449M384 372Q400 366 420 365" stroke-width="4" opacity=".7"/></g>`,
   // todo lo que llega se detiene en un borde: detrás queda sitio para ti
@@ -62,6 +64,7 @@ const ARTE = {
 const FOTO = { 'mi-amigo-fiel': 'mi-amigo-fiel.webp' };
 const foto = (slug) => `data:image/webp;base64,${fs.readFileSync(path.join(OUT, '..', FOTO[slug])).toString('base64')}`;
 const LIBROS = {
+  'cosas-que-no-sabias': { es: ['Cosas que no sabías que te hacían libre', 'Siete permisos para volver a ti'], en: ['Things You Didn’t Know Set You Free', 'Seven permissions to return to yourself'], fr: ['Ces choses que tu ignorais et qui te rendaient libre', 'Sept permissions pour revenir à toi'], pt: ['Coisas que você não sabia que te libertavam', 'Sete permissões para voltar a você'] },
   'espejos': { es: ['Espejos', 'Para tu herida'], en: ['Mirrors for Your Wound', 'What others stir in you'], fr: ['Miroirs de l’âme', 'Quand ta blessure te parle'], pt: ['Espelhos', 'Quando sua ferida fala com você'] },
   '3-pasos-para-volver-a-ti': {
     es: ['3 pasos para volver a ti', 'Después del dolor'],
