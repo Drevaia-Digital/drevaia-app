@@ -196,8 +196,19 @@ export default function LeadMagnetPage() {
           </h1>
 
           <section className="mt-4 rounded-md bg-[#fffaf0] p-5 shadow-[0_18px_40px_-24px_rgba(60,47,47,0.45)] md:mt-10 md:p-9">
-            <h2 className="text-balance font-serif text-xl font-semibold leading-snug md:text-2xl">{t.book}</h2>
-            <p className="mt-1 leading-relaxed text-[#5f4d42]">{t.subtitle}</p>
+            <div className="flex items-center gap-4 md:gap-6">
+              <img
+                src={`/images/books/3-pasos-para-volver-a-ti-${language}.webp`}
+                alt=""
+                width={800}
+                height={1200}
+                className="w-[76px] shrink-0 shadow-[0_10px_20px_-10px_rgba(60,47,47,0.55)] md:w-[120px]"
+              />
+              <div>
+                <h2 className="text-balance font-serif text-xl font-semibold leading-snug md:text-2xl">{t.book}</h2>
+                <p className="mt-1 leading-snug text-[#5f4d42]">{t.subtitle}</p>
+              </div>
+            </div>
 
             {!sent ? (
               <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3">
