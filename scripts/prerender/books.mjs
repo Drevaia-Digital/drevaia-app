@@ -32,7 +32,7 @@ const plain = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " 
 // Mantener igual que TYPO_COVERS y getBookCover en src/lib/bookTitles.ts (hay una prueba que lo comprueba).
 export const TYPO_COVERS = ["lidiar-contra-la-derrota", "tu-marca-no-puede-serlo", "pesa-mas-la-simpatia", "heridas-invisibles",
   "no-se-que-hacer-con-mi-vida", "cuando-el-miedo-te-encerro", "sensacion-de-ir-en-automatico", "mi-amigo-fiel",
-  "nunca-pares-de-sonar", "reflexiones-para-reconectar-contigo-mismo", "de-invisible-a-referente", "sabia-a-donde-queria-llegar", "el-tiempo-no-pudo-borrar", "como-decir-no-sin-culpa"];
+  "nunca-pares-de-sonar", "reflexiones-para-reconectar-contigo-mismo", "de-invisible-a-referente", "sabia-a-donde-queria-llegar", "el-tiempo-no-pudo-borrar", "como-decir-no-sin-culpa", "espejos"];
 const TEXTOS = JSON.parse(fs.readFileSync(new URL("../../src/content/fichas.json", import.meta.url), "utf8"));
 const PROPIOS = JSON.parse(fs.readFileSync(new URL("../../src/content/libros-propios.json", import.meta.url), "utf8"));
 const OWN = PROPIOS.flatMap(({ editions = {}, ...b }) => [b, ...Object.entries(editions).map(([language, e]) => ({ ...b, buy_url_es: undefined, ...e, language }))]);
