@@ -91,7 +91,7 @@ const texts = {
   fr: {
     title1: "Rien n’est perdu.",
     title2: "Tu as juste cessé de t’écouter.",
-    book: "3 pas pour retourner à vous",
+    book: "3 pas pour revenir à toi",
     subtitle: "Un livre court et gratuit de Noa Drevaia, à lire à ton rythme.",
     label: "À quelle adresse te l’envoyer ?",
     placeholder: "toi@email.com",
