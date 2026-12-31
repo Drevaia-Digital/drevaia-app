@@ -19,7 +19,7 @@ const TXT = {
   es: {
     back: 'Biblioteca', by: 'por', buy: 'Comprar el ebook', sample: 'Leer el comienzo gratis', get: 'Recibir el ebook', free: 'Gratis', price: 'Precio',
     pages: 'páginas', how: 'La compra se completa en Payhip.',
-    edition: 'Esta edición está en', next: 'Para seguir leyendo', more: 'Ver la lectura', loading: 'Abriendo el libro…',
+    edition: 'Esta edición está en', only: 'Por ahora, este libro solo está en', next: 'Para seguir leyendo', more: 'Ver la lectura', loading: 'Abriendo el libro…',
     missing: 'No encontramos este libro.', failed: 'No pudimos abrir este libro. Revisa tu conexión e inténtalo de nuevo.', retry: 'Reintentar',
     doubt: '¿Prefieres conocernos antes?', doubtText: 'Empieza por la lectura gratuita. Si te acompaña, este libro seguirá aquí.', doubtCta: 'Leer gratis primero',
     care: 'Contenido informativo, no sustituye la atención de un profesional.',
@@ -28,7 +28,7 @@ const TXT = {
   en: {
     back: 'Library', by: 'by', buy: 'Buy the ebook', sample: 'Read the opening for free', get: 'Get the ebook', free: 'Free', price: 'Price',
     pages: 'pages', how: 'Checkout takes place on Payhip.',
-    edition: 'This edition is in', next: 'Keep reading', more: 'See this book', loading: 'Opening the book…',
+    edition: 'This edition is in', only: 'For now, this book is only available in', next: 'Keep reading', more: 'See this book', loading: 'Opening the book…',
     missing: 'We could not find this book.', failed: 'We could not open this book. Check your connection and try again.', retry: 'Try again',
     doubt: 'Would you rather get to know us first?', doubtText: 'Start with the free reading. If it speaks to you, this book will still be here.', doubtCta: 'Read for free first',
     care: 'Informational content; it does not replace professional care.',
@@ -37,7 +37,7 @@ const TXT = {
   fr: {
     back: 'Bibliothèque', by: 'par', buy: 'Acheter l’ebook', sample: 'Lire le début gratuitement', get: 'Recevoir l’ebook', free: 'Gratuit', price: 'Prix',
     pages: 'pages', how: 'Le paiement se fait sur Payhip.',
-    edition: 'Cette édition est en', next: 'Pour continuer à lire', more: 'Voir ce livre', loading: 'Ouverture du livre…',
+    edition: 'Cette édition est en', only: 'Pour l’instant, ce livre existe seulement en', next: 'Pour continuer à lire', more: 'Voir ce livre', loading: 'Ouverture du livre…',
     missing: 'Nous n’avons pas trouvé ce livre.', failed: 'Impossible d’ouvrir ce livre. Vérifie ta connexion et réessaie.', retry: 'Réessayer',
     doubt: 'Tu préfères nous découvrir d’abord ?', doubtText: 'Commence par la lecture gratuite. Si elle te parle, ce livre sera toujours là.', doubtCta: 'Lire d’abord gratuitement',
     care: 'Contenu informatif, ne remplace pas l’accompagnement d’un professionnel.',
@@ -46,7 +46,7 @@ const TXT = {
   pt: {
     back: 'Biblioteca', by: 'por', buy: 'Comprar o ebook', sample: 'Ler o começo grátis', get: 'Receber o ebook', free: 'Grátis', price: 'Preço',
     pages: 'páginas', how: 'A compra é concluída no Payhip.',
-    edition: 'Esta edição está em', next: 'Para continuar lendo', more: 'Ver a leitura', loading: 'Abrindo o livro…',
+    edition: 'Esta edição está em', only: 'Por enquanto, este livro só está em', next: 'Para continuar lendo', more: 'Ver a leitura', loading: 'Abrindo o livro…',
     missing: 'Não encontramos este livro.', failed: 'Não conseguimos abrir este livro. Verifique sua conexão e tente de novo.', retry: 'Tentar de novo',
     doubt: 'Prefere nos conhecer antes?', doubtText: 'Comece pela leitura gratuita. Se ela te acompanhar, este livro continuará aqui.', doubtCta: 'Ler grátis primeiro',
     care: 'Conteúdo informativo, não substitui o atendimento de um profissional.',
@@ -210,6 +210,14 @@ export function BookDetailPage() {
                 )}
                 <FavoriteButtonSupabase id={book.id} type="book" title={title} url={`/${lang}/books/${book.slug}`} image={cover} language={lang} variant="outline" size="lg" />
               </div>
+              {!buy && editions.length > 1 && (
+                <p className="mt-4 text-lg">
+                  {t.only}{' '}
+                  {editions.filter((l) => l !== lang).map((l, i) => (
+                    <span key={l}>{i > 0 && ', '}<Link to={`/${l}/books/${book.slug}`} className="font-semibold underline underline-offset-4">{t.langs[l as Language]}</Link></span>
+                  ))}.
+                </p>
+              )}
               {buy && (
                 <p className="mt-4 max-w-[52ch] text-[#6b5a52]">
                   {buy.edition !== lang && <strong className="text-[#3c2f2f]">{t.edition} {t.langs[buy.edition]}. </strong>}

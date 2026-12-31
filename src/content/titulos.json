@@ -26,7 +26,7 @@
  },
  "e9773917-254f-41b9-84cf-7bda5de2c28b": {
   "libro": "pesa-mas-la-simpatia",
-  "en": "Sympathy Weighs More",
+  "en": "Warmth Weighs More",
   "fr": "La sympathie pèse davantage",
   "pt": "A simpatia pesa mais"
  },
@@ -39,7 +39,7 @@
  "6d96fbf2-dc0c-4479-9f17-6f397f391e79": {
   "libro": "nunca-pares-de-soñar",
   "en": "Never Stop Dreaming",
-  "fr": "N’arrêtez jamais de rêver",
+  "fr": "N’arrête jamais de rêver",
   "pt": "Nunca pare de sonhar"
  },
  "a852b2c0-0224-4e61-96be-6ce8f1f8c58f": {
@@ -52,7 +52,7 @@
  "26cd6b28-0060-4b6d-b715-c41e4449cd38": {
   "libro": "brainrot",
   "en": "What Is Brainrot and How to Reclaim Your Mind",
-  "fr": "Qu’est-ce que le brainrot et comment retrouver votre esprit",
+  "fr": "Le brainrot : comment retrouver ton esprit",
   "pt": "O que é o brainrot e como recuperar sua mente"
  },
  "e55046af-7640-45d9-86c3-b993affd8256": {
@@ -107,14 +107,15 @@
   "libro": "lidiar-contra-la-derrota",
   "es": "Liderar contra la derrota",
   "en": "Leading Against Defeat",
-  "fr": "Leader contre la défaite",
+  "fr": "Diriger face à la défaite",
   "pt": "Liderar contra a derrota"
  },
  "d9cbe218-a4e2-462f-9e0b-6634974fe00b": {
   "libro": "tu-marca-no-puede-serlo",
-  "en": "Your Brand Cannot Be",
-  "fr": "Votre marque ne peut pas l’être",
-  "pt": "Sua marca não pode ser"
+  "es": "Tu marca no puede ser invisible",
+  "en": "Your Brand Cannot Be Invisible",
+  "fr": "Ta marque ne peut pas être invisible",
+  "pt": "Sua marca não pode ser invisível"
  },
  "044379b7-9d6c-41c3-9139-8f18313f1bb9": {
   "libro": "susurros",
