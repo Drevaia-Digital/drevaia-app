@@ -209,7 +209,7 @@ export default function LeadMagnetPage() {
           <section className="mt-4 rounded-md bg-[#fffaf0] p-5 shadow-[0_18px_40px_-24px_rgba(60,47,47,0.45)] md:mt-10 md:p-9">
             <div className="flex items-center gap-4 md:gap-6">
               <img
-                src={`/images/books/3-pasos-para-volver-a-ti-${language}.webp`}
+                src={`/images/books/3-pasos-para-volver-a-ti-${language}.webp?v=2`}
                 alt=""
                 width={800}
                 height={1200}
