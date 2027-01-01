@@ -1670,11 +1670,11 @@ sidebar: {
           description: 'Strategic architecture to transform your identity into digital authority. A strategic framework to build digital authority, grow personal branding and position your knowledge online.',
         },
         book2: {
-          title: 'Your Brand Cannot Be Invisible',
+          title: 'Life Is Full of Mistakes, Your Brand Can’t Be',
           description: 'For those who once fell, doubted, and chose. A powerful reflection on resilience, identity and the courage to rebuild your path and your brand after adversity.',
         },
         book3: {
-          title: 'Warmth Weighs More',
+          title: 'Likeability Weighs More',
           description: 'A deep exploration of emotional intelligence, leadership psychology and the real power of human connection.',
         },
         book4: {
@@ -1682,7 +1682,7 @@ sidebar: {
           description: 'A transformational guide to emotional awareness, personal healing and inner freedom.',
         },
         book5: {
-          title: 'Leading Against Defeat',
+          title: 'Leading Through Defeat',
           description: 'Mental architecture for times of collapse. A mindset and leadership guide designed for resilience, strategic thinking and mental strength in difficult times.',
         },
         book6: {

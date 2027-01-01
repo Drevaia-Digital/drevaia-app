@@ -20,13 +20,14 @@
  },
  "6cf8b39e-34f3-4a01-9e66-5036b75b6f9f": {
   "libro": "cuidar-tu-mente",
+  "es": "Cuidar tu mente no es un lujo",
   "en": "Taking Care of Your Mind Is Not a Luxury",
   "fr": "Prendre soin de son esprit n’est pas un luxe",
   "pt": "Cuidar da sua mente não é um luxo"
  },
  "e9773917-254f-41b9-84cf-7bda5de2c28b": {
   "libro": "pesa-mas-la-simpatia",
-  "en": "Warmth Weighs More",
+  "en": "Likeability Weighs More",
   "fr": "La sympathie pèse davantage",
   "pt": "A simpatia pesa mais"
  },
@@ -39,7 +40,7 @@
  "6d96fbf2-dc0c-4479-9f17-6f397f391e79": {
   "libro": "nunca-pares-de-soñar",
   "en": "Never Stop Dreaming",
-  "fr": "N’arrête jamais de rêver",
+  "fr": "N’arrêtez jamais de rêver",
   "pt": "Nunca pare de sonhar"
  },
  "a852b2c0-0224-4e61-96be-6ce8f1f8c58f": {
@@ -51,18 +52,20 @@
  },
  "26cd6b28-0060-4b6d-b715-c41e4449cd38": {
   "libro": "brainrot",
+  "es": "Qué es el brainrot y cómo recuperar tu mente",
   "en": "What Is Brainrot and How to Reclaim Your Mind",
-  "fr": "Le brainrot : comment retrouver ton esprit",
+  "fr": "Qu’est-ce que le brainrot et comment retrouver votre esprit",
   "pt": "O que é o brainrot e como recuperar sua mente"
  },
  "e55046af-7640-45d9-86c3-b993affd8256": {
   "libro": "cuando-el-miedo-te-encerro",
   "en": "Locked In by Fear",
   "fr": "Quand la peur t’a enfermé",
-  "pt": "Quando o medo te aprisionou"
+  "pt": "Quando o medo trancou você"
  },
  "cdd33254-67da-4fa4-a5f2-3a1c886906cf": {
   "libro": "abrazos",
+  "es": "Abrazos para tu camino",
   "en": "Hugs for Your Path",
   "fr": "Des étreintes pour ton chemin",
   "pt": "Abraços para o seu caminho"
@@ -75,6 +78,7 @@
  },
  "d11d8057-cea1-4a08-9fde-00ec51d896e6": {
   "libro": "espejos",
+  "es": "Espejos para tu herida",
   "en": "Mirrors for Your Wound",
   "fr": "Miroirs de l’âme",
   "pt": "Espelhos: quando sua ferida fala com você"
@@ -93,6 +97,7 @@
  },
  "9aed5a44-fb49-4553-92c1-f19eb440b292": {
   "libro": "el-tiempo-no-pudo-borrar",
+  "es": "Las cosas que el tiempo no pudo borrar",
   "en": "The Things That Time Could Not Erase",
   "fr": "Les choses que le temps n’a pas pu effacer",
   "pt": "Coisas que o tempo não pôde apagar"
@@ -106,16 +111,16 @@
  "b27147af-22fd-4a85-bb55-f66722e8287d": {
   "libro": "lidiar-contra-la-derrota",
   "es": "Liderar contra la derrota",
-  "en": "Leading Against Defeat",
-  "fr": "Diriger face à la défaite",
+  "en": "Leading Through Defeat",
+  "fr": "Mener face à la défaite",
   "pt": "Liderar contra a derrota"
  },
  "d9cbe218-a4e2-462f-9e0b-6634974fe00b": {
   "libro": "tu-marca-no-puede-serlo",
-  "es": "Tu marca no puede ser invisible",
-  "en": "Your Brand Cannot Be Invisible",
-  "fr": "Ta marque ne peut pas être invisible",
-  "pt": "Sua marca não pode ser invisível"
+  "es": "Tu marca no puede serlo",
+  "en": "Life Is Full of Mistakes, Your Brand Can’t Be",
+  "fr": "La vie est pleine d’erreurs, votre marque ne peut pas l’être",
+  "pt": "A vida é cheia de erros, a sua marca não pode ser"
  },
  "044379b7-9d6c-41c3-9139-8f18313f1bb9": {
   "libro": "susurros",
