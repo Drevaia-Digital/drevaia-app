@@ -60,7 +60,7 @@ const PRICE_OVERRIDES: Record<string, Partial<Record<Lang, number>>> = {
   // reflexiones-para-reconectar-contigo-mismo
   "6181bebc-c42b-43cb-a877-536266677880": { es: 0, en: 0, fr: 0, pt: 0 },
   // nunca-pares-de-soñar
-  "6d96fbf2-dc0c-4479-9f17-6f397f391e79": { es: 10.99, en: 10.99, fr: 10.99, pt: 10.99 },
+  "6d96fbf2-dc0c-4479-9f17-6f397f391e79": { es: 5, en: 5, fr: 5, pt: 5 },
   // sensacion-de-ir-en-automatico
   "a852b2c0-0224-4e61-96be-6ce8f1f8c58f": { es: 9, en: 9, fr: 9, pt: 9 },
   // brainrot
