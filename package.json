@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "check": "npm run typecheck && npm run test:seo && npm run build:prerender",
-    "test:seo": "node --test scripts/prerender/books.test.mjs scripts/prerender/routes.test.mjs",
+    "test:seo": "node --test scripts/prerender/books.test.mjs scripts/prerender/routes.test.mjs scripts/prerender/altas.test.mjs",
     "books:refresh": "node scripts/prerender/books.mjs --refresh"
   },
   "dependencies": {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import COMIENZOS from "@/content/comienzos.json";
 import { trackSilentEvent } from "@/lib/mpfTelemetry";
+import { ORIGEN } from "@/lib/origen";
 
 type Lang = "es" | "en" | "fr" | "pt";
 
@@ -178,7 +179,7 @@ export default function LeadMagnetPage() {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), lang: language }),
+        body: JSON.stringify({ email: email.trim(), lang: language, source: ORIGEN, page: "empieza" }),
       });
       const data = await res.json();
       if (!res.ok || data?.success !== true) throw new Error();

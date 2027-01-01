@@ -7,6 +7,12 @@ export const onRequestPost = async (context: any) => {
     const email = body.email?.trim()?.toLowerCase();
     const lang = body.lang?.trim()?.toLowerCase();
 
+    // Canal y página del alta. Solo valores conocidos: nunca se guarda texto libre del navegador.
+    const ORIGENES = ["tiktok", "instagram", "facebook", "youtube", "threads", "pinterest", "buscador", "payhip", "hotmart", "correo", "directo"];
+    const PAGINAS = ["empieza", "blog", "registro"];
+    const origen = ORIGENES.includes(body.source) ? body.source : "otro";
+    const pagina = PAGINAS.includes(body.page) ? body.page : "sitio";
+
     // Validate email
     if (!email) {
       return json(
@@ -66,7 +72,7 @@ export const onRequestPost = async (context: any) => {
           updateEnabled: true,
           listIds: languageLists[lang],
           attributes: {
-            SOURCE: "BLOG_DREVAIA",
+            SOURCE: `${origen}-${pagina}`,
             LANGUAGE: lang,
           },
         }),
