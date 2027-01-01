@@ -300,7 +300,7 @@ export default function BlogPost() {
 
         <meta
           property="og:image"
-          content={`${BASE_URL}/images/hero-bg.jpg`}
+          content={`${BASE_URL}/images/compartir-${language}.jpg`}
         />
 
         <meta
@@ -320,7 +320,7 @@ export default function BlogPost() {
 
         <meta
           name="twitter:image"
-          content={`${BASE_URL}/images/hero-bg.jpg`}
+          content={`${BASE_URL}/images/compartir-${language}.jpg`}
         />
 
         <meta
@@ -357,7 +357,7 @@ export default function BlogPost() {
             url: canonical,
 
             image:
-              `${BASE_URL}/images/hero-bg.jpg`,
+              `${BASE_URL}/images/compartir-${language}.jpg`,
           })}
         </script>
       </Helmet>
