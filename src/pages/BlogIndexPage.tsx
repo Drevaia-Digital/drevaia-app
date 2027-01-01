@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 import { posts } from "@/data/posts";
 import { useLanguage } from "@/context/LanguageContext";
+import { ORIGEN } from "@/lib/origen";
 
 // título de la pestaña y de Google: distinto en cada idioma (igual en prerender/snapshots/*__blog.json)
 const TITULO_PESTANA = {
@@ -63,7 +64,10 @@ export default function BlogIndexPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email,
+          email: email.trim(),
+          lang: language, // sin idioma, el servidor rechaza el alta
+          source: ORIGEN,
+          page: "blog",
         }),
       });
 
@@ -73,9 +77,7 @@ export default function BlogIndexPage() {
         setMessage(blog.success);
         setEmail("");
       } else {
-        setMessage(
-          data.message || blog.sendError,
-        );
+        setMessage(blog.sendError);
       }
     } catch {
       setMessage(blog.connectionError);

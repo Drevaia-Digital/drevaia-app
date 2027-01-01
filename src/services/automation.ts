@@ -1,3 +1,4 @@
+import { ORIGEN } from "@/lib/origen";
 /**
  * Sistema de Automatización Drevaia Digital
  * Integra múltiples servicios para flujo completo
@@ -48,6 +49,8 @@ export const saveToBrevo = async (data: RegistrationData): Promise<{ success: bo
       body: JSON.stringify({
         email: data.email,
         lang: data.language,
+        source: ORIGEN,
+        page: "registro",
       }),
     });
 

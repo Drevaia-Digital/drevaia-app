@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion';
 
+const ABRIENDO = { es: 'Abriendo…', en: 'Opening…', fr: 'Ouverture…', pt: 'Abrindo…' };
+
 export function PageLoader() {
+  const idioma = window.location.pathname.match(/^\/(en|fr|pt)(\/|$)/)?.[1] ?? 'es';
+
   return (
     <div className="relative flex min-h-[60vh] items-center justify-center overflow-hidden">
 
@@ -51,7 +55,7 @@ export function PageLoader() {
           </p>
 
           <p className="text-xs text-muted-foreground">
-            Preparing cinematic experience...
+            {ABRIENDO[idioma as keyof typeof ABRIENDO]}
           </p>
         </div>
 
