@@ -116,10 +116,10 @@ const LIBROS = {
     pt: ['A vida é cheia de erros, a sua marca não pode ser', 'Storytelling, copywriting emocional e estratégia digital'],
   },
   'brainrot': {
-    es: ['Qué es el brainrot y cómo recuperar tu mente', 'Lo que el consumo digital constante hace con tu atención'],
-    en: ['What Is Brainrot and How to Reclaim Your Mind', 'What constant scrolling does to your attention'],
-    fr: ['Qu’est-ce que le brainrot et comment retrouver votre esprit', 'Ce que le défilement constant fait à votre attention'],
-    pt: ['O que é o brainrot e como recuperar sua mente', 'O que o consumo digital constante faz com a sua atenção'],
+    es: ['Qué es el brainrot y cómo recuperar tu mente', 'Para niños y jóvenes, y para quienes los acompañan'],
+    en: ['What Is Brainrot and How to Reclaim Your Mind', 'For children and young people, and those beside them'],
+    fr: ['Qu’est-ce que le brainrot et comment retrouver votre esprit', 'Pour les enfants, les jeunes et ceux qui les accompagnent'],
+    pt: ['O que é o brainrot e como recuperar sua mente', 'Para crianças, jovens e quem os acompanha'],
   },
   'cuidar-tu-mente': {
     es: ['Cuidar tu mente no es un lujo', 'Para quien sostiene todo lo demás'],

@@ -60,7 +60,7 @@ const httpsUrl = (s) => (/^https:\/\/[^\s"<>]+$/i.test(String(s ?? "").trim()) ?
 /** Portada con URL absoluta: la provisional si la original tiene erratas; si no, la de la tabla (que suele ser relativa). */
 export function coverOf(b) {
   const slug = String(b.slug ?? "").toLowerCase();
-  if (TYPO_COVERS.includes(slug)) return `${SITE}/images/books/tipo/${slug}-${b.language}.webp?v=3`;
+  if (TYPO_COVERS.includes(slug)) return `${SITE}/images/books/tipo/${slug}-${b.language}.webp?v=4`;
   const raw = String(b.image ?? "").trim();
   if (/^\/(?!\/)[^\s"<>]+$/.test(raw)) return SITE + encodeURI(raw);
   return httpsUrl(raw);
