@@ -160,6 +160,6 @@ export const publicSlug = (slug: unknown): string =>
 export function getBookCover(book: Record<string, unknown> | null | undefined, language?: string): string {
   if (!book) return "";
   const slug = publicSlug(book.slug).toLowerCase();
-  if (TYPO_COVERS.has(slug)) return `/images/books/tipo/${slug}-${normalizeLang(language)}.webp?v=3`; // subir v al cambiar portadas (Cloudflare las guarda una semana); igual en books.mjs
+  if (TYPO_COVERS.has(slug)) return `/images/books/tipo/${slug}-${normalizeLang(language)}.webp?v=4`; // subir v al cambiar portadas (Cloudflare las guarda una semana); igual en books.mjs
   return String(book.image ?? "").trim();
 }
