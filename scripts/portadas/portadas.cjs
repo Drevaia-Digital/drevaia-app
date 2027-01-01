@@ -110,7 +110,7 @@ const LIBROS = {
     pt: ['Liderar contra a derrota', 'Manual de arquitetura mental para tempos de colapso'],
   },
   'tu-marca-no-puede-serlo': {
-    es: ['Tu marca no puede serlo', 'Storytelling, copywriting emocional y estrategia digital'],
+    es: ['La vida está llena de errores, tu marca no puede serlo', 'Storytelling, copywriting emocional y estrategia digital'],
     en: ['Life Is Full of Mistakes, Your Brand Can’t Be', 'Storytelling, emotional copywriting and digital strategy'],
     fr: ['La vie est pleine d’erreurs, votre marque ne peut pas l’être', 'Storytelling, copywriting émotionnel et stratégie digitale'],
     pt: ['A vida é cheia de erros, a sua marca não pode ser', 'Storytelling, copywriting emocional e estratégia digital'],
@@ -124,7 +124,7 @@ const LIBROS = {
   'cuidar-tu-mente': {
     es: ['Cuidar tu mente no es un lujo', 'Para quien sostiene todo lo demás'],
     en: ['Taking Care of Your Mind Is Not a Luxury', 'For those who hold up everything else'],
-    fr: ['Prendre soin de son esprit n’est pas un luxe', 'Pour qui porte tout le reste'],
+    fr: ['Prendre soin de votre esprit n’est pas un luxe', 'Pour qui porte tout le reste'],
     pt: ['Cuidar da sua mente não é um luxo', 'Para quem sustenta todo o resto'],
   },
   'mas-alla-de-la-pantalla': {

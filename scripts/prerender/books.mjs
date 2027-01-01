@@ -54,13 +54,13 @@ export const conEdiciones = (rows) => rows.flatMap((b) => {
 });
 /** Dirección pública: igual que publicSlug en src/lib/bookTitles.ts. */
 export const publicSlug = (s) => String(s ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota", "sensacion-de-ir-en-automatico": "Sensación de ir en automático", "heridas-invisibles": "Heridas invisibles", "tu-marca-no-puede-serlo": "Tu marca no puede serlo", "cuidar-tu-mente": "Cuidar tu mente no es un lujo", "brainrot": "Qué es el brainrot y cómo recuperar tu mente", "abrazos": "Abrazos para tu camino", "espejos": "Espejos para tu herida", "el-tiempo-no-pudo-borrar": "Las cosas que el tiempo no pudo borrar" };
+const TITLE_FIX = { "lidiar-contra-la-derrota": "Liderar contra la derrota", "sensacion-de-ir-en-automatico": "Sensación de ir en automático", "heridas-invisibles": "Heridas invisibles", "tu-marca-no-puede-serlo": "La vida está llena de errores, tu marca no puede serlo", "cuidar-tu-mente": "Cuidar tu mente no es un lujo", "brainrot": "Qué es el brainrot y cómo recuperar tu mente", "abrazos": "Abrazos para tu camino", "espejos": "Espejos para tu herida", "el-tiempo-no-pudo-borrar": "Las cosas que el tiempo no pudo borrar" };
 const httpsUrl = (s) => (/^https:\/\/[^\s"<>]+$/i.test(String(s ?? "").trim()) ? String(s).trim() : "");
 
 /** Portada con URL absoluta: la provisional si la original tiene erratas; si no, la de la tabla (que suele ser relativa). */
 export function coverOf(b) {
   const slug = String(b.slug ?? "").toLowerCase();
-  if (TYPO_COVERS.includes(slug)) return `${SITE}/images/books/tipo/${slug}-${b.language}.webp?v=2`;
+  if (TYPO_COVERS.includes(slug)) return `${SITE}/images/books/tipo/${slug}-${b.language}.webp?v=3`;
   const raw = String(b.image ?? "").trim();
   if (/^\/(?!\/)[^\s"<>]+$/.test(raw)) return SITE + encodeURI(raw);
   return httpsUrl(raw);
