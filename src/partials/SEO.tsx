@@ -20,7 +20,7 @@ export function SEO({
   description,
   keywords,
   author = 'Noa Drevaia',
-  ogImage = 'https://drevaia.com/images/og-default.jpg',
+  ogImage: ogImageProp,
   ogType = 'website',
   canonicalUrl,
   language = 'es',
@@ -28,6 +28,7 @@ export function SEO({
   structuredData,
   alternateLanguages,
 }: SEOProps) {
+  const ogImage = ogImageProp ?? `https://drevaia.com/images/compartir-${['es', 'en', 'fr', 'pt'].includes(language) ? language : 'es'}.jpg`;
   const alternateKey = alternateLanguages?.join(',') ?? '';
   useEffect(() => {
     // Update document title

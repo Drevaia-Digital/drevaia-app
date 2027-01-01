@@ -62,6 +62,14 @@ for (const file of fs.readdirSync(snapDir).filter((f) => f.endsWith(".json"))) {
 
   const canonical = (snap.canonical || url).replace(/\/$/, "");
   const lang = snap.path.split("/")[1] || "es";
+  // imagen al compartir: la propia de la página; si es genérica, la del idioma
+  const img = metas.get("og:image")?.c;
+  if (!img || /\/(logo\.png|images\/(hero-bg|og-[a-z]+)\.jpg)$/.test(img)) {
+    const c = `${SITE}/images/compartir-${lang}.jpg`;
+    for (const n of ["og:image", "og:image:secure_url"]) metas.set(n, { k: "property", n, c });
+    metas.set("og:image:type", { k: "property", n: "og:image:type", c: "image/jpeg" });
+    metas.set("twitter:image", { k: "name", n: "twitter:image", c });
+  }
   const head = [
     `<title data-rh="true">${esc(snap.title)}</title>`,
     `<link data-rh="true" rel="canonical" href="${esc(canonical)}" />`,
@@ -72,6 +80,7 @@ for (const file of fs.readdirSync(snapDir).filter((f) => f.endsWith(".json"))) {
       : (alternates.get(snap.path) || []).map(([l, h]) => `<link rel="alternate" hreflang="${esc(l)}" href="${esc(h)}" />`)),
     ...snap.jsonld
       .filter((j) => !(/"@type"\s*:\s*"Organization"/.test(j) && j.length < 400))
+      .map((j) => j.replaceAll(`${SITE}/images/hero-bg.jpg`, `${SITE}/images/compartir-${lang}.jpg`))
       .map((j) => `<script type="application/ld+json">${j.trim().replace(/<\/script/gi, "<\\/script")}</script>`),
   ].join("\n  ");
 

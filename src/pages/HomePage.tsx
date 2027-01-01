@@ -147,7 +147,7 @@ useEffect(() => {
 
         <meta
           property="og:image"
-          content="https://drevaia.com/logo.png"
+          content={`https://drevaia.com/images/compartir-${language}.jpg`}
         />
 
         {/* Twitter */}
@@ -168,7 +168,7 @@ useEffect(() => {
 
         <meta
           name="twitter:image"
-          content="https://drevaia.com/logo.png"
+          content={`https://drevaia.com/images/compartir-${language}.jpg`}
         />
 
       </Helmet>

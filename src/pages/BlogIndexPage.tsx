@@ -5,6 +5,14 @@ import { Link } from "react-router-dom";
 import { posts } from "@/data/posts";
 import { useLanguage } from "@/context/LanguageContext";
 
+// título de la pestaña y de Google: distinto en cada idioma (igual en prerender/snapshots/*__blog.json)
+const TITULO_PESTANA = {
+  es: 'Blog: lecturas para entender lo que sientes | Drevaia',
+  en: 'Blog: reading to understand how you feel | Drevaia',
+  fr: 'Blog : des lectures pour comprendre ce que l’on ressent | Drevaia',
+  pt: 'Blog: leituras para entender o que você sente | Drevaia',
+};
+
 export default function BlogIndexPage() {
   const { language, t } = useLanguage();
 
@@ -140,7 +148,7 @@ export default function BlogIndexPage() {
         <html lang={language} />
 
         <title>
-          {blog.title} | Drevaia
+          {TITULO_PESTANA[language]}
         </title>
 
         <meta
@@ -210,7 +218,7 @@ export default function BlogIndexPage() {
 
         <meta
           property="og:image"
-          content="https://drevaia.com/logo.png"
+          content={`https://drevaia.com/images/compartir-${language}.jpg`}
         />
 
         <meta
@@ -230,7 +238,7 @@ export default function BlogIndexPage() {
 
         <meta
           name="twitter:image"
-          content="https://drevaia.com/logo.png"
+          content={`https://drevaia.com/images/compartir-${language}.jpg`}
         />
       </Helmet>
 
