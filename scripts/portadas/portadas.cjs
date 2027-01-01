@@ -76,7 +76,7 @@ const LIBROS = {
   'nunca-pares-de-sonar': {
     es: ['Nunca pares de soñar', 'Hasta que lo bueno sea mejor, y lo mejor, excelente'],
     en: ['Never Stop Dreaming', 'Until good becomes better, and better becomes excellent'],
-    fr: ['N’arrête jamais de rêver', 'Jusqu’à ce que le bon devienne meilleur, et le meilleur, excellent'],
+    fr: ['N’arrêtez jamais de rêver', 'Jusqu’à ce que le bon devienne meilleur, et le meilleur, excellent'],
     pt: ['Nunca pare de sonhar', 'Até que o bom seja melhor, e o melhor, excelente'],
   },
   'reflexiones-para-reconectar-contigo-mismo': {
@@ -105,20 +105,20 @@ const LIBROS = {
   },
   'lidiar-contra-la-derrota': {
     es: ['Liderar contra la derrota', 'Manual de arquitectura mental para tiempos de colapso'],
-    en: ['Leading Against Defeat', 'A manual of mental architecture for times of collapse'],
-    fr: ['Diriger face à la défaite', 'Manuel d’architecture mentale pour temps d’effondrement'],
+    en: ['Leading Through Defeat', 'A manual of mental architecture for times of collapse'],
+    fr: ['Mener face à la défaite', 'Manuel d’architecture mentale pour temps d’effondrement'],
     pt: ['Liderar contra a derrota', 'Manual de arquitetura mental para tempos de colapso'],
   },
   'tu-marca-no-puede-serlo': {
-    es: ['Tu marca no puede ser invisible', 'Storytelling, copywriting emocional y estrategia digital'],
-    en: ['Your Brand Cannot Be Invisible', 'Storytelling, emotional copywriting and digital strategy'],
-    fr: ['Ta marque ne peut pas être invisible', 'Storytelling, copywriting émotionnel et stratégie digitale'],
-    pt: ['Sua marca não pode ser invisível', 'Storytelling, copywriting emocional e estratégia digital'],
+    es: ['Tu marca no puede serlo', 'Storytelling, copywriting emocional y estrategia digital'],
+    en: ['Life Is Full of Mistakes, Your Brand Can’t Be', 'Storytelling, emotional copywriting and digital strategy'],
+    fr: ['La vie est pleine d’erreurs, votre marque ne peut pas l’être', 'Storytelling, copywriting émotionnel et stratégie digitale'],
+    pt: ['A vida é cheia de erros, a sua marca não pode ser', 'Storytelling, copywriting emocional e estratégia digital'],
   },
   'brainrot': {
     es: ['Qué es el brainrot y cómo recuperar tu mente', 'Lo que el consumo digital constante hace con tu atención'],
     en: ['What Is Brainrot and How to Reclaim Your Mind', 'What constant scrolling does to your attention'],
-    fr: ['Le brainrot : comment retrouver ton esprit', 'Ce que le défilement constant fait à ton attention'],
+    fr: ['Qu’est-ce que le brainrot et comment retrouver votre esprit', 'Ce que le défilement constant fait à votre attention'],
     pt: ['O que é o brainrot e como recuperar sua mente', 'O que o consumo digital constante faz com a sua atenção'],
   },
   'cuidar-tu-mente': {
@@ -140,7 +140,7 @@ const LIBROS = {
     pt: ['Sussurros', 'O que a sua alma diz quando tudo se cala'],
   },
   'abrazos': {
-    es: ['Abrazos', 'Lecturas que acompañan'],
+    es: ['Abrazos para tu camino', 'Lecturas que acompañan'],
     en: ['Hugs for Your Path', 'Readings that keep you company'],
     fr: ['Des étreintes pour ton chemin', 'Des lectures qui accompagnent'],
     pt: ['Abraços para o seu caminho', 'Leituras que acompanham'],
@@ -153,7 +153,7 @@ const LIBROS = {
   },
   'pesa-mas-la-simpatia': {
     es: ['Pesa más la simpatía', 'Magnetismo personal, calor humano y conexión auténtica'],
-    en: ['Warmth Weighs More', 'Personal magnetism, kindness and genuine connection'],
+    en: ['Likeability Weighs More', 'Personal magnetism, kindness and genuine connection'],
     fr: ['La sympathie pèse davantage', 'Magnétisme personnel, chaleur humaine et lien authentique'],
     pt: ['A simpatia pesa mais', 'Magnetismo pessoal, calor humano e conexão autêntica'],
   },
@@ -173,7 +173,7 @@ const LIBROS = {
     es: ['Cuando el miedo te encerró', 'Afuera está el mundo. Pero adentro también.'],
     en: ['Locked In by Fear', 'The world is out there. But it is in here too.'],
     fr: ['Quand la peur t’a enfermé', 'Le monde est dehors. Mais il est aussi dedans.'],
-    pt: ['Quando o medo te aprisionou', 'O mundo está lá fora. Mas também está aqui dentro.'],
+    pt: ['Quando o medo trancou você', 'O mundo está lá fora. Mas também está aqui dentro.'],
   },
   'sensacion-de-ir-en-automatico': {
     es: ['Sensación de ir en automático', 'Cómo volver a ti cuando llevas demasiado tiempo viviendo en automático'],
